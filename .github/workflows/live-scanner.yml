@@ -1,0 +1,53 @@
+name: Live Hot Calls
+
+# Scanner market hours mein lagatar chalta hai aur setup bante hi call bhejta hai.
+# GitHub ek job ko max 6 ghante deta hai, isliye din ko 3 lagataar runs mein baanta hai.
+# Ye times aapko kabhi badalne nahi hain, bot khud chalta rahega.
+on:
+  schedule:
+    - cron: "30 3 * * 1-5"   # 09:00 IST se ~14:36
+    - cron: "10 9 * * 1-5"   # 14:40 IST se ~20:16
+    - cron: "50 14 * * 1-5"  # 20:20 IST se 23:30 (MCX)
+  workflow_dispatch:
+
+concurrency:
+  group: live-scanner
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Live scanner
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL_IDS: ${{ secrets.CHANNEL_IDS }}
+          BRAND_NAME: ${{ vars.BRAND_NAME }}
+          FOOTER_TEXT: ${{ vars.FOOTER_TEXT }}
+          REGISTRATION_TEXT: ${{ vars.REGISTRATION_TEXT }}
+          CALLS_DISCLAIMER: ${{ vars.CALLS_DISCLAIMER }}
+          HOT_SCORE: ${{ vars.HOT_SCORE }}
+          SEGMENTS: ${{ vars.SEGMENTS }}
+          MCX_PREMIUM: ${{ vars.MCX_PREMIUM }}
+          OPTION_SKIP_EXPIRY_DAY: ${{ vars.OPTION_SKIP_EXPIRY_DAY }}
+          MAX_PER_SCAN: ${{ vars.MAX_PER_SCAN }}
+          MAX_CALLS_PER_DAY: ${{ vars.MAX_CALLS_PER_DAY }}
+          MAX_PER_SEGMENT_DAY: ${{ vars.MAX_PER_SEGMENT_DAY }}
+          DRY_RUN: ${{ vars.DRY_RUN }}
+          RUN_HOURS: "5.6"
+          GIT_COMMIT_STATE: "1"
+          PYTHONUNBUFFERED: "1"
+        run: python live.py

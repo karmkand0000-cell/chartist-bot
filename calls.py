@@ -1,0 +1,515 @@
+"""
+Hot Call Engine
+Segments: Index Options (Nifty, Bank Nifty), Stocks (Cash), Stock Futures,
+          Commodity (MCX), Currency (NSE CDS).
+
+Har instrument ko technical score (0-100) milta hai:
+  Trend (price > EMA20 > EMA50, ya ulta)         30
+  20-candle breakout / breakdown                   25
+  RSI momentum zone (BUY 55-72 / SELL 28-45)       20
+  Volume surge (jahan volume nahi, wahan ADX)      15
+  ADX trend strength                               10
+Score >= HOT_SCORE (default 75) wale hi "hot" maane jaate hain.
+Bahut stretched move (EMA20 se 3 ATR se zyada door) skip hota hai.
+
+Timeframes:
+  intraday  -> 15-min candles, entry = CMP, SL = 1.2 ATR, T1 = 1R, T2 = 2R
+  swing     -> daily candles,  entry = candle high/low, SL = 1.5 ATR, T1 = 1.5R, T2 = 3R
+"""
+
+import os
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+import yfinance as yf
+
+IST = ZoneInfo("Asia/Kolkata")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---------------- Universe ----------------
+NIFTY50 = [
+    "RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "BHARTIARTL", "ITC", "LT",
+    "SBIN", "AXISBANK", "KOTAKBANK", "HINDUNILVR", "BAJFINANCE", "M&M", "SUNPHARMA",
+    "HCLTECH", "MARUTI", "NTPC", "TITAN", "ULTRACEMCO", "POWERGRID", "ONGC",
+    "ASIANPAINT", "NESTLEIND", "ADANIENT", "ADANIPORTS", "BAJAJFINSV", "WIPRO",
+    "JSWSTEEL", "TATASTEEL", "COALINDIA", "GRASIM", "TECHM", "HINDALCO", "CIPLA",
+    "DRREDDY", "SBILIFE", "HDFCLIFE", "BAJAJ-AUTO", "EICHERMOT", "APOLLOHOSP",
+    "TRENT", "BEL", "SHRIRAMFIN", "JIOFIN", "ETERNAL", "INDIGO", "MAXHEALTH",
+    "TATACONSUM",
+]
+
+# Nifty 50 ke bahar ke popular F&O stocks (stock futures ke liye)
+FNO_STOCKS = [
+    "TATAPOWER", "PNB", "BANKBARODA", "CANBK", "IDFCFIRSTB", "IRCTC", "DLF", "VEDL",
+    "SAIL", "NMDC", "GAIL", "BHEL", "RECLTD", "PFC", "HAL", "LUPIN", "AUROPHARMA",
+    "BIOCON", "TVSMOTOR", "HEROMOTOCO", "ASHOKLEY", "POLYCAB", "DIXON", "PERSISTENT",
+    "COFORGE", "LTIM", "MPHASIS", "ABB", "SIEMENS", "CHOLAFIN", "MUTHOOTFIN",
+    "INDUSINDBK", "FEDERALBNK", "AMBUJACEM", "GODREJPROP", "IOC", "BPCL", "HINDPETRO",
+    "VOLTAS", "ZYDUSLIFE", "TORNTPHARM", "PIDILITIND", "DABUR", "MARICO", "SRF",
+    "NAUKRI", "BSE", "CDSL", "ANGELONE", "MCX", "IEX", "LICI", "SUZLON",
+]
+
+INDEX_OPTIONS = [
+    # name, yahoo, strike step, expiry type
+    ("NIFTY", "^NSEI", 50, "weekly"),
+    ("BANKNIFTY", "^NSEBANK", 100, "monthly"),
+]
+
+# MCX ka free data nahi milta, isliye international futures ko INR mein badalte hain.
+# MCX price ~= international price x USDINR x unit conversion x (1 + premium)
+# premium (import duty etc.) ko MCX_PREMIUM env se calibrate kar sakte ho: "GOLD=0.06,SILVER=0.06"
+COMMODITIES = [
+    # name, yahoo, unit factor, default premium, tick, unit label
+    ("GOLD", "GC=F", 10 / 31.1035, 0.06, 1.0, "₹/10g"),
+    ("SILVER", "SI=F", 1000 / 31.1035, 0.06, 1.0, "₹/kg"),
+    ("CRUDEOIL", "CL=F", 1.0, 0.0, 1.0, "₹/bbl"),
+    ("NATURALGAS", "NG=F", 1.0, 0.0, 0.1, "₹/mmBtu"),
+    ("COPPER", "HG=F", 2.20462, 0.0, 0.05, "₹/kg"),
+]
+
+CURRENCIES = [
+    # name, yahoo, multiplier (JPYINR NSE par 100 yen ka hota hai)
+    ("USDINR", "INR=X", 1.0),
+    ("EURINR", "EURINR=X", 1.0),
+    ("GBPINR", "GBPINR=X", 1.0),
+    ("JPYINR", "JPYINR=X", 100.0),
+]
+
+SEGMENT_TITLES = {
+    "INDEX_OPT": "🎯 Index Options",
+    "STOCK": "📈 Stocks (Cash)",
+    "STOCK_FUT": "📑 Stock Futures",
+    "COMMODITY": "🪙 Commodity (MCX)",
+    "CURRENCY": "💱 Currency",
+}
+NSE_SEGMENTS = {"INDEX_OPT", "STOCK", "STOCK_FUT"}
+
+
+# ---------------- Indicators ----------------
+def ema(s, n):
+    return s.ewm(span=n, adjust=False).mean()
+
+
+def rsi(s, n=14):
+    d = s.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn)
+
+
+def true_range(df):
+    pc = df["Close"].shift()
+    return pd.concat(
+        [df["High"] - df["Low"], (df["High"] - pc).abs(), (df["Low"] - pc).abs()], axis=1
+    ).max(axis=1)
+
+
+def atr(df, n=14):
+    return true_range(df).ewm(alpha=1 / n, adjust=False).mean()
+
+
+def adx(df, n=14):
+    up = df["High"].diff()
+    dn = -df["Low"].diff()
+    plus = up.where((up > dn) & (up > 0), 0.0)
+    minus = dn.where((dn > up) & (dn > 0), 0.0)
+    a = true_range(df).ewm(alpha=1 / n, adjust=False).mean()
+    pdi = 100 * plus.ewm(alpha=1 / n, adjust=False).mean() / a
+    mdi = 100 * minus.ewm(alpha=1 / n, adjust=False).mean() / a
+    dx = 100 * (pdi - mdi).abs() / (pdi + mdi)
+    return dx.ewm(alpha=1 / n, adjust=False).mean()
+
+
+def round_tick(x, t):
+    return round(round(x / t) * t, 4)
+
+
+# ---------------- Scoring ----------------
+def score_signal(df):
+    """Return dict(side, score, last, atr, high, low) ya None."""
+    if df is None or len(df) < 60:
+        return None
+    c = df["Close"]
+    e20, e50 = ema(c, 20), ema(c, 50)
+    r, a, ad = rsi(c), atr(df), adx(df)
+    hh = df["High"].rolling(20).max().shift(1)
+    ll = df["Low"].rolling(20).min().shift(1)
+
+    last, A = float(c.iloc[-1]), float(a.iloc[-1])
+    E20, E50, R, AD = float(e20.iloc[-1]), float(e50.iloc[-1]), float(r.iloc[-1]), float(ad.iloc[-1])
+    if A <= 0 or pd.isna(R) or pd.isna(AD):
+        return None
+    if abs(last - E20) / A > 3:  # bahut stretched, chase nahi karna
+        return None
+
+    if last > E20 > E50:
+        side, score = "BUY", 30
+        if last > hh.iloc[-1]:
+            score += 25
+        if 55 <= R <= 72:
+            score += 20
+        elif 50 <= R < 55 or 72 < R <= 78:
+            score += 8
+    elif last < E20 < E50:
+        side, score = "SELL", 30
+        if last < ll.iloc[-1]:
+            score += 25
+        if 28 <= R <= 45:
+            score += 20
+        elif 22 <= R < 28 or 45 < R <= 50:
+            score += 8
+    else:
+        return None
+
+    vol = df["Volume"] if "Volume" in df else None
+    vavg = vol.rolling(20).mean().shift(1).iloc[-1] if vol is not None else 0
+    if vol is not None and vavg and vavg > 0 and vol.iloc[-1] > 0:
+        vr = float(vol.iloc[-1] / vavg)
+        score += min(15, max(0, (vr - 1) * 15))
+    else:
+        score += 15 if AD > 30 else (8 if AD > 25 else 0)
+    score += 10 if AD > 25 else (5 if AD > 20 else 0)
+
+    return {
+        "side": side, "score": round(score, 1), "last": last, "atr": A,
+        "high": float(df["High"].iloc[-1]), "low": float(df["Low"].iloc[-1]),
+    }
+
+
+def make_plan(sig, kind, tick):
+    sign = 1 if sig["side"] == "BUY" else -1
+    if kind == "intraday":
+        entry, sl_mult, r1, r2 = sig["last"], 1.2, 1.0, 2.0
+    else:
+        entry = sig["high"] if sig["side"] == "BUY" else sig["low"]
+        sl_mult, r1, r2 = 1.5, 1.5, 3.0
+    risk = sl_mult * sig["atr"]
+    return {
+        "entry": round_tick(entry, tick),
+        "cmp": round_tick(sig["last"], tick),
+        "sl": round_tick(entry - sign * risk, tick),
+        "t1": round_tick(entry + sign * r1 * risk, tick),
+        "t2": round_tick(entry + sign * r2 * risk, tick),
+        "risk": risk,
+    }
+
+
+# ---------------- Expiry ----------------
+def load_holidays():
+    path = os.path.join(HERE, "holidays.txt")
+    out = set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                v = line.split("#")[0].strip()
+                if v:
+                    try:
+                        out.add(dt.date.fromisoformat(v))
+                    except ValueError:
+                        pass
+    return out
+
+
+def _prev_trading(d, holidays):
+    while d.weekday() >= 5 or d in holidays:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def _last_tuesday(y, m):
+    nxt = dt.date(y + (m == 12), m % 12 + 1, 1)
+    d = nxt - dt.timedelta(days=1)
+    while d.weekday() != 1:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def weekly_expiry(today, holidays, skip_today=True):
+    d = today + dt.timedelta(days=(1 - today.weekday()) % 7)
+    for _ in range(3):
+        e = _prev_trading(d, holidays)
+        if e > today or (e == today and not skip_today):
+            return e
+        d += dt.timedelta(days=7)
+    return e
+
+
+def monthly_expiry(today, holidays, skip_today=True):
+    y, m = today.year, today.month
+    for _ in range(3):
+        e = _prev_trading(_last_tuesday(y, m), holidays)
+        if e > today or (e == today and not skip_today):
+            return e
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return e
+
+
+# ---------------- NSE option premium (best effort) ----------------
+def nse_option_ltp(symbol, expiry, strike, typ):
+    """NSE option chain se premium. Block ho jaye to None (tab spot levels hi jayenge)."""
+    h = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.nseindia.com/option-chain",
+    }
+    exp = expiry.strftime("%d-%b-%Y")
+    urls = [
+        f"https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol={symbol}&expiry={exp}",
+        f"https://www.nseindia.com/api/option-chain-indices?symbol={symbol}",
+    ]
+    try:
+        s = requests.Session()
+        s.get("https://www.nseindia.com/option-chain", headers=h, timeout=10)
+        for url in urls:
+            r = s.get(url, headers=h, timeout=10)
+            if r.status_code != 200:
+                continue
+            j = r.json()
+            rows = (j.get("records") or {}).get("data") or (j.get("filtered") or {}).get("data") or []
+            for row in rows:
+                if abs(float(row.get("strikePrice", -1)) - strike) > 0.01:
+                    continue
+                leg = row.get(typ) or {}
+                leg_exp = leg.get("expiryDate") or row.get("expiryDate") or exp
+                if leg_exp == exp and leg.get("lastPrice"):
+                    return float(leg["lastPrice"])
+    except Exception as e:
+        print(f"[warn] NSE option chain: {e}")
+    return None
+
+
+# ---------------- Data ----------------
+def download(tickers, kind):
+    period, interval = ("10d", "15m") if kind == "intraday" else ("1y", "1d")
+    tickers = sorted(set(tickers))
+    for attempt in range(3):
+        try:
+            return yf.download(
+                tickers, period=period, interval=interval, group_by="ticker",
+                progress=False, auto_adjust=False, threads=True,
+            )
+        except Exception as e:
+            print(f"[warn] download fail ({attempt + 1}): {e}")
+    return pd.DataFrame()
+
+
+def _frame(data, ticker):
+    try:
+        df = data[ticker].dropna(subset=["Open", "High", "Low", "Close"])
+    except Exception:
+        return None
+    if not len(df):
+        return None
+    if df.index.tz is not None:
+        df = df.set_axis(df.index.tz_convert(IST))
+    return df
+
+
+def _fresh(df, seg, kind, now):
+    last_ts = df.index[-1]
+    last_date = last_ts.date() if hasattr(last_ts, "date") else last_ts
+    if seg in NSE_SEGMENTS:
+        return last_date == now.date()
+    if kind == "intraday":
+        ts = last_ts if getattr(last_ts, "tzinfo", None) else pd.Timestamp(last_ts).tz_localize(IST)
+        return (pd.Timestamp(now) - ts) <= pd.Timedelta(hours=3)
+    return (now.date() - last_date).days <= 4
+
+
+def _scale(df, f):
+    df = df.copy()
+    for col in ("Open", "High", "Low", "Close"):
+        df[col] = df[col] * f
+    return df
+
+
+def _mcx_premiums():
+    out = {}
+    for part in os.getenv("MCX_PREMIUM", "").split(","):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            try:
+                out[k.strip().upper()] = float(v)
+            except ValueError:
+                pass
+    return out
+
+
+# ---------------- Main scan ----------------
+def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_segment=2,
+              fetch=None, option_ltp=None, exclude=None):
+    now = now or dt.datetime.now(IST)
+    today = now.date()
+    segments = set(segments or SEGMENT_TITLES.keys())
+    fetch = fetch or download
+    option_ltp = option_ltp or nse_option_ltp
+    holidays = load_holidays()
+    skip_exp_today = os.getenv("OPTION_SKIP_EXPIRY_DAY", "1") != "0"
+
+    tickers = []
+    if "INDEX_OPT" in segments:
+        tickers += [y for _, y, _, _ in INDEX_OPTIONS]
+    if "STOCK" in segments:
+        tickers += [f"{s}.NS" for s in NIFTY50]
+    if "STOCK_FUT" in segments:
+        tickers += [f"{s}.NS" for s in FNO_STOCKS]
+    if "COMMODITY" in segments:
+        tickers += [y for _, y, *_ in COMMODITIES] + ["INR=X"]
+    if "CURRENCY" in segments:
+        tickers += [y for _, y, _ in CURRENCIES]
+    if not tickers:
+        return []
+    data = fetch(tickers, kind)
+
+    found = []
+    exclude = set(exclude or [])
+
+    def consider(seg, name, ticker, tick, scale=1.0, extra=None):
+        if (seg, name) in exclude:
+            return
+        df = _frame(data, ticker)
+        if df is None:
+            return
+        if kind == "intraday":
+            if df.index.tz is None:
+                df = df.set_axis(df.index.tz_localize(IST))
+            # sirf poori (closed) 15-min candles par signal
+            df = df[df.index + pd.Timedelta(minutes=15) <= pd.Timestamp(now)]
+            if not len(df):
+                return
+        if not _fresh(df, seg, kind, now):
+            return
+        if scale != 1.0:
+            df = _scale(df, scale)
+        sig = score_signal(df)
+        if not sig or sig["score"] < hot_score:
+            return
+        call = {"segment": seg, "name": name, "side": sig["side"], "score": sig["score"],
+                "tick": tick, "ticker": ticker, "scale": scale, **make_plan(sig, kind, tick)}
+        call.update(extra or {})
+        found.append(call)
+
+    if "INDEX_OPT" in segments:
+        for name, y, step, etype in INDEX_OPTIONS:
+            exp = (weekly_expiry if etype == "weekly" else monthly_expiry)(today, holidays, skip_exp_today)
+            consider("INDEX_OPT", name, y, 0.05, extra={"step": step, "expiry": exp})
+    if "STOCK" in segments:
+        for s in NIFTY50:
+            consider("STOCK", s, f"{s}.NS", 0.05)
+    if "STOCK_FUT" in segments:
+        fut_exp = monthly_expiry(today, holidays, skip_today=False)
+        for s in FNO_STOCKS:
+            consider("STOCK_FUT", s, f"{s}.NS", 0.05, extra={"expiry": fut_exp})
+    if "COMMODITY" in segments:
+        usd = _frame(data, "INR=X")
+        if usd is not None:
+            usdinr = float(usd["Close"].iloc[-1])
+            prem = _mcx_premiums()
+            for name, y, unit, dprem, tick, label in COMMODITIES:
+                f = usdinr * unit * (1 + prem.get(name, dprem))
+                consider("COMMODITY", name, y, tick, scale=f, extra={"unit": label})
+    if "CURRENCY" in segments:
+        for name, y, mult in CURRENCIES:
+            consider("CURRENCY", name, y, 0.0025, scale=mult)
+
+    # Ranking: sabse zyada score pehle, har segment se max N, total max M
+    found.sort(key=lambda c: c["score"], reverse=True)
+    picked, per = [], {}
+    for c in found:
+        if per.get(c["segment"], 0) >= max_per_segment:
+            continue
+        per[c["segment"]] = per.get(c["segment"], 0) + 1
+        picked.append(c)
+        if len(picked) >= max_calls:
+            break
+
+    # Index options: strike + premium
+    for c in picked:
+        if c["segment"] != "INDEX_OPT":
+            continue
+        step = c["step"]
+        c["strike"] = int(round(c["cmp"] / step) * step)
+        c["opt_type"] = "CE" if c["side"] == "BUY" else "PE"
+        ltp = option_ltp(c["name"], c["expiry"], c["strike"], c["opt_type"])
+        if ltp:
+            d = 0.5  # ATM delta approx
+            c["prem"] = {
+                "entry": round_tick(ltp, 0.05),
+                "sl": round_tick(max(ltp - d * abs(c["entry"] - c["sl"]), ltp * 0.5), 0.05),
+                "t1": round_tick(ltp + d * abs(c["t1"] - c["entry"]), 0.05),
+                "t2": round_tick(ltp + d * abs(c["t2"] - c["entry"]), 0.05),
+            }
+    return picked
+
+
+# ---------------- Message ----------------
+def _p(x, tick):
+    """Indian style comma: 1,00,293.00"""
+    dec = 4 if tick < 0.01 else 2
+    neg = x < 0
+    whole, frac = f"{abs(x):.{dec}f}".split(".")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        groups = []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        whole = ",".join(groups) + "," + tail
+    return ("-" if neg else "") + whole + "." + frac
+
+
+def call_title(c):
+    seg = c["segment"]
+    if seg == "INDEX_OPT":
+        return f"BUY {c['name']} {c['strike']} {c['opt_type']}"
+    if seg == "STOCK_FUT":
+        exp = c["expiry"]
+        exp = dt.date.fromisoformat(exp) if isinstance(exp, str) else exp
+        return f"{c['side']} {c['name']} {exp.strftime('%b').upper()} FUT"
+    if seg == "COMMODITY":
+        return f"{c['side']} {c['name']} (MCX)"
+    return f"{c['side']} {c['name']}"
+
+
+def format_hot(calls, esc, numbered=True):
+    lines = []
+    order = list(SEGMENT_TITLES.keys())
+    n = 0
+    for seg in order:
+        seg_calls = [c for c in calls if c["segment"] == seg]
+        if not seg_calls:
+            continue
+        lines += [f"<b>{SEGMENT_TITLES[seg]}</b>"]
+        for c in seg_calls:
+            n += 1
+            num = f"{n}) " if numbered else ""
+            dot = "🟢" if c["side"] == "BUY" else "🔴"
+            word = "above" if c["side"] == "BUY" else "below"
+            t = c["tick"]
+            if seg == "INDEX_OPT":
+                e = c["expiry"]
+                e = dt.date.fromisoformat(e) if isinstance(e, str) else e
+                exp = e.strftime("%d %b").upper()
+                lines.append(f"{num}{dot} <b>{esc(call_title(c))}</b> | Exp {exp}")
+                if c.get("prem"):
+                    pr = c["prem"]
+                    lines.append(f"   Premium: ₹{_p(pr['entry'], .05)} | SL ₹{_p(pr['sl'], .05)} | 🎯 ₹{_p(pr['t1'], .05)} / ₹{_p(pr['t2'], .05)}")
+                spot = "Nifty" if c["name"] == "NIFTY" else "Bank Nifty"
+                lines.append(f"   {spot} spot: {word} {_p(c['entry'], t)} | SL {_p(c['sl'], t)} | 🎯 {_p(c['t1'], t)} / {_p(c['t2'], t)}")
+            else:
+                title = esc(call_title(c))
+                cur = "" if seg == "CURRENCY" else "₹"
+                lines += [
+                    f"{num}{dot} <b>{title}</b>",
+                    f"   Entry: {word} {cur}{_p(c['entry'], t)}  (CMP {cur}{_p(c['cmp'], t)})",
+                    f"   Stop Loss: {cur}{_p(c['sl'], t)}",
+                    f"   🎯 Target 1: {cur}{_p(c['t1'], t)} | Target 2: {cur}{_p(c['t2'], t)}",
+                ]
+            lines.append("")
+    return lines

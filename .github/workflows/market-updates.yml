@@ -1,0 +1,89 @@
+name: Market Updates
+# Calls ab live-scanner.yml se turant jaati hain. Ye file sirf morning/midday/closing updates ke liye hai.
+
+on:
+  schedule:
+    # GitHub cron UTC mein chalta hai (IST = UTC + 5:30). GitHub kabhi-kabhi 5-15 min late chalata hai.
+    - cron: "35 3 * * 1-5"   # 09:05 AM IST  -> morning
+    - cron: "0 7 * * 1-5"    # 12:30 PM IST  -> midday
+    - cron: "15 10 * * 1-5"  # 03:45 PM IST  -> closing
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "morning / midday / closing / intraday / swing / commodity"
+        required: true
+        default: "closing"
+      dry_run:
+        description: "1 = sirf log mein dikhao, Telegram par mat bhejo"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Mode choose karo
+        id: mode
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$INPUT_MODE" ]; then
+            MODE="$INPUT_MODE"
+          elif [ "$SCHEDULE" = "35 3 * * 1-5" ]; then
+            MODE="morning"
+          elif [ "$SCHEDULE" = "0 7 * * 1-5" ]; then
+            MODE="midday"
+          elif [ "$SCHEDULE" = "30 4 * * 1-5" ] || [ "$SCHEDULE" = "45 7 * * 1-5" ]; then
+            MODE="intraday"
+          elif [ "$SCHEDULE" = "0 13 * * 1-5" ]; then
+            MODE="commodity"
+          elif [ "$SCHEDULE" = "20 10 * * 1-5" ]; then
+            MODE="swing"
+          else
+            MODE="closing"
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: Update post karo
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL_IDS: ${{ secrets.CHANNEL_IDS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRAND_NAME: ${{ vars.BRAND_NAME }}
+          FOOTER_TEXT: ${{ vars.FOOTER_TEXT }}
+          MAX_CALLS: ${{ vars.MAX_CALLS }}
+          POST_IF_NO_CALLS: ${{ vars.POST_IF_NO_CALLS }}
+          REGISTRATION_TEXT: ${{ vars.REGISTRATION_TEXT }}
+          CALLS_DISCLAIMER: ${{ vars.CALLS_DISCLAIMER }}
+          HOT_SCORE: ${{ vars.HOT_SCORE }}
+          MAX_PER_SEGMENT: ${{ vars.MAX_PER_SEGMENT }}
+          SEGMENTS: ${{ vars.SEGMENTS }}
+          MCX_PREMIUM: ${{ vars.MCX_PREMIUM }}
+          OPTION_SKIP_EXPIRY_DAY: ${{ vars.OPTION_SKIP_EXPIRY_DAY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python bot.py "${{ steps.mode.outputs.mode }}"
+
+      # 60 din tak repo mein activity na ho to GitHub schedule band kar deta hai.
+      # Ye step har run ka time likh kar commit karta hai taaki bot chalta rahe.
+      - name: Keep-alive
+        if: github.event_name == 'schedule'
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ ${{ steps.mode.outputs.mode }}" > last_run.txt
+          git config user.name "market-bot"
+          git config user.email "market-bot@users.noreply.github.com"
+          git add last_run.txt
+          git commit -m "last run" || true
+          git push || true

@@ -1,0 +1,336 @@
+"""
+Live Hot Call Scanner
+Market hours mein lagatar chalta hai. Koi fixed time nahi:
+  - Har 15-min candle close hone ke ~2 min baad saare active segments scan
+  - Hot setup mila -> turant channels par call
+  - Har kuch minute mein khuli calls track: Entry trigger, Target 1, Target 2, SL, exit
+    -> usi call ke message par reply mein update
+  - 3:15 PM par ek baar Swing/BTST scan
+  - Ek instrument ki ek din mein ek hi call
+
+Chalane ke tarike:
+  GitHub Actions: .github/workflows/live-scanner.yml (RUN_HOURS=5.6, phir agla run)
+  Kisi bhi free VM par: RUN_HOURS=0 python live.py   (hamesha chalta rahega)
+"""
+
+import os
+import json
+import time
+import subprocess
+import datetime as dt
+import traceback
+
+import pandas as pd
+import yfinance as yf
+
+import bot
+import calls as scanner
+
+IST = scanner.IST
+STATE_PATH = os.path.join(scanner.HERE, "state", "calls.json")
+
+
+def _env_f(name, default):
+    try:
+        return float(os.getenv(name, "") or default)
+    except ValueError:
+        return default
+
+
+RUN_HOURS = _env_f("RUN_HOURS", 5.6)            # 0 = hamesha
+TRACK_EVERY_MIN = _env_f("TRACK_EVERY_MIN", 2)
+HOT_SCORE = _env_f("HOT_SCORE", 75)
+MAX_PER_SCAN = int(_env_f("MAX_PER_SCAN", 3))
+MAX_CALLS_PER_DAY = int(_env_f("MAX_CALLS_PER_DAY", 12))
+MAX_PER_SEGMENT_DAY = int(_env_f("MAX_PER_SEGMENT_DAY", 4))
+GIT_COMMIT_STATE = os.getenv("GIT_COMMIT_STATE", "") == "1"
+
+T = dt.time
+# Naye intraday calls kis time window mein aayenge
+WINDOWS = {
+    "INDEX_OPT": (T(9, 31), T(14, 45)),
+    "STOCK": (T(9, 31), T(14, 45)),
+    "STOCK_FUT": (T(9, 31), T(14, 45)),
+    "CURRENCY": (T(9, 31), T(16, 15)),
+    "COMMODITY": (T(9, 31), T(22, 45)),
+}
+# Intraday calls ka square-off time
+SQUARE_OFF = {
+    "INDEX_OPT": T(15, 15), "STOCK": T(15, 15), "STOCK_FUT": T(15, 15),
+    "CURRENCY": T(16, 45), "COMMODITY": T(23, 15),
+}
+SWING_SEGMENTS = ["INDEX_OPT", "STOCK", "STOCK_FUT", "CURRENCY"]
+SWING_TIME = (T(15, 15), T(15, 40))
+DAY_END = T(23, 30)
+
+
+def now_ist():
+    return dt.datetime.now(IST)
+
+
+def log(msg):
+    print(f"[{now_ist().strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+# ---------------- State ----------------
+def load_state():
+    try:
+        with open(STATE_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"calls": [], "meta": {}}
+
+
+def save_state(st, note="state update"):
+    # 10 din se purani band calls hata do (file chhoti rahe)
+    cutoff = (now_ist().date() - dt.timedelta(days=10)).isoformat()
+    st["calls"] = [c for c in st["calls"] if c["status"] in ("open", "t1") or c["date"] >= cutoff]
+    os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, indent=1, default=str)
+    if GIT_COMMIT_STATE:
+        cmds = [
+            ["git", "config", "user.name", "market-bot"],
+            ["git", "config", "user.email", "market-bot@users.noreply.github.com"],
+            ["git", "add", STATE_PATH],
+            ["git", "commit", "-m", note],
+            ["git", "pull", "--rebase", "-X", "ours", "-q"],
+            ["git", "push", "-q"],
+        ]
+        for c in cmds:
+            subprocess.run(c, cwd=scanner.HERE, capture_output=True)
+
+
+# ---------------- Posting ----------------
+def post_new_call(st, c, kind, now):
+    label = "Intraday" if kind == "intraday" else "Swing / BTST"
+    parts = [f"<b>{bot.esc(bot.BRAND)} | 🔥 HOT CALL ({label})</b>",
+             f"⏰ {now.strftime('%d %b %Y, %I:%M %p')}", ""]
+    parts += scanner.format_hot([c], bot.esc, numbered=False)
+    ids = bot.send_message(bot.finalize(parts, calls_post=True))
+    if not ids:
+        log(f"post fail: {c['name']}")
+        return
+    rec = {k: v for k, v in c.items() if k != "prem"}
+    rec.update({
+        "id": f"{now.date()}|{kind}|{c['segment']}|{c['name']}",
+        "date": now.date().isoformat(),
+        "created": now.isoformat(),
+        "kind": kind,
+        "status": "open",
+        "triggered": kind == "intraday",      # intraday entry = CMP
+        "cur_sl": c["sl"],
+        "last_check": now.isoformat(),
+        "msg_ids": ids,
+    })
+    if isinstance(rec.get("expiry"), dt.date):
+        rec["expiry"] = rec["expiry"].isoformat()
+    st["calls"].append(rec)
+    log(f"CALL posted: {scanner.call_title(rec)} score {c['score']}")
+
+
+def _fmt(c, x):
+    return scanner._p(x, c["tick"])
+
+
+def _pct(c, price):
+    sign = 1 if c["side"] == "BUY" else -1
+    return sign * (price - c["entry"]) / c["entry"] * 100
+
+
+def post_update(c, event, price=None):
+    title = bot.esc(scanner.call_title(c))
+    spot = " (spot)" if c["segment"] == "INDEX_OPT" else ""
+    e = _fmt(c, c["entry"])
+    if event == "trigger":
+        txt = f"✅ <b>Entry triggered</b> | {title}\n@ {e}{spot}"
+    elif event == "t1":
+        txt = (f"🎯 <b>Target 1 achieved</b> | {title}\n{e} → {_fmt(c, c['t1'])}{spot} "
+               f"({_pct(c, c['t1']):+.2f}%)\nSL ko cost {e} par shift karein")
+    elif event == "t2":
+        txt = (f"🎯🎯 <b>Target 2 achieved</b> | {title}\n{e} → {_fmt(c, c['t2'])}{spot} "
+               f"({_pct(c, c['t2']):+.2f}%) ✅ Call complete")
+    elif event == "sl":
+        txt = (f"❌ <b>Stop loss hit</b> | {title}\n{e} → {_fmt(c, c['sl'])}{spot} "
+               f"({_pct(c, c['sl']):+.2f}%)")
+    elif event == "cost":
+        txt = f"⚖️ <b>Cost par exit</b> | {title}\nTarget 1 ke baad price wapas entry {e} par aaya."
+    elif event == "exit":
+        txt = f"⏹ <b>Exit</b> | {title}\n{e} → {_fmt(c, price)}{spot} ({_pct(c, price):+.2f}%)"
+    else:  # cancel
+        txt = f"🚫 <b>Call cancel</b> | {title}\nEntry {e} trigger nahi hua."
+    bot.send_message(txt, reply_to=c.get("msg_ids"))
+    log(f"UPDATE {event}: {scanner.call_title(c)}")
+
+
+# ---------------- Tracking ----------------
+def fetch_recent(tickers):
+    return yf.download(sorted(set(tickers)), period="5d", interval="5m", group_by="ticker",
+                       progress=False, auto_adjust=False, threads=True)
+
+
+def track(st, now):
+    active = [c for c in st["calls"] if c["status"] in ("open", "t1")]
+    if not active:
+        return False
+    data = fetch_recent([c["ticker"] for c in active])
+    changed = False
+    for c in active:
+        df = scanner._frame(data, c["ticker"])
+        if df is None:
+            continue
+        if df.index.tz is None:
+            df = df.set_axis(df.index.tz_localize(IST))
+        f = c.get("scale", 1.0)
+        bars = df[df.index >= pd.Timestamp(c["last_check"]) - pd.Timedelta(minutes=5)]
+        buy = c["side"] == "BUY"
+        last_price = float(df["Close"].iloc[-1]) * f
+
+        for ts, row in bars.iterrows():
+            hi, lo = float(row["High"]) * f, float(row["Low"]) * f
+            if not c["triggered"]:
+                if (buy and hi >= c["entry"]) or (not buy and lo <= c["entry"]):
+                    c["triggered"] = True
+                    post_update(c, "trigger")
+                    changed = True
+                continue
+            # SL pehle check (conservative)
+            if (buy and lo <= c["cur_sl"]) or (not buy and hi >= c["cur_sl"]):
+                c["status"] = "cost" if c["status"] == "t1" else "sl"
+                post_update(c, c["status"])
+                changed = True
+                break
+            if c["status"] == "open" and ((buy and hi >= c["t1"]) or (not buy and lo <= c["t1"])):
+                c["status"] = "t1"
+                c["cur_sl"] = c["entry"]
+                post_update(c, "t1")
+                changed = True
+            if (buy and hi >= c["t2"]) or (not buy and lo <= c["t2"]):
+                c["status"] = "t2"
+                post_update(c, "t2")
+                changed = True
+                break
+        c["last_check"] = now.isoformat()
+        if c["status"] not in ("open", "t1"):
+            continue
+
+        created = dt.date.fromisoformat(c["date"])
+        if c["kind"] == "intraday":
+            if now.date() > created or now.time() >= SQUARE_OFF.get(c["segment"], T(15, 15)):
+                if c["triggered"]:
+                    c["status"] = "exit"
+                    post_update(c, "exit", last_price)
+                else:
+                    c["status"] = "cancel"
+                    post_update(c, "cancel")
+                changed = True
+        else:
+            age = (now.date() - created).days
+            if not c["triggered"] and age >= 3:
+                c["status"] = "cancel"
+                post_update(c, "cancel")
+                changed = True
+            elif c["triggered"] and age >= 7 and now.time() >= T(15, 0):
+                c["status"] = "exit"
+                post_update(c, "exit", last_price)
+                changed = True
+    return changed
+
+
+# ---------------- Scanning ----------------
+def _today_calls(st, today):
+    return [c for c in st["calls"] if c["date"] == today.isoformat()]
+
+
+def scan(st, now, kind, segments):
+    today_calls = _today_calls(st, now.date())
+    if len(today_calls) >= MAX_CALLS_PER_DAY:
+        return False
+    exclude = {(c["segment"], c["name"]) for c in today_calls}
+    exclude |= {(c["segment"], c["name"]) for c in st["calls"] if c["status"] in ("open", "t1")}
+    per_seg = {}
+    for c in today_calls:
+        per_seg[c["segment"]] = per_seg.get(c["segment"], 0) + 1
+    segments = [s for s in segments if per_seg.get(s, 0) < MAX_PER_SEGMENT_DAY]
+    if not segments:
+        return False
+
+    found = scanner.hot_calls(kind, now, segments, hot_score=HOT_SCORE,
+                              max_calls=MAX_PER_SCAN, max_per_segment=2, exclude=exclude)
+    posted = False
+    for c in found:
+        if len(_today_calls(st, now.date())) >= MAX_CALLS_PER_DAY:
+            break
+        if per_seg.get(c["segment"], 0) >= MAX_PER_SEGMENT_DAY:
+            continue
+        post_new_call(st, c, kind, now)
+        per_seg[c["segment"]] = per_seg.get(c["segment"], 0) + 1
+        posted = True
+    log(f"{kind} scan {','.join(segments)} -> {len(found)} hot")
+    return posted
+
+
+def allowed_segments():
+    env = [x.strip().upper() for x in os.getenv("SEGMENTS", "").split(",") if x.strip()]
+    return set(env) if env else set(scanner.SEGMENT_TITLES)
+
+
+def main():
+    start = now_ist()
+    end = start + dt.timedelta(hours=RUN_HOURS) if RUN_HOURS > 0 else None
+    st = load_state()
+    holidays = scanner.load_holidays()
+    allowed = allowed_segments()
+    last_slot, last_track = None, 0.0
+    log(f"Live scanner start. End: {end.strftime('%H:%M') if end else 'kabhi nahi'}")
+
+    while True:
+        now = now_ist()
+        if end and (now >= end or now.time() >= DAY_END):
+            break
+        if now.weekday() >= 5:
+            if end:
+                log("Weekend. Band.")
+                break
+            time.sleep(600)
+            continue
+        nse_open = now.date() not in holidays
+        changed = False
+        try:
+            # 1) Khuli calls track
+            if time.time() - last_track >= TRACK_EVERY_MIN * 60:
+                last_track = time.time()
+                changed |= track(st, now)
+
+            # 2) Har 15-min candle close ke ~2 min baad intraday scan
+            slot = now.replace(minute=now.minute // 15 * 15, second=0, microsecond=0)
+            if slot != last_slot and now.minute % 15 >= 2:
+                last_slot = slot
+                active = [s for s, (a, b) in scanner_windows() if a <= now.time() <= b
+                          and s in allowed and (nse_open or s == "COMMODITY")]
+                if active:
+                    changed |= scan(st, now, "intraday", active)
+
+            # 3) Din mein ek baar Swing/BTST scan
+            if (nse_open and SWING_TIME[0] <= now.time() <= SWING_TIME[1]
+                    and st["meta"].get("swing_date") != now.date().isoformat()):
+                st["meta"]["swing_date"] = now.date().isoformat()
+                segs = [s for s in SWING_SEGMENTS if s in allowed]
+                if segs:
+                    scan(st, now, "swing", segs)
+                changed = True
+        except Exception:
+            log("error:\n" + traceback.format_exc())
+        if changed:
+            save_state(st, f"calls {now.strftime('%Y-%m-%d %H:%M')}")
+        time.sleep(30)
+    save_state(st, "scanner run end")
+    log("Run khatam.")
+
+
+def scanner_windows():
+    return WINDOWS.items()
+
+
+if __name__ == "__main__":
+    main()

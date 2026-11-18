@@ -1,0 +1,3 @@
+# NSE trading holidays (YYYY-MM-DD). Is din bot kuch post nahi karega.
+# Har saal NSE ki official holiday list se naye din yahan jod dena.
+2026-12-25  # Christmas
