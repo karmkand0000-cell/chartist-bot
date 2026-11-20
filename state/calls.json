@@ -1,4 +1,85 @@
 {
- "calls": [],
+ "calls": [
+  {
+   "segment": "STOCK_FUT",
+   "name": "PIDILITIND",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "PIDILITIND.NS",
+   "scale": 1.0,
+   "entry": 1584.8,
+   "cmp": 1584.8,
+   "sl": 1577.6,
+   "t1": 1592.0,
+   "t2": 1599.2,
+   "risk": 7.196255446317134,
+   "expiry": "2026-11-24",
+   "id": "2026-11-20|intraday|STOCK_FUT|PIDILITIND",
+   "date": "2026-11-20",
+   "created": "2026-11-20T09:32:20.166515+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1577.6,
+   "last_check": "2026-11-20T09:32:20.166515+05:30",
+   "msg_ids": {
+    "-1004291303805": 147349246
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "BSE",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "BSE.NS",
+   "scale": 1.0,
+   "entry": 3719.0,
+   "cmp": 3719.0,
+   "sl": 3740.85,
+   "t1": 3697.15,
+   "t2": 3675.35,
+   "risk": 21.830171791633216,
+   "expiry": "2026-11-24",
+   "id": "2026-11-20|intraday|STOCK_FUT|BSE",
+   "date": "2026-11-20",
+   "created": "2026-11-20T09:32:20.166515+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 3740.85,
+   "last_check": "2026-11-20T09:32:20.166515+05:30",
+   "msg_ids": {
+    "-1004291303805": 147349246
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "ICICIBANK",
+   "side": "BUY",
+   "score": 95,
+   "tick": 0.05,
+   "ticker": "ICICIBANK.NS",
+   "scale": 1.0,
+   "entry": 1609.2,
+   "cmp": 1609.2,
+   "sl": 1603.9,
+   "t1": 1614.5,
+   "t2": 1619.8,
+   "risk": 5.304733796365899,
+   "id": "2026-11-20|intraday|STOCK|ICICIBANK",
+   "date": "2026-11-20",
+   "created": "2026-11-20T09:32:20.166515+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1603.9,
+   "last_check": "2026-11-20T09:32:20.166515+05:30",
+   "msg_ids": {
+    "-1004291303805": 147349246
+   }
+  }
+ ],
  "meta": {}
 }
