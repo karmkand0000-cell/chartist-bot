@@ -334,16 +334,19 @@ def send_message(text, reply_to=None):
         if reply_to and reply_to.get(ch):
             payload["reply_parameters"] = {"message_id": int(reply_to[ch]),
                                            "allow_sending_without_reply": True}
-        try:
-            r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", json=payload, timeout=30)
-            res = r.json()
-            if res.get("ok"):
-                ids[ch] = res["result"]["message_id"]
-                print(f"[ok] Posted to {ch}")
-            else:
-                print(f"[error] {ch}: {res.get('description')}")
-        except Exception as e:
-            print(f"[error] {ch}: {e}")
+        for attempt in range(3):
+            try:
+                r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", json=payload, timeout=30)
+                res = r.json()
+                if res.get("ok"):
+                    ids[ch] = res["result"]["message_id"]
+                    print(f"[ok] Posted to {ch}")
+                else:
+                    print(f"[error] {ch}: {res.get('description')}")
+                break
+            except Exception as e:
+                print(f"[retry {attempt + 1}/3] {ch}: {e}")
+                time.sleep(5 * (attempt + 1))
     return ids
 
 
@@ -361,6 +364,15 @@ def main():
     if today.weekday() >= 5 or is_holiday(today):
         print("[info] Aaj market band hai. Kuch post nahi kiya.")
         return
+    # GitHub ka schedule kabhi ghanto late chalta hai. Late update post karna galat hoga, isliye skip.
+    WINDOWS = {"morning": ((8, 30), (10, 30)), "midday": ((11, 45), (13, 45)), "closing": ((15, 30), (17, 45)),
+               "intraday": ((9, 30), (15, 0)), "swing": ((15, 15), (16, 30)), "commodity": ((17, 0), (23, 0))}
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and mode in WINDOWS:
+        (h1, m1), (h2, m2) = WINDOWS[mode]
+        t = now_ist().time()
+        if not (dt.time(h1, m1) <= t <= dt.time(h2, m2)):
+            print(f"[info] {mode} ka time nikal gaya (abhi {t.strftime('%H:%M')} IST). Late post skip kiya.")
+            return
     if mode in CALL_MODES:
         parts = build_calls(mode)
     elif mode == "morning":
