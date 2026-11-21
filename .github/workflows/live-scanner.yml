@@ -4,10 +4,8 @@ name: Live Hot Calls
 # GitHub ek job ko max 6 ghante deta hai, isliye din ko 3 lagataar runs mein baanta hai.
 # Ye times aapko kabhi badalne nahi hain, bot khud chalta rahega.
 on:
-  schedule:
-    - cron: "30 3 * * 1-5"   # 09:00 IST se ~14:36
-    - cron: "10 9 * * 1-5"   # 14:40 IST se ~20:16
-    - cron: "50 14 * * 1-5"  # 20:20 IST se 23:30 (MCX)
+  # Start n8n se theek IST time par hota hai (workflow "Chartist · GitHub start (market time)").
+  # GitHub ka apna schedule ghanto late chalta tha, isliye hata diya.
   workflow_dispatch:
 
 concurrency:
