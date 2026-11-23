@@ -79,6 +79,86 @@
    "msg_ids": {
     "-1004291303805": 147349246
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "TORNTPHARM",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "TORNTPHARM.NS",
+   "scale": 1.0,
+   "entry": 4712.2,
+   "cmp": 4712.2,
+   "sl": 4690.3,
+   "t1": 4734.1,
+   "t2": 4756.0,
+   "risk": 21.8957159575022,
+   "expiry": "2026-11-24",
+   "id": "2026-11-23|intraday|STOCK_FUT|TORNTPHARM",
+   "date": "2026-11-23",
+   "created": "2026-11-23T09:32:29.116307+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 4690.3,
+   "last_check": "2026-11-23T09:32:29.116307+05:30",
+   "msg_ids": {
+    "-1004291303805": 7
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "DABUR",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "DABUR.NS",
+   "scale": 1.0,
+   "entry": 396.7,
+   "cmp": 396.7,
+   "sl": 394.95,
+   "t1": 398.45,
+   "t2": 400.2,
+   "risk": 1.7545273720076517,
+   "expiry": "2026-11-24",
+   "id": "2026-11-23|intraday|STOCK_FUT|DABUR",
+   "date": "2026-11-23",
+   "created": "2026-11-23T09:32:29.116307+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 394.95,
+   "last_check": "2026-11-23T09:32:29.116307+05:30",
+   "msg_ids": {
+    "-1004291303805": 8
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "NTPC",
+   "side": "SELL",
+   "score": 88.2,
+   "tick": 0.05,
+   "ticker": "NTPC.NS",
+   "scale": 1.0,
+   "entry": 319.0,
+   "cmp": 319.0,
+   "sl": 320.4,
+   "t1": 317.6,
+   "t2": 316.25,
+   "risk": 1.3781504387363424,
+   "id": "2026-11-23|intraday|STOCK|NTPC",
+   "date": "2026-11-23",
+   "created": "2026-11-23T09:32:29.116307+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 320.4,
+   "last_check": "2026-11-23T09:32:29.116307+05:30",
+   "msg_ids": {
+    "-1004291303805": 9
+   }
   }
  ],
  "meta": {}
