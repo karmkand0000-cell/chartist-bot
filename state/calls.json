@@ -321,6 +321,32 @@
    "msg_ids": {
     "-1004291303805": 20
    }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "EURINR",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.0025,
+   "ticker": "EURINR=X",
+   "scale": 1.0,
+   "entry": 102.14,
+   "cmp": 102.14,
+   "sl": 102.045,
+   "t1": 102.2325,
+   "t2": 102.3275,
+   "risk": 0.09347574867575204,
+   "id": "2026-11-23|intraday|CURRENCY|EURINR",
+   "date": "2026-11-23",
+   "created": "2026-11-23T12:47:06.481316+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 102.045,
+   "last_check": "2026-11-23T12:47:06.481316+05:30",
+   "msg_ids": {
+    "-1004291303805": 30
+   }
   }
  ],
  "meta": {}
