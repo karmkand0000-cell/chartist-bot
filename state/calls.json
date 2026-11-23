@@ -347,6 +347,62 @@
    "msg_ids": {
     "-1004291303805": 30
    }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "BANKNIFTY",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "^NSEBANK",
+   "scale": 1.0,
+   "entry": 62907.9,
+   "cmp": 62907.9,
+   "sl": 63170.5,
+   "t1": 62645.3,
+   "t2": 62382.65,
+   "risk": 262.6206349883423,
+   "step": 100,
+   "expiry": "2026-11-24",
+   "strike": 62900,
+   "opt_type": "PE",
+   "id": "2026-11-23|intraday|INDEX_OPT|BANKNIFTY",
+   "date": "2026-11-23",
+   "created": "2026-11-23T14:17:16.753462+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 63170.5,
+   "last_check": "2026-11-23T14:17:16.753462+05:30",
+   "msg_ids": {
+    "-1004291303805": 33
+   }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "GBPINR",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.0025,
+   "ticker": "GBPINR=X",
+   "scale": 1.0,
+   "entry": 122.075,
+   "cmp": 122.075,
+   "sl": 121.9225,
+   "t1": 122.225,
+   "t2": 122.3775,
+   "risk": 0.15104847294305865,
+   "id": "2026-11-23|intraday|CURRENCY|GBPINR",
+   "date": "2026-11-23",
+   "created": "2026-11-23T14:17:16.753462+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 121.9225,
+   "last_check": "2026-11-23T14:17:16.753462+05:30",
+   "msg_ids": {
+    "-1004291303805": 34
+   }
   }
  ],
  "meta": {}
