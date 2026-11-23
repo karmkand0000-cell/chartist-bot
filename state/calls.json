@@ -102,7 +102,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4690.3,
-   "last_check": "2026-11-23T09:58:59.046653+05:30",
+   "last_check": "2026-11-23T10:01:01.592755+05:30",
    "msg_ids": {
     "-1004291303805": 7
    }
@@ -238,9 +238,88 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25607.5,
-   "last_check": "2026-11-23T09:58:59.046653+05:30",
+   "last_check": "2026-11-23T10:01:01.592755+05:30",
    "msg_ids": {
     "-1004291303805": 14
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "INFY",
+   "side": "BUY",
+   "score": 95.0,
+   "tick": 0.05,
+   "ticker": "INFY.NS",
+   "scale": 1.0,
+   "entry": 1122.6,
+   "cmp": 1122.6,
+   "sl": 1114.95,
+   "t1": 1130.25,
+   "t2": 1137.9,
+   "risk": 7.65925212567975,
+   "id": "2026-11-23|intraday|STOCK|INFY",
+   "date": "2026-11-23",
+   "created": "2026-11-23T10:02:01.677376+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1114.95,
+   "last_check": "2026-11-23T10:02:01.677376+05:30",
+   "msg_ids": {
+    "-1004291303805": 18
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SAIL",
+   "side": "SELL",
+   "score": 85.0,
+   "tick": 0.05,
+   "ticker": "SAIL.NS",
+   "scale": 1.0,
+   "entry": 161.45,
+   "cmp": 161.45,
+   "sl": 162.45,
+   "t1": 160.4,
+   "t2": 159.4,
+   "risk": 1.03098970276103,
+   "expiry": "2026-11-24",
+   "id": "2026-11-23|intraday|STOCK_FUT|SAIL",
+   "date": "2026-11-23",
+   "created": "2026-11-23T10:02:01.677376+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 162.45,
+   "last_check": "2026-11-23T10:02:01.677376+05:30",
+   "msg_ids": {
+    "-1004291303805": 19
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "SUNPHARMA",
+   "side": "SELL",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "SUNPHARMA.NS",
+   "scale": 1.0,
+   "entry": 1872.5,
+   "cmp": 1872.5,
+   "sl": 1880.95,
+   "t1": 1864.05,
+   "t2": 1855.65,
+   "risk": 8.42839136670049,
+   "id": "2026-11-23|intraday|STOCK|SUNPHARMA",
+   "date": "2026-11-23",
+   "created": "2026-11-23T10:02:01.677376+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1880.95,
+   "last_check": "2026-11-23T10:02:01.677376+05:30",
+   "msg_ids": {
+    "-1004291303805": 20
    }
   }
  ],
