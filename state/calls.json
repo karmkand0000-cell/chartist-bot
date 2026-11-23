@@ -159,6 +159,89 @@
    "msg_ids": {
     "-1004291303805": 9
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SRF",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "SRF.NS",
+   "scale": 1.0,
+   "entry": 2538.5,
+   "cmp": 2538.5,
+   "sl": 2527.8,
+   "t1": 2549.2,
+   "t2": 2559.95,
+   "risk": 10.723628697990028,
+   "expiry": "2026-11-24",
+   "id": "2026-11-23|intraday|STOCK_FUT|SRF",
+   "date": "2026-11-23",
+   "created": "2026-11-23T09:47:15.254982+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 2527.8,
+   "last_check": "2026-11-23T09:47:15.254982+05:30",
+   "msg_ids": {
+    "-1004291303805": 12
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "HINDUNILVR",
+   "side": "BUY",
+   "score": 83,
+   "tick": 0.05,
+   "ticker": "HINDUNILVR.NS",
+   "scale": 1.0,
+   "entry": 2076.9,
+   "cmp": 2076.9,
+   "sl": 2067.4,
+   "t1": 2086.4,
+   "t2": 2095.85,
+   "risk": 9.480533324079389,
+   "id": "2026-11-23|intraday|STOCK|HINDUNILVR",
+   "date": "2026-11-23",
+   "created": "2026-11-23T09:47:15.254982+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 2067.4,
+   "last_check": "2026-11-23T09:47:15.254982+05:30",
+   "msg_ids": {
+    "-1004291303805": 13
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "NIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEI",
+   "scale": 1.0,
+   "entry": 25690.45,
+   "cmp": 25690.45,
+   "sl": 25607.5,
+   "t1": 25773.4,
+   "t2": 25856.35,
+   "risk": 82.94235356484192,
+   "step": 50,
+   "expiry": "2026-11-24",
+   "strike": 25700,
+   "opt_type": "CE",
+   "id": "2026-11-23|intraday|INDEX_OPT|NIFTY",
+   "date": "2026-11-23",
+   "created": "2026-11-23T09:47:15.254982+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 25607.5,
+   "last_check": "2026-11-23T09:47:15.254982+05:30",
+   "msg_ids": {
+    "-1004291303805": 14
+   }
   }
  ],
  "meta": {}
