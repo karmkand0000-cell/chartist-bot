@@ -426,7 +426,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 5288.4,
-   "last_check": "2026-12-01T09:57:14.603908+05:30",
+   "last_check": "2026-12-01T10:01:16.756571+05:30",
    "msg_ids": {
     "-1004291303805": 46
    }
@@ -453,7 +453,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 13406.0,
-   "last_check": "2026-12-01T09:57:14.603908+05:30",
+   "last_check": "2026-12-01T10:01:16.756571+05:30",
    "msg_ids": {
     "-1004291303805": 47
    }
@@ -483,9 +483,65 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 64157.55,
-   "last_check": "2026-12-01T09:57:14.603908+05:30",
+   "last_check": "2026-12-01T10:01:16.756571+05:30",
    "msg_ids": {
     "-1004291303805": 48
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "KOTAKBANK",
+   "side": "BUY",
+   "score": 85,
+   "tick": 0.05,
+   "ticker": "KOTAKBANK.NS",
+   "scale": 1.0,
+   "entry": 518.8,
+   "cmp": 518.8,
+   "sl": 516.35,
+   "t1": 521.25,
+   "t2": 523.7,
+   "risk": 2.451453058139874,
+   "id": "2026-12-01|intraday|STOCK|KOTAKBANK",
+   "date": "2026-12-01",
+   "created": "2026-12-01T10:02:16.929983+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 516.35,
+   "last_check": "2026-12-01T10:02:16.929983+05:30",
+   "msg_ids": {
+    "-1004291303805": 51
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "NIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEI",
+   "scale": 1.0,
+   "entry": 25993.95,
+   "cmp": 25993.95,
+   "sl": 25941.0,
+   "t1": 26046.9,
+   "t2": 26099.9,
+   "risk": 52.963399915828646,
+   "step": 50,
+   "expiry": "2026-12-08",
+   "strike": 26000,
+   "opt_type": "CE",
+   "id": "2026-12-01|intraday|INDEX_OPT|NIFTY",
+   "date": "2026-12-01",
+   "created": "2026-12-01T10:02:16.929983+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 25941.0,
+   "last_check": "2026-12-01T10:02:16.929983+05:30",
+   "msg_ids": {
+    "-1004291303805": 52
    }
   }
  ],
