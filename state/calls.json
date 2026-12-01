@@ -569,6 +569,84 @@
    "msg_ids": {
     "-1004291303805": 56
    }
+  },
+  {
+   "segment": "STOCK",
+   "name": "ADANIENT",
+   "side": "SELL",
+   "score": 85,
+   "tick": 0.05,
+   "ticker": "ADANIENT.NS",
+   "scale": 1.0,
+   "entry": 2604.0,
+   "cmp": 2604.0,
+   "sl": 2627.9,
+   "t1": 2580.1,
+   "t2": 2556.2,
+   "risk": 23.905874856017057,
+   "id": "2026-12-01|intraday|STOCK|ADANIENT",
+   "date": "2026-12-01",
+   "created": "2026-12-01T10:47:19.278840+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 2627.9,
+   "last_check": "2026-12-01T10:47:19.278840+05:30",
+   "msg_ids": {
+    "-1004291303805": 62
+   }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "USDINR",
+   "side": "SELL",
+   "score": 75,
+   "tick": 0.0025,
+   "ticker": "INR=X",
+   "scale": 1.0,
+   "entry": 91.84,
+   "cmp": 91.84,
+   "sl": 91.95,
+   "t1": 91.73,
+   "t2": 91.62,
+   "risk": 0.11024593709613041,
+   "id": "2026-12-01|intraday|CURRENCY|USDINR",
+   "date": "2026-12-01",
+   "created": "2026-12-01T10:47:19.278840+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 91.95,
+   "last_check": "2026-12-01T10:47:19.278840+05:30",
+   "msg_ids": {
+    "-1004291303805": 63
+   }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "EURINR",
+   "side": "SELL",
+   "score": 75,
+   "tick": 0.0025,
+   "ticker": "EURINR=X",
+   "scale": 1.0,
+   "entry": 100.0225,
+   "cmp": 100.0225,
+   "sl": 100.145,
+   "t1": 99.9,
+   "t2": 99.7775,
+   "risk": 0.12270676579492805,
+   "id": "2026-12-01|intraday|CURRENCY|EURINR",
+   "date": "2026-12-01",
+   "created": "2026-12-01T10:47:19.278840+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 100.145,
+   "last_check": "2026-12-01T10:47:19.278840+05:30",
+   "msg_ids": {
+    "-1004291303805": 64
+   }
   }
  ],
  "meta": {}
