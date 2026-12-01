@@ -323,6 +323,86 @@
    "msg_ids": {
     "-1004291303805": 34
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SUZLON",
+   "side": "BUY",
+   "score": 94.4,
+   "tick": 0.05,
+   "ticker": "SUZLON.NS",
+   "scale": 1.0,
+   "entry": 36.9,
+   "cmp": 36.9,
+   "sl": 36.75,
+   "t1": 37.05,
+   "t2": 37.2,
+   "risk": 0.1613627823612687,
+   "expiry": "2026-12-29",
+   "id": "2026-12-01|intraday|STOCK_FUT|SUZLON",
+   "date": "2026-12-01",
+   "created": "2026-12-01T09:32:09.465858+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 36.75,
+   "last_check": "2026-12-01T09:32:09.465858+05:30",
+   "msg_ids": {
+    "-1004291303805": 39
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "BSE",
+   "side": "BUY",
+   "score": 90,
+   "tick": 0.05,
+   "ticker": "BSE.NS",
+   "scale": 1.0,
+   "entry": 4066.0,
+   "cmp": 4066.0,
+   "sl": 4040.95,
+   "t1": 4091.05,
+   "t2": 4116.1,
+   "risk": 25.0498743924201,
+   "expiry": "2026-12-29",
+   "id": "2026-12-01|intraday|STOCK_FUT|BSE",
+   "date": "2026-12-01",
+   "created": "2026-12-01T09:32:09.465858+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 4040.95,
+   "last_check": "2026-12-01T09:32:09.465858+05:30",
+   "msg_ids": {
+    "-1004291303805": 40
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "BAJAJFINSV",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "BAJAJFINSV.NS",
+   "scale": 1.0,
+   "entry": 1887.0,
+   "cmp": 1887.0,
+   "sl": 1878.95,
+   "t1": 1895.05,
+   "t2": 1903.15,
+   "risk": 8.063851742109605,
+   "id": "2026-12-01|intraday|STOCK|BAJAJFINSV",
+   "date": "2026-12-01",
+   "created": "2026-12-01T09:32:09.465858+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1878.95,
+   "last_check": "2026-12-01T09:32:09.465858+05:30",
+   "msg_ids": {
+    "-1004291303805": 41
+   }
   }
  ],
  "meta": {}
