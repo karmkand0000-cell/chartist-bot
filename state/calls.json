@@ -403,6 +403,90 @@
    "msg_ids": {
     "-1004291303805": 41
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "HAL",
+   "side": "BUY",
+   "score": 91.1,
+   "tick": 0.05,
+   "ticker": "HAL.NS",
+   "scale": 1.0,
+   "entry": 5320.0,
+   "cmp": 5320.0,
+   "sl": 5288.4,
+   "t1": 5351.6,
+   "t2": 5383.2,
+   "risk": 31.59357873177048,
+   "expiry": "2026-12-29",
+   "id": "2026-12-01|intraday|STOCK_FUT|HAL",
+   "date": "2026-12-01",
+   "created": "2026-12-01T09:47:28.648458+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 5288.4,
+   "last_check": "2026-12-01T09:47:28.648458+05:30",
+   "msg_ids": {
+    "-1004291303805": 46
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "DIXON",
+   "side": "BUY",
+   "score": 90,
+   "tick": 0.05,
+   "ticker": "DIXON.NS",
+   "scale": 1.0,
+   "entry": 13406.0,
+   "cmp": 13406.0,
+   "sl": 13323.65,
+   "t1": 13488.35,
+   "t2": 13570.75,
+   "risk": 82.3684865728145,
+   "expiry": "2026-12-29",
+   "id": "2026-12-01|intraday|STOCK_FUT|DIXON",
+   "date": "2026-12-01",
+   "created": "2026-12-01T09:47:28.648458+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 13323.65,
+   "last_check": "2026-12-01T09:47:28.648458+05:30",
+   "msg_ids": {
+    "-1004291303805": 47
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "BANKNIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEBANK",
+   "scale": 1.0,
+   "entry": 64349.05,
+   "cmp": 64349.05,
+   "sl": 64157.55,
+   "t1": 64540.55,
+   "t2": 64732.1,
+   "risk": 191.5202305071617,
+   "step": 100,
+   "expiry": "2026-12-29",
+   "strike": 64300,
+   "opt_type": "CE",
+   "id": "2026-12-01|intraday|INDEX_OPT|BANKNIFTY",
+   "date": "2026-12-01",
+   "created": "2026-12-01T09:47:28.648458+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 64157.55,
+   "last_check": "2026-12-01T09:47:28.648458+05:30",
+   "msg_ids": {
+    "-1004291303805": 48
+   }
   }
  ],
  "meta": {}
