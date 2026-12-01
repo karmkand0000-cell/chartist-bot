@@ -426,7 +426,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 5320.0,
-   "last_check": "2026-12-01T10:11:30.281454+05:30",
+   "last_check": "2026-12-01T10:15:32.472444+05:30",
    "msg_ids": {
     "-1004291303805": 46
    }
@@ -483,7 +483,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 64157.55,
-   "last_check": "2026-12-01T10:11:30.281454+05:30",
+   "last_check": "2026-12-01T10:15:32.472444+05:30",
    "msg_ids": {
     "-1004291303805": 48
    }
@@ -539,9 +539,35 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25941.0,
-   "last_check": "2026-12-01T10:11:30.281454+05:30",
+   "last_check": "2026-12-01T10:15:32.472444+05:30",
    "msg_ids": {
     "-1004291303805": 52
+   }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "GBPINR",
+   "side": "SELL",
+   "score": 75,
+   "tick": 0.0025,
+   "ticker": "GBPINR=X",
+   "scale": 1.0,
+   "entry": 119.8525,
+   "cmp": 119.8525,
+   "sl": 119.995,
+   "t1": 119.7125,
+   "t2": 119.57,
+   "risk": 0.14145828436071592,
+   "id": "2026-12-01|intraday|CURRENCY|GBPINR",
+   "date": "2026-12-01",
+   "created": "2026-12-01T10:17:02.688566+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 119.995,
+   "last_check": "2026-12-01T10:17:02.688566+05:30",
+   "msg_ids": {
+    "-1004291303805": 56
    }
   }
  ],
