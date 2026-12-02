@@ -697,7 +697,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 5434.0,
-   "last_check": "2026-12-02T11:01:30.081928+05:30",
+   "last_check": "2026-12-02T11:15:36.961355+05:30",
    "msg_ids": {
     "-1004291303805": 72
    }
@@ -723,7 +723,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 9061.55,
-   "last_check": "2026-12-02T11:01:30.081928+05:30",
+   "last_check": "2026-12-02T11:15:36.961355+05:30",
    "msg_ids": {
     "-1004291303805": 73
    }
@@ -750,7 +750,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2504.65,
-   "last_check": "2026-12-02T11:01:30.081928+05:30",
+   "last_check": "2026-12-02T11:15:36.961355+05:30",
    "msg_ids": {
     "-1004291303805": 75
    }
@@ -829,7 +829,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1909.2,
-   "last_check": "2026-12-02T11:01:30.081928+05:30",
+   "last_check": "2026-12-02T11:15:36.961355+05:30",
    "msg_ids": {
     "-1004291303805": 79
    }
@@ -855,7 +855,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1367.35,
-   "last_check": "2026-12-02T11:01:30.081928+05:30",
+   "last_check": "2026-12-02T11:15:36.961355+05:30",
    "msg_ids": {
     "-1004291303805": 82
    }
@@ -885,9 +885,61 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 63593.9,
-   "last_check": "2026-12-02T11:02:00.331739+05:30",
+   "last_check": "2026-12-02T11:15:36.961355+05:30",
    "msg_ids": {
     "-1004291303805": 84
+   }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "EURINR",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.0025,
+   "ticker": "EURINR=X",
+   "scale": 1.0,
+   "entry": 100.9225,
+   "cmp": 100.9225,
+   "sl": 100.825,
+   "t1": 101.0175,
+   "t2": 101.115,
+   "risk": 0.09606662719158665,
+   "id": "2026-12-02|intraday|CURRENCY|EURINR",
+   "date": "2026-12-02",
+   "created": "2026-12-02T11:17:07.256977+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 100.825,
+   "last_check": "2026-12-02T11:17:07.256977+05:30",
+   "msg_ids": {
+    "-1004291303805": 85
+   }
+  },
+  {
+   "segment": "CURRENCY",
+   "name": "GBPINR",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.0025,
+   "ticker": "GBPINR=X",
+   "scale": 1.0,
+   "entry": 120.9575,
+   "cmp": 120.9575,
+   "sl": 120.845,
+   "t1": 121.0725,
+   "t2": 121.185,
+   "risk": 0.11365705341019203,
+   "id": "2026-12-02|intraday|CURRENCY|GBPINR",
+   "date": "2026-12-02",
+   "created": "2026-12-02T11:17:07.256977+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 120.845,
+   "last_check": "2026-12-02T11:17:07.256977+05:30",
+   "msg_ids": {
+    "-1004291303805": 86
    }
   }
  ],
