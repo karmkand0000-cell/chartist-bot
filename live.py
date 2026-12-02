@@ -111,9 +111,7 @@ def save_state(st, note="state update"):
 # ---------------- Posting ----------------
 def post_new_call(st, c, kind, now):
     label = "Intraday" if kind == "intraday" else "Swing / BTST"
-    if c.get("source") == "TCM":
-        label = f"Swing, {c['hold_days']} din tak"
-    compact = c["segment"] == "INDEX_OPT" and kind == "intraday"
+    compact = (c["segment"] == "INDEX_OPT" and kind == "intraday") or c.get("source") == "TCM"
     if compact:
         parts = []          # index option intraday call: bina header ke, seedha call
     else:
