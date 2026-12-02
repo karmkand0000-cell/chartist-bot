@@ -68,6 +68,10 @@ def now_ist():
     return dt.datetime.now(IST)
 
 
+# Khuli calls ke status. "t2o" = index option ka Target 2 ho gaya, Target 3 baaki.
+ACTIVE = ("open", "t1", "t2o")
+
+
 def log(msg):
     print(f"[{now_ist().strftime('%H:%M:%S')}] {msg}", flush=True)
 
@@ -84,7 +88,7 @@ def load_state():
 def save_state(st, note="state update"):
     # 10 din se purani band calls hata do (file chhoti rahe)
     cutoff = (now_ist().date() - dt.timedelta(days=10)).isoformat()
-    st["calls"] = [c for c in st["calls"] if c["status"] in ("open", "t1") or c["date"] >= cutoff]
+    st["calls"] = [c for c in st["calls"] if c["status"] in ACTIVE or c["date"] >= cutoff]
     os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=1, default=str)
@@ -111,7 +115,7 @@ def post_new_call(st, c, kind, now):
     if not ids:
         log(f"post fail: {c['name']}")
         return
-    rec = {k: v for k, v in c.items() if k != "prem"}
+    rec = dict(c)
     rec.update({
         "id": f"{now.date()}|{kind}|{c['segment']}|{c['name']}",
         "date": now.date().isoformat(),
@@ -138,25 +142,51 @@ def _pct(c, price):
     return sign * (price - c["entry"]) / c["entry"] * 100
 
 
+def _lv(c, key=None, spot=None):
+    """Update message ke liye level: index option mein premium (mile to), warna spot."""
+    if c.get("prem"):
+        v = c["prem"].get(key) if key else scanner.prem_round(scanner.prem_from_spot(c, spot))
+        return scanner._p(v, .05).replace(".00", ""), v
+    v = c[key] if key else spot
+    sp = " (spot)" if c["segment"] == "INDEX_OPT" else ""
+    return _fmt(c, v) + sp, v
+
+
+def _move(c, key=None, spot=None):
+    """'350 → 380 (+8.57%)' — premium calls mein premium ka %, baaki mein price ka %."""
+    e_txt, e_v = _lv(c, "entry")
+    x_txt, x_v = _lv(c, key, spot)
+    if c.get("prem"):
+        pct = (x_v - e_v) / e_v * 100
+    else:
+        pct = _pct(c, x_v)
+    return f"{e_txt} → {x_txt} ({pct:+.2f}%)"
+
+
 def post_update(c, event, price=None):
     title = bot.esc(scanner.call_title(c))
-    spot = " (spot)" if c["segment"] == "INDEX_OPT" else ""
-    e = _fmt(c, c["entry"])
+    e = _lv(c, "entry")[0]
+    has_t3 = "t3" in c
     if event == "trigger":
-        txt = f"✅ <b>Entry triggered</b> | {title}\n@ {e}{spot}"
+        txt = f"✅ <b>Entry triggered</b> | {title}\n@ {e}"
     elif event == "t1":
-        txt = (f"🎯 <b>Target 1 achieved</b> | {title}\n{e} → {_fmt(c, c['t1'])}{spot} "
-               f"({_pct(c, c['t1']):+.2f}%)\nSL ko cost {e} par shift karein")
+        txt = f"🎯 <b>Target 1 achieved</b> | {title}\n{_move(c, 't1')}\nSL ko cost {e} par shift karein"
+    elif event == "t2" and has_t3:
+        txt = (f"🎯🎯 <b>Target 2 achieved</b> | {title}\n{_move(c, 't2')}\n"
+               f"SL ko Target 1 ({_lv(c, 't1')[0]}) par shift karein, Target 3 ke liye hold")
     elif event == "t2":
-        txt = (f"🎯🎯 <b>Target 2 achieved</b> | {title}\n{e} → {_fmt(c, c['t2'])}{spot} "
-               f"({_pct(c, c['t2']):+.2f}%) ✅ Call complete")
+        txt = f"🎯🎯 <b>Target 2 achieved</b> | {title}\n{_move(c, 't2')} ✅ Call complete"
+    elif event == "t3":
+        txt = f"🎯🎯🎯 <b>Target 3 achieved</b> | {title}\n{_move(c, 't3')} ✅ Call complete"
+    elif event == "t2sl":
+        txt = (f"🔒 <b>Profit booked</b> | {title}\nTarget 2 ke baad price Target 1 par aaya.\n"
+               f"{_move(c, 't1')} ✅ Call complete")
     elif event == "sl":
-        txt = (f"❌ <b>Stop loss hit</b> | {title}\n{e} → {_fmt(c, c['sl'])}{spot} "
-               f"({_pct(c, c['sl']):+.2f}%)")
+        txt = f"❌ <b>Stop loss hit</b> | {title}\n{_move(c, 'sl')}"
     elif event == "cost":
         txt = f"⚖️ <b>Cost par exit</b> | {title}\nTarget 1 ke baad price wapas entry {e} par aaya."
     elif event == "exit":
-        txt = f"⏹ <b>Exit</b> | {title}\n{e} → {_fmt(c, price)}{spot} ({_pct(c, price):+.2f}%)"
+        txt = f"⏹ <b>Exit</b> | {title}\n{_move(c, spot=price)}"
     else:  # cancel
         txt = f"🚫 <b>Call cancel</b> | {title}\nEntry {e} trigger nahi hua."
     bot.send_message(txt, reply_to=c.get("msg_ids"))
@@ -170,7 +200,7 @@ def fetch_recent(tickers):
 
 
 def track(st, now):
-    active = [c for c in st["calls"] if c["status"] in ("open", "t1")]
+    active = [c for c in st["calls"] if c["status"] in ACTIVE]
     if not active:
         return False
     data = fetch_recent([c["ticker"] for c in active])
@@ -196,7 +226,7 @@ def track(st, now):
                 continue
             # SL pehle check (conservative)
             if (buy and lo <= c["cur_sl"]) or (not buy and hi >= c["cur_sl"]):
-                c["status"] = "cost" if c["status"] == "t1" else "sl"
+                c["status"] = {"t1": "cost", "t2o": "t2sl"}.get(c["status"], "sl")
                 post_update(c, c["status"])
                 changed = True
                 break
@@ -205,13 +235,24 @@ def track(st, now):
                 c["cur_sl"] = c["entry"]
                 post_update(c, "t1")
                 changed = True
-            if (buy and hi >= c["t2"]) or (not buy and lo <= c["t2"]):
-                c["status"] = "t2"
-                post_update(c, "t2")
+            if c["status"] in ("open", "t1") and ((buy and hi >= c["t2"]) or (not buy and lo <= c["t2"])):
+                if "t3" in c:
+                    c["status"] = "t2o"          # Target 3 ke liye hold, SL = Target 1
+                    c["cur_sl"] = c["t1"]
+                    post_update(c, "t2")
+                    changed = True
+                else:
+                    c["status"] = "t2"
+                    post_update(c, "t2")
+                    changed = True
+                    break
+            if c["status"] == "t2o" and ((buy and hi >= c["t3"]) or (not buy and lo <= c["t3"])):
+                c["status"] = "t3"
+                post_update(c, "t3")
                 changed = True
                 break
         c["last_check"] = now.isoformat()
-        if c["status"] not in ("open", "t1"):
+        if c["status"] not in ACTIVE:
             continue
 
         created = dt.date.fromisoformat(c["date"])
@@ -247,7 +288,7 @@ def scan(st, now, kind, segments):
     if len(today_calls) >= MAX_CALLS_PER_DAY:
         return False
     exclude = {(c["segment"], c["name"]) for c in today_calls}
-    exclude |= {(c["segment"], c["name"]) for c in st["calls"] if c["status"] in ("open", "t1")}
+    exclude |= {(c["segment"], c["name"]) for c in st["calls"] if c["status"] in ACTIVE}
     per_seg = {}
     for c in today_calls:
         per_seg[c["segment"]] = per_seg.get(c["segment"], 0) + 1

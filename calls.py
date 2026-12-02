@@ -289,6 +289,61 @@ def nse_option_ltp(symbol, expiry, strike, typ):
     return None
 
 
+def bse_option_ltp(symbol, expiry, strike, typ):
+    """BSE option chain (Sensex) se premium. Na mile to None."""
+    if symbol != "SENSEX":
+        return None
+    h = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://www.bseindia.com/",
+        "Origin": "https://www.bseindia.com",
+    }
+    url = ("https://api.bseindia.com/BseIndiaAPI/api/DerivOptionChain_IV/w"
+           f"?Expiry={expiry.strftime('%d+%b+%Y')}&scrip_cd=1&strprice=0")
+    try:
+        r = requests.get(url, headers=h, timeout=10)
+        if r.status_code != 200:
+            print(f"[warn] BSE option chain: HTTP {r.status_code}")
+            return None
+        for row in r.json().get("Table") or []:
+            try:
+                k = float(str(row.get("Strike_Price1") or row.get("Strike_Price", "")).replace(",", ""))
+            except ValueError:
+                continue
+            if abs(k - strike) > 0.01:
+                continue
+            v = row.get("C_Last_Trd_Price") if typ == "CE" else row.get("Last_Trd_Price")
+            v = float(str(v or "0").replace(",", "") or 0)
+            return v if v > 0 else None
+    except Exception as e:
+        print(f"[warn] BSE option chain: {e}")
+    return None
+
+
+def option_premium(symbol, expiry, strike, typ):
+    """Sensex -> BSE, Nifty/Bank Nifty -> NSE."""
+    if symbol == "SENSEX":
+        return bse_option_ltp(symbol, expiry, strike, typ)
+    return nse_option_ltp(symbol, expiry, strike, typ)
+
+
+OPT_DELTA = 0.5  # ATM option ka delta (andaza): premium move = delta x spot move
+
+
+def prem_round(x):
+    """Premium ko saaf number banao: 20 se upar poore rupaye, neeche 0.05 tick."""
+    x = max(x, 0.05)
+    return float(round(x)) if x >= 20 else round_tick(x, 0.05)
+
+
+def prem_from_spot(c, spot):
+    """Spot price ke hisaab se premium ka andaza (call ke premium entry se)."""
+    sign = 1 if c["side"] == "BUY" else -1
+    return max(c["prem"]["entry"] + OPT_DELTA * sign * (spot - c["entry"]), 0.05)
+
+
 # ---------------- Data ----------------
 def download(tickers, kind):
     period, interval = ("10d", "15m") if kind == "intraday" else ("1y", "1d")
@@ -353,7 +408,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
     today = now.date()
     segments = set(segments or SEGMENT_TITLES.keys()) - DISABLED_SEGMENTS
     fetch = fetch or download
-    option_ltp = option_ltp or nse_option_ltp
+    option_ltp = option_ltp or option_premium
     holidays = load_holidays()
     skip_exp_today = os.getenv("OPTION_SKIP_EXPIRY_DAY", "1") != "0"
 
@@ -434,23 +489,23 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         if len(picked) >= max_calls:
             break
 
-    # Index options: strike + premium
+    # Index options: strike + premium + 3 targets
+    r3 = 3.0 if kind == "intraday" else 4.5
     for c in picked:
         if c["segment"] != "INDEX_OPT":
             continue
         step = c["step"]
+        sign = 1 if c["side"] == "BUY" else -1
         c["strike"] = int(round(c["cmp"] / step) * step)
         c["opt_type"] = "CE" if c["side"] == "BUY" else "PE"
-        # Sensex BSE par trade hota hai; NSE option chain mein nahi milta -> abhi spot levels
-        ltp = None if c["name"] == "SENSEX" else option_ltp(c["name"], c["expiry"], c["strike"], c["opt_type"])
+        c["t3"] = round_tick(c["entry"] + sign * r3 * c["risk"], c["tick"])
+        ltp = option_ltp(c["name"], c["expiry"], c["strike"], c["opt_type"])
         if ltp:
-            d = 0.5  # ATM delta approx
-            c["prem"] = {
-                "entry": round_tick(ltp, 0.05),
-                "sl": round_tick(max(ltp - d * abs(c["entry"] - c["sl"]), ltp * 0.5), 0.05),
-                "t1": round_tick(ltp + d * abs(c["t1"] - c["entry"]), 0.05),
-                "t2": round_tick(ltp + d * abs(c["t2"] - c["entry"]), 0.05),
-            }
+            # Premium levels spot levels se hi nikalte hain (delta 0.5), taaki
+            # spot par tracking aur premium targets ek doosre se mel khayein.
+            c["prem"] = {"entry": prem_round(ltp)}
+            for k in ("sl", "t1", "t2", "t3"):
+                c["prem"][k] = prem_round(prem_from_spot(c, c[k]))
     return picked
 
 
@@ -497,7 +552,8 @@ def format_hot(calls, esc, numbered=True):
         for c in seg_calls:
             n += 1
             num = f"{n}) " if numbered else ""
-            dot = "🟢" if c["side"] == "BUY" else "🔴"
+            # Index option mein hum hamesha option KHAREEDTE hain (CE/PE), isliye green
+            dot = "🟢" if c["side"] == "BUY" or seg == "INDEX_OPT" else "🔴"
             word = "above" if c["side"] == "BUY" else "below"
             t = c["tick"]
             if seg == "INDEX_OPT":
@@ -505,11 +561,29 @@ def format_hot(calls, esc, numbered=True):
                 e = dt.date.fromisoformat(e) if isinstance(e, str) else e
                 exp = e.strftime("%d %b").upper()
                 lines.append(f"{num}{dot} <b>{esc(call_title(c))}</b> | Exp {exp}")
+                lines.append("")
+                t3 = c.get("t3", c["t2"])
                 if c.get("prem"):
                     pr = c["prem"]
-                    lines.append(f"   Premium: ₹{_p(pr['entry'], .05)} | SL ₹{_p(pr['sl'], .05)} | 🎯 ₹{_p(pr['t1'], .05)} / ₹{_p(pr['t2'], .05)}")
-                spot = SPOT_LABELS.get(c["name"], c["name"].title())
-                lines.append(f"   {spot} spot: {word} {_p(c['entry'], t)} | SL {_p(c['sl'], t)} | 🎯 {_p(c['t1'], t)} / {_p(c['t2'], t)}")
+                    q = lambda x: _p(x, .05).replace(".00", "")
+                    lines += [
+                        f"<b>ABOVE {q(pr['entry'])}</b>",
+                        "",
+                        f"Maintain Strict SL: <b>{q(pr['sl'])}</b>",
+                        "",
+                        f"🎯 TARGET: <b>{q(pr['t1'])}, {q(pr['t2'])}, {q(pr.get('t3', pr['t2']))}</b>",
+                    ]
+                else:
+                    # Premium nahi mila -> wahi format, spot levels ke saath
+                    spot = SPOT_LABELS.get(c["name"], c["name"].title())
+                    lines += [
+                        f"<b>{spot} spot {word.upper()} {_p(c['entry'], t)}</b>",
+                        "",
+                        f"Maintain Strict SL: <b>{_p(c['sl'], t)}</b> (spot)",
+                        "",
+                        f"🎯 TARGET (spot): <b>{_p(c['t1'], t)}, {_p(c['t2'], t)}, {_p(t3, t)}</b>",
+                    ]
+                lines.append("-" * 40)
             else:
                 title = esc(call_title(c))
                 cur = "" if seg == "CURRENCY" else "₹"
