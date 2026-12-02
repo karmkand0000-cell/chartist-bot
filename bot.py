@@ -287,7 +287,7 @@ def build_calls(mode):
         title = "🔥 Intraday Hot Calls" if kind == "intraday" else "🔥 Swing / BTST Hot Calls"
     found = scanner.hot_calls(
         kind, now_ist(), segments,
-        hot_score=float(os.getenv("HOT_SCORE", "75") or 75),
+        hot_score=float(os.getenv("HOT_SCORE", "85") or 85),
         max_calls=MAX_CALLS,
         max_per_segment=int(os.getenv("MAX_PER_SEGMENT", "2") or 2),
     )

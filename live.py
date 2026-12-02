@@ -39,7 +39,7 @@ def _env_f(name, default):
 
 RUN_HOURS = _env_f("RUN_HOURS", 5.6)            # 0 = hamesha
 TRACK_EVERY_MIN = _env_f("TRACK_EVERY_MIN", 2)
-HOT_SCORE = _env_f("HOT_SCORE", 75)
+HOT_SCORE = max(_env_f("HOT_SCORE", 85), 85)   # 85 se kam kabhi nahi
 MAX_PER_SCAN = int(_env_f("MAX_PER_SCAN", 3))
 MAX_CALLS_PER_DAY = int(_env_f("MAX_CALLS_PER_DAY", 12))
 MAX_PER_SEGMENT_DAY = int(_env_f("MAX_PER_SEGMENT_DAY", 4))

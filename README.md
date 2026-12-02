@@ -135,3 +135,16 @@ Ek baar calibrate karo: MCX ka live Gold price ÷ bot ka Gold CMP = ratio. `MCX_
 **Currency:** spot rate (Yahoo) par levels. NSE currency futures mein kuch paise ka farak ho sakta hai.
 
 **Data note:** Yahoo Finance ka free NSE data thoda delayed ho sakta hai. Intraday calls ke liye "CMP" ko live chart se ek baar zaroor milaana.
+
+## Call dene ki shartein (koi call guess se nahi)
+Call tabhi jaati hai jab **saari** shartein poori hon:
+1. Score **85–100** (85 se kam kabhi nahi — `HOT_SCORE` variable kam ho tab bhi)
+2. ADX ≥ 22 aur DI usi disha mein (trend hai, sideways nahi)
+3. RSI zone: BUY 52–72, SELL 28–48
+4. Volume average se 20% zyada (stocks, futures, MCX)
+5. Signal candle mazboot: BUY mein hari aur upar ke 40% mein band; SELL mein ulta
+6. 1-hour trend aur daily trend (EMA20) dono saath
+7. Nifty ki disha saath (stocks, futures, index options)
+8. Stop loss kam se kam 0.5% (index 0.35%) taaki noise se hit na ho
+
+Jo setup reject hota hai, uski wajah Actions log mein `[skip]` line mein dikhti hai.

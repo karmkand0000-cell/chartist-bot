@@ -87,6 +87,7 @@ SEGMENT_TITLES = {
     "CURRENCY": "💱 Currency",
 }
 NSE_SEGMENTS = {"INDEX_OPT", "STOCK", "STOCK_FUT"}
+MARKET_TICKER = "^NSEI"   # market ki disha ke liye Nifty 50
 SPOT_LABELS = {"NIFTY": "Nifty", "BANKNIFTY": "Bank Nifty", "SENSEX": "Sensex"}
 # Band kiye gaye segments: inke naye calls kabhi nahi aayenge (SEGMENTS variable kuch bhi ho).
 # Dobara chalu karna ho to yahan se naam hata dein.
@@ -126,6 +127,17 @@ def adx(df, n=14):
     mdi = 100 * minus.ewm(alpha=1 / n, adjust=False).mean() / a
     dx = 100 * (pdi - mdi).abs() / (pdi + mdi)
     return dx.ewm(alpha=1 / n, adjust=False).mean()
+
+
+def di(df, n=14):
+    """(+DI, -DI): trend kis taraf hai."""
+    up = df["High"].diff()
+    dn = -df["Low"].diff()
+    plus = up.where((up > dn) & (up > 0), 0.0)
+    minus = dn.where((dn > up) & (dn > 0), 0.0)
+    a = true_range(df).ewm(alpha=1 / n, adjust=False).mean()
+    return (100 * plus.ewm(alpha=1 / n, adjust=False).mean() / a,
+            100 * minus.ewm(alpha=1 / n, adjust=False).mean() / a)
 
 
 def round_tick(x, t):
@@ -178,20 +190,106 @@ def score_signal(df):
         score += 15 if AD > 30 else (8 if AD > 25 else 0)
     score += 10 if AD > 25 else (5 if AD > 20 else 0)
 
+    pdi, mdi = di(df)
+    vol_ratio = None
+    if vol is not None and vavg and vavg > 0 and vol.iloc[-1] > 0:
+        vol_ratio = float(vol.iloc[-1] / vavg)
     return {
-        "side": side, "score": round(score, 1), "last": last, "atr": A,
+        "side": side, "score": round(min(score, 100), 1), "last": last, "atr": A,
         "high": float(df["High"].iloc[-1]), "low": float(df["Low"].iloc[-1]),
+        "open": float(df["Open"].iloc[-1]),
+        "rsi": R, "adx": AD, "pdi": float(pdi.iloc[-1]), "mdi": float(mdi.iloc[-1]),
+        "vol_ratio": vol_ratio, "e20": E20, "e50": E50,
     }
 
 
-def make_plan(sig, kind, tick):
+# ---------------- Confirmation (koi bhi call guess se nahi) ----------------
+MIN_SCORE = 85          # isse kam score par call kabhi nahi (env kuch bhi ho)
+MIN_ADX = 22            # trend hona zaroori; sideways market mein call nahi
+MIN_VOL_RATIO = 1.2     # stocks/futures/MCX: volume average se 20% zyada
+MIN_RISK_PCT = {"INDEX_OPT": 0.35, "STOCK": 0.5, "STOCK_FUT": 0.5, "COMMODITY": 0.5, "CURRENCY": 0.15}
+NO_VOLUME_SEGMENTS = {"INDEX_OPT", "CURRENCY"}   # index ka volume data nahi milta
+
+
+def _trend_ok(df, side, n_fast=20, n_slow=50):
+    """Close aur EMA us side ke saath hon: BUY -> close > EMA20 > EMA50 aur EMA20 upar ja raha."""
+    if df is None or len(df) < n_slow + 5:
+        return None   # data kam -> pata nahi
+    c = df["Close"]
+    f, sl = ema(c, n_fast), ema(c, n_slow)
+    last, F, S, F3 = float(c.iloc[-1]), float(f.iloc[-1]), float(sl.iloc[-1]), float(f.iloc[-4])
+    if side == "BUY":
+        return last > F > S and F > F3
+    return last < F < S and F < F3
+
+
+def _hourly(df):
+    """15-min -> 1-hour candles (NSE 9:15 se)."""
+    o = df.resample("60min", offset="15min")
+    h = pd.DataFrame({"Open": o["Open"].first(), "High": o["High"].max(),
+                      "Low": o["Low"].min(), "Close": o["Close"].last()}).dropna()
+    return h
+
+
+def confirm(sig, seg, kind, df, daily=None, market=None, market_daily=None):
+    """Saari shartein poori hon tabhi True. Return (ok, wajah)."""
+    side, buy = sig["side"], sig["side"] == "BUY"
+    if sig["score"] < MIN_SCORE:
+        return False, f"score {sig['score']} < {MIN_SCORE}"
+    # 1) Trend ki taakat aur disha (ADX + DI)
+    if sig["adx"] < MIN_ADX:
+        return False, f"ADX {sig['adx']:.1f} < {MIN_ADX} (sideways)"
+    if (buy and sig["pdi"] <= sig["mdi"]) or (not buy and sig["mdi"] <= sig["pdi"]):
+        return False, "DI ulti disha mein"
+    # 2) RSI momentum zone (overbought/oversold mein chase nahi)
+    R = sig["rsi"]
+    if (buy and not 52 <= R <= 72) or (not buy and not 28 <= R <= 48):
+        return False, f"RSI {R:.1f} zone ke bahar"
+    # 3) Volume confirmation
+    if seg not in NO_VOLUME_SEGMENTS:
+        if sig["vol_ratio"] is None or sig["vol_ratio"] < MIN_VOL_RATIO:
+            return False, f"volume kam ({sig['vol_ratio']})"
+    # 4) Signal candle us disha mein mazboot band ho
+    rng = sig["high"] - sig["low"]
+    if rng <= 0:
+        return False, "candle range 0"
+    pos = (sig["last"] - sig["low"]) / rng
+    if buy and not (sig["last"] > sig["open"] and pos >= 0.6):
+        return False, "BUY candle kamzor"
+    if not buy and not (sig["last"] < sig["open"] and pos <= 0.4):
+        return False, "SELL candle kamzor"
+    # 5) Bada timeframe: intraday ke liye 1-hour aur daily trend dono saath hon
+    if kind == "intraday":
+        if not _trend_ok(_hourly(df), side, 20, 50 if len(df) >= 240 else 30):
+            return False, "1-hour trend saath nahi"
+        if daily is not None and len(daily) >= 25:
+            dc = daily["Close"]
+            e20 = float(ema(dc.iloc[:-1] if dc.index[-1].date() == df.index[-1].date() else dc, 20).iloc[-1])
+            if (buy and sig["last"] < e20) or (not buy and sig["last"] > e20):
+                return False, "daily trend saath nahi"
+        else:
+            return False, "daily data nahi mila"
+    # 6) Market (Nifty) ki disha: stocks, futures aur index options ke liye
+    if seg in ("STOCK", "STOCK_FUT", "INDEX_OPT"):
+        mk = market if kind == "intraday" else market_daily
+        if mk is None or len(mk) < 25:
+            return False, "Nifty data nahi mila"
+        mc = mk["Close"]
+        me = float(ema(mc, 20).iloc[-1])
+        if (buy and float(mc.iloc[-1]) < me) or (not buy and float(mc.iloc[-1]) > me):
+            return False, "Nifty ulti disha mein"
+    return True, "ok"
+
+
+def make_plan(sig, kind, tick, min_risk_pct=0.0):
     sign = 1 if sig["side"] == "BUY" else -1
     if kind == "intraday":
         entry, sl_mult, r1, r2 = sig["last"], 1.2, 1.0, 2.0
     else:
         entry = sig["high"] if sig["side"] == "BUY" else sig["low"]
         sl_mult, r1, r2 = 1.5, 1.5, 3.0
-    risk = sl_mult * sig["atr"]
+    # SL itna tight na ho ki normal utaar-chadhav mein hi hit ho jaye
+    risk = max(sl_mult * sig["atr"], entry * min_risk_pct / 100)
     return {
         "entry": round_tick(entry, tick),
         "cmp": round_tick(sig["last"], tick),
@@ -407,6 +505,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
     now = now or dt.datetime.now(IST)
     today = now.date()
     segments = set(segments or SEGMENT_TITLES.keys()) - DISABLED_SEGMENTS
+    hot_score = max(float(hot_score), MIN_SCORE)   # 85 se neeche kabhi nahi
     fetch = fetch or download
     option_ltp = option_ltp or option_premium
     holidays = load_holidays()
@@ -425,7 +524,17 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         tickers += [y for _, y, _ in CURRENCIES]
     if not tickers:
         return []
+    need_mkt = bool({"INDEX_OPT", "STOCK", "STOCK_FUT"} & segments)
+    if need_mkt:
+        tickers.append(MARKET_TICKER)
     data = fetch(tickers, kind)
+    # Daily data: intraday calls ke bade trend ke liye
+    daily_data = fetch(tickers, "swing") if kind == "intraday" else data
+    market = _frame(data, MARKET_TICKER) if need_mkt else None
+    if market is not None and kind == "intraday":
+        market = market[market.index + pd.Timedelta(minutes=15) <= pd.Timestamp(now)]
+    market_daily = _frame(daily_data, MARKET_TICKER) if need_mkt else None
+    rejected = []
 
     found = []
     exclude = set(exclude or [])
@@ -450,8 +559,16 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         sig = score_signal(df)
         if not sig or sig["score"] < hot_score:
             return
+        daily = _frame(daily_data, ticker)
+        if daily is not None and scale != 1.0:
+            daily = _scale(daily, scale)
+        ok, why = confirm(sig, seg, kind, df, daily, market, market_daily)
+        if not ok:
+            rejected.append(f"{name}({sig['side']} {sig['score']}): {why}")
+            return
         call = {"segment": seg, "name": name, "side": sig["side"], "score": sig["score"],
-                "tick": tick, "ticker": ticker, "scale": scale, **make_plan(sig, kind, tick)}
+                "tick": tick, "ticker": ticker, "scale": scale,
+                **make_plan(sig, kind, tick, MIN_RISK_PCT.get(seg, 0.0))}
         call.update(extra or {})
         found.append(call)
 
@@ -479,6 +596,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             consider("CURRENCY", name, y, 0.0025, scale=mult)
 
     # Ranking: sabse zyada score pehle, har segment se max N, total max M
+    for r in rejected:
+        print(f"[skip] {r}")
     found.sort(key=lambda c: c["score"], reverse=True)
     picked, per = [], {}
     for c in found:
