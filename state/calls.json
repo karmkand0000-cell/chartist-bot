@@ -647,6 +647,86 @@
    "msg_ids": {
     "-1004291303805": 64
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "NMDC",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "NMDC.NS",
+   "scale": 1.0,
+   "entry": 68.9,
+   "cmp": 68.9,
+   "sl": 68.65,
+   "t1": 69.1,
+   "t2": 69.35,
+   "risk": 0.23240325738500012,
+   "expiry": "2026-12-29",
+   "id": "2026-12-02|intraday|STOCK_FUT|NMDC",
+   "date": "2026-12-02",
+   "created": "2026-12-02T09:32:28.074857+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 68.65,
+   "last_check": "2026-12-02T09:32:28.074857+05:30",
+   "msg_ids": {
+    "-1004291303805": 71
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "HEROMOTOCO",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "HEROMOTOCO.NS",
+   "scale": 1.0,
+   "entry": 5434.0,
+   "cmp": 5434.0,
+   "sl": 5474.15,
+   "t1": 5393.85,
+   "t2": 5353.65,
+   "risk": 40.170837482025846,
+   "expiry": "2026-12-29",
+   "id": "2026-12-02|intraday|STOCK_FUT|HEROMOTOCO",
+   "date": "2026-12-02",
+   "created": "2026-12-02T09:32:28.074857+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 5474.15,
+   "last_check": "2026-12-02T09:32:28.074857+05:30",
+   "msg_ids": {
+    "-1004291303805": 72
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "APOLLOHOSP",
+   "side": "SELL",
+   "score": 95,
+   "tick": 0.05,
+   "ticker": "APOLLOHOSP.NS",
+   "scale": 1.0,
+   "entry": 9014.0,
+   "cmp": 9014.0,
+   "sl": 9061.55,
+   "t1": 8966.45,
+   "t2": 8918.9,
+   "risk": 47.542160571163414,
+   "id": "2026-12-02|intraday|STOCK|APOLLOHOSP",
+   "date": "2026-12-02",
+   "created": "2026-12-02T09:32:28.074857+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 9061.55,
+   "last_check": "2026-12-02T09:32:28.074857+05:30",
+   "msg_ids": {
+    "-1004291303805": 73
+   }
   }
  ],
  "meta": {
