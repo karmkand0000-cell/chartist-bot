@@ -85,6 +85,9 @@ SEGMENT_TITLES = {
     "CURRENCY": "💱 Currency",
 }
 NSE_SEGMENTS = {"INDEX_OPT", "STOCK", "STOCK_FUT"}
+# Band kiye gaye segments: inke naye calls kabhi nahi aayenge (SEGMENTS variable kuch bhi ho).
+# Dobara chalu karna ho to yahan se naam hata dein.
+DISABLED_SEGMENTS = {"CURRENCY"}
 
 
 # ---------------- Indicators ----------------
@@ -344,7 +347,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
               fetch=None, option_ltp=None, exclude=None):
     now = now or dt.datetime.now(IST)
     today = now.date()
-    segments = set(segments or SEGMENT_TITLES.keys())
+    segments = set(segments or SEGMENT_TITLES.keys()) - DISABLED_SEGMENTS
     fetch = fetch or download
     option_ltp = option_ltp or nse_option_ltp
     holidays = load_holidays()

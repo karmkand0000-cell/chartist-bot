@@ -272,7 +272,8 @@ def scan(st, now, kind, segments):
 
 def allowed_segments():
     env = [x.strip().upper() for x in os.getenv("SEGMENTS", "").split(",") if x.strip()]
-    return set(env) if env else set(scanner.SEGMENT_TITLES)
+    allowed = set(env) if env else set(scanner.SEGMENT_TITLES)
+    return allowed - scanner.DISABLED_SEGMENTS
 
 
 def main():
