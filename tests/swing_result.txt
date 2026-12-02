@@ -1,0 +1,35 @@
+
+1 Failed download:
+['BHARTIARTL.NS']: OperationalError('database is locked')
+TCM swing: breadth200 72.9%
+TCM swing: TCS grade A (81) Trend pullback
+TCM swing: AXISBANK skip, Target 1 bahut paas (0.07R)
+TCM swing: SUNPHARMA grade A (84) Breakout: Double bottom
+----- DRY RUN (Telegram par nahi bheja) -----
+<b>Chartist | HOT CALL (Swing, 15 din tak)</b>
+02 Dec 2026, 11:00 PM
+
+<b>Stocks (Cash)</b>
+<b>BUY SUNPHARMA</b>
+   Entry: above ₹1,895.50 (CMP ₹1,895.50)
+   Stop Loss: ₹1,836.25
+   Target 1: ₹1,984.80 | Target 2: ₹1,990.90
+   Hold: 15 trading din tak
+
+Note :- This Idea is for Educational Purposes. 𝑰 𝒂𝒎 𝑵𝒐𝒕 𝑺𝑬𝑩𝑰 𝑹e𝒈𝒊𝒔𝒕𝒆𝒓ed.
+[23:00:38] CALL posted: BUY SUNPHARMA score 84
+----- DRY RUN (Telegram par nahi bheja) -----
+<b>Chartist | HOT CALL (Swing, 15 din tak)</b>
+02 Dec 2026, 11:00 PM
+
+<b>Stocks (Cash)</b>
+<b>BUY TCS</b>
+   Entry: above ₹2,599.70 (CMP ₹2,522.30)
+   Stop Loss: ₹2,444.50
+   Target 1: ₹2,840.10 | Target 2: ₹3,082.00
+   Hold: 15 trading din tak
+
+Note :- This Idea is for Educational Purposes. 𝑰 𝒂𝒎 𝑵𝒐𝒕 𝑺𝑬𝑩𝑰 𝑹e𝒈𝒊𝒔𝒕𝒆𝒓ed.
+[23:00:38] CALL posted: BUY TCS score 81
+
+Aaj ki swing calls: 2
