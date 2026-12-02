@@ -38,7 +38,7 @@ MAX_CALLS = int(os.getenv("MAX_CALLS", "6") or 6)
 POST_IF_NO_CALLS = os.getenv("POST_IF_NO_CALLS", "") == "1"
 REG_TEXT = os.getenv("REGISTRATION_TEXT", "").strip()
 CALLS_DISCLAIMER = os.getenv("CALLS_DISCLAIMER", "").strip() or \
-    "⚠️ Trading mein risk hota hai. Stop loss ka hamesha palan karein."
+    "Note :- This Idea is for Educational Purposes. 𝑰 𝒂𝒎 𝑵𝒐𝒕 𝑺𝑬𝑩𝑰 𝑹e𝒈𝒊𝒔𝒕𝒆𝒓ed."
 
 INDIA = {
     "Nifty 50": "^NSEI",
@@ -309,7 +309,7 @@ def finalize(parts, calls_post=False):
     if calls_post:
         if REG_TEXT:
             parts += [esc(REG_TEXT)]
-        parts += [f"<i>{esc(CALLS_DISCLAIMER)}</i>"]
+        parts += [esc(CALLS_DISCLAIMER)]
     else:
         parts += [f"<i>{DISCLAIMER}</i>"]
     text = "\n".join(parts).strip()
