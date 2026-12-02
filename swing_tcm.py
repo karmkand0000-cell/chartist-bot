@@ -27,7 +27,7 @@ GOOD_GRADES = ("A+", "A")
 
 def _daily(tickers):
     return yf.download(sorted(set(tickers)), period="2y", interval="1d", group_by="ticker",
-                       progress=False, auto_adjust=False, threads=True)
+                       progress=False, auto_adjust=False, threads=False)
 
 
 def _df(data, t):
@@ -85,6 +85,8 @@ def find_calls(exclude=None, max_calls=2, log=print):
         if (t1 - entry) < (entry - stop):    # Target 1 kam se kam 1R door ho
             log(f"TCM swing: {s} skip, Target 1 bahut paas ({(t1 - entry) / (entry - stop):.2f}R)")
             continue
+        if t2 - t1 < 0.5 * (entry - stop):   # Target 2, Target 1 se kam se kam 0.5R aage
+            t2 = t1 + (entry - stop)
         picks.append({
             "segment": "STOCK", "name": s, "side": "BUY", "score": q["score"], "grade": q["grade"],
             "source": "TCM", "hold_days": HOLD_DAYS, "tick": 0.05, "ticker": f"{s}.NS", "scale": 1.0,
