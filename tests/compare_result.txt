@@ -1,0 +1,44 @@
+Calls per strategy, win %, avg R, net R, profit factor (PF > 1 = profit)
+
+== Bot purane niyam (score 75)  (2026-10-27 se 2026-12-02, 1408 calls, ~52.1 calls/din jis din call aayi)
+   Full exit (bot jaisa)   :  35% | +0.03R |  +39.7R | PF 1.06
+   T1 par 50% booking      :  51% | +0.02R |  +33.5R | PF 1.05
+     COMMODITY    27 calls | full  33% | +0.04R |   +1.2R | PF 1.08 | half -0.03R
+     INDEX_OPT    63 calls | full  32% | +0.12R |   +7.5R | PF 1.28 | half +0.12R
+     STOCK       629 calls | full  36% | +0.08R |  +48.0R | PF 1.18 | half +0.07R
+     STOCK_FUT   689 calls | full  33% | -0.02R |  -17.0R | PF 0.95 | half -0.02R
+     BUY         866 calls | half +0.05R
+     SELL        542 calls | half -0.01R
+
+== Bot naye niyam (85 + 8 shartein)  (2026-10-27 se 2026-12-02, 174 calls, ~7.2 calls/din jis din call aayi)
+   Full exit (bot jaisa)   :  38% | +0.13R |  +22.4R | PF 1.34
+   T1 par 50% booking      :  55% | +0.12R |  +20.4R | PF 1.31
+     COMMODITY     7 calls | full  29% | -0.35R |   -2.5R | PF 0.51 | half -0.39R
+     INDEX_OPT    11 calls | full  55% | +0.55R |   +6.1R | PF 3.02 | half +0.48R
+     STOCK        69 calls | full  36% | +0.04R |   +2.8R | PF 1.11 | half +0.07R
+     STOCK_FUT    87 calls | full  38% | +0.18R |  +16.0R | PF 1.48 | half +0.15R
+     BUY         149 calls | half +0.18R
+     SELL         25 calls | half -0.25R
+
+== trade-call-master intraday (A+/A)  (2026-10-28 se 2026-12-02, 119 calls, ~9.2 calls/din jis din call aayi)
+   Full exit (bot jaisa)   :  45% | +0.06R |   +6.7R | PF 1.15
+   T1 par 50% booking      :  52% | +0.05R |   +5.4R | PF 1.12
+     INDEX_OPT    11 calls | full  55% | +0.34R |   +3.7R | PF 1.93 | half +0.21R
+     STOCK        54 calls | full  48% | +0.09R |   +5.1R | PF 1.28 | half +0.08R
+     STOCK_FUT    54 calls | full  39% | -0.04R |   -2.2R | PF 0.90 | half -0.03R
+     BUY         117 calls | half +0.06R
+     SELL          2 calls | half -1.00R
+     grade A     119 calls | half  52% | +0.05R |   +5.4R | PF 1.12
+
+== trade-call-master swing (A+/A)  (2025-12-17 se 2026-11-27, 58 calls, ~2.9 calls/din jis din call aayi)
+   Full exit (bot jaisa)   :  41% | +0.10R |   +5.6R | PF 1.28
+   T1 par 50% booking      :  52% | +0.10R |   +6.0R | PF 1.30
+     INDEX_OPT     7 calls | full  29% | +0.02R |   +0.1R | PF 1.04 | half +0.01R
+     STOCK        29 calls | full  52% | +0.29R |   +8.5R | PF 2.23 | half +0.30R
+     STOCK_FUT    22 calls | full  32% | -0.14R |   -3.0R | PF 0.70 | half -0.13R
+     BUY          52 calls | half +0.11R
+     SELL          6 calls | half +0.04R
+     grade A      57 calls | half  51% | +0.08R |   +4.6R | PF 1.23
+     grade A+      1 calls | half 100% | +1.42R |   +1.4R | PF 1423000000.00
+
+TCM swing sirf intraday wale period mein (2026-10-27 se): 23 calls | half  43% | +0.01R |   +0.2R | PF 1.03
