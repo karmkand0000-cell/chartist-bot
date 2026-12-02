@@ -1,0 +1,27 @@
+name: Test Commodity (dry run)
+on:
+  push:
+    branches: [test/commodity-scan]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Commodity test
+        env:
+          DRY_RUN: "1"
+          PYTHONUNBUFFERED: "1"
+        run: python tests/commodity_test.py 2>&1 | grep -v "^\[warn\]" | tee tests/commodity_result.txt
+      - name: Result save
+        run: |
+          git config user.name market-bot
+          git config user.email market-bot@users.noreply.github.com
+          git add tests/commodity_result.txt
+          git commit -m "commodity test result [skip ci]" && git push
