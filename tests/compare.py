@@ -49,8 +49,10 @@ DD = dl([u[1] for u in mine] + n50 + ["^NSEI"], "2y", "1d")
 # breadth200: pichhle din tak Nifty 50 ke kitne % shares 200-DMA ke upar (look-ahead nahi)
 closes = pd.DataFrame({t: fr(DD, t)["Close"] for t in n50 if fr(DD, t) is not None})
 closes.index = closes.index.date
-above = (closes > closes.rolling(200).mean()).where(closes.rolling(200).count() >= 200)
-b200 = (above.sum(axis=1) / above.count(axis=1) * 100).shift(1)   # aaj ke liye kal ka
+above = (closes > closes.rolling(200).mean()).astype(float).where(closes.rolling(200).count() >= 200)
+cnt = above.count(axis=1).astype(float).replace(0, np.nan)
+b200 = (above.sum(axis=1).astype(float) / cnt * 100).shift(1)   # aaj ke liye kal ka
+print(f"breadth200 aaj: {b200.dropna().iloc[-1]:.1f}% ({len(closes.columns)} shares)", flush=True)
 def breadth_on(day):
     s = b200[b200.index <= day].dropna()
     return float(s.iloc[-1]) if len(s) else None
