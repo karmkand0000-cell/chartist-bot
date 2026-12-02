@@ -697,7 +697,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 5474.15,
-   "last_check": "2026-12-02T09:34:40.955220+05:30",
+   "last_check": "2026-12-02T09:46:44.423038+05:30",
    "msg_ids": {
     "-1004291303805": 72
    }
@@ -723,9 +723,89 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 9061.55,
-   "last_check": "2026-12-02T09:34:40.955220+05:30",
+   "last_check": "2026-12-02T09:46:44.423038+05:30",
    "msg_ids": {
     "-1004291303805": 73
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "MUTHOOTFIN",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "MUTHOOTFIN.NS",
+   "scale": 1.0,
+   "entry": 2491.8,
+   "cmp": 2491.8,
+   "sl": 2504.65,
+   "t1": 2478.95,
+   "t2": 2466.05,
+   "risk": 12.86698045100996,
+   "expiry": "2026-12-29",
+   "id": "2026-12-02|intraday|STOCK_FUT|MUTHOOTFIN",
+   "date": "2026-12-02",
+   "created": "2026-12-02T09:47:14.529640+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 2504.65,
+   "last_check": "2026-12-02T09:47:14.529640+05:30",
+   "msg_ids": {
+    "-1004291303805": 75
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SUZLON",
+   "side": "SELL",
+   "score": 95,
+   "tick": 0.05,
+   "ticker": "SUZLON.NS",
+   "scale": 1.0,
+   "entry": 36.2,
+   "cmp": 36.2,
+   "sl": 36.35,
+   "t1": 36.05,
+   "t2": 35.9,
+   "risk": 0.150357498395958,
+   "expiry": "2026-12-29",
+   "id": "2026-12-02|intraday|STOCK_FUT|SUZLON",
+   "date": "2026-12-02",
+   "created": "2026-12-02T09:47:14.529640+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 36.35,
+   "last_check": "2026-12-02T09:47:14.529640+05:30",
+   "msg_ids": {
+    "-1004291303805": 76
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "HINDALCO",
+   "side": "BUY",
+   "score": 83.9,
+   "tick": 0.05,
+   "ticker": "HINDALCO.NS",
+   "scale": 1.0,
+   "entry": 925.25,
+   "cmp": 925.25,
+   "sl": 920.3,
+   "t1": 930.2,
+   "t2": 935.1,
+   "risk": 4.932766711088599,
+   "id": "2026-12-02|intraday|STOCK|HINDALCO",
+   "date": "2026-12-02",
+   "created": "2026-12-02T09:47:14.529640+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 920.3,
+   "last_check": "2026-12-02T09:47:14.529640+05:30",
+   "msg_ids": {
+    "-1004291303805": 77
    }
   }
  ],
