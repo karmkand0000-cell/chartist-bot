@@ -193,7 +193,7 @@ def post_update(c, event, price=None):
         txt = f"⏹ <b>Exit</b> | {title}\n{_move(c, spot=price)}"
     else:  # cancel
         txt = f"🚫 <b>Call cancel</b> | {title}\nEntry {e} trigger nahi hua."
-    bot.send_message(txt, reply_to=c.get("msg_ids"))
+    bot.send_message(bot.strip_emoji(txt), reply_to=c.get("msg_ids"))
     log(f"UPDATE {event}: {scanner.call_title(c)}")
 
 

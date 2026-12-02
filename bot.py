@@ -12,6 +12,7 @@ Modes:
 """
 
 import os
+import re
 import sys
 import time
 import html
@@ -302,6 +303,21 @@ def build_calls(mode):
     return parts
 
 
+_EMOJI = re.compile(
+    "[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]+")
+
+
+def strip_emoji(text):
+    """Calls / updates se emoji hatao (math-bold note wale akshar bache rehte hain)."""
+    out = []
+    for line in text.split("\n"):
+        lead = len(line) - len(line.lstrip(" "))
+        body = re.sub(r"  +", " ", _EMOJI.sub("", line)).strip()
+        body = re.sub(r"(<[a-z]+>)\s+", r"\1", body)
+        out.append((" " * lead + body) if body else "")
+    return "\n".join(out)
+
+
 def finalize(parts, calls_post=False):
     parts = list(parts)
     if FOOTER:
@@ -313,6 +329,8 @@ def finalize(parts, calls_post=False):
     else:
         parts += [f"<i>{DISCLAIMER}</i>"]
     text = "\n".join(parts).strip()
+    if calls_post:
+        text = strip_emoji(text)
     if len(text) > 4000:  # Telegram limit 4096
         text = text[:3990] + "…"
     return text
