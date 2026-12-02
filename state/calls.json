@@ -807,6 +807,32 @@
    "msg_ids": {
     "-1004291303805": 77
    }
+  },
+  {
+   "segment": "STOCK",
+   "name": "SUNPHARMA",
+   "side": "SELL",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "SUNPHARMA.NS",
+   "scale": 1.0,
+   "entry": 1900.2,
+   "cmp": 1900.2,
+   "sl": 1909.2,
+   "t1": 1891.2,
+   "t2": 1882.25,
+   "risk": 8.9781925999065,
+   "id": "2026-12-02|intraday|STOCK|SUNPHARMA",
+   "date": "2026-12-02",
+   "created": "2026-12-02T10:02:02.343463+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1909.2,
+   "last_check": "2026-12-02T10:02:02.343463+05:30",
+   "msg_ids": {
+    "-1004291303805": 79
+   }
   }
  ],
  "meta": {
