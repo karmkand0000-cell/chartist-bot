@@ -2,6 +2,7 @@ name: Test Commodity (dry run)
 on:
   push:
     branches: [test/commodity-scan]
+    paths: ["tests/commodity_test.py"]
 permissions:
   contents: write
 jobs:
