@@ -1,0 +1,48 @@
+Test time: 02 Dec 2026 10:05 PM IST
+
+============================================================ 
+1) LIVE SCAN (abhi)
+============================================================
+GOLD        koi trend setup nahi (EMA order ya stretched)  [last candle 02 Dec 21:45, close 3669.10]
+SILVER      koi trend setup nahi (EMA order ya stretched)  [last candle 02 Dec 21:45, close 44.33]
+CRUDEOIL    koi trend setup nahi (EMA order ya stretched)  [last candle 02 Dec 21:45, close 86.92]
+NATURALGAS  koi trend setup nahi (EMA order ya stretched)  [last candle 02 Dec 21:45, close 3.50]
+COPPER      koi trend setup nahi (EMA order ya stretched)  [last candle 02 Dec 21:45, close 5.64]
+
+Bot ka faisla abhi: koi call nahi
+
+============================================================ 
+2) BACKTEST: purane niyam vs naye niyam
+============================================================
+
+OLD (score 75): 107 calls
+  SL 53 | T1 ke baad cost 33 | T2 19 | time exit 2
+  Profit wali 20 (19%) | Loss wali 54 | Net -15.34R | Avg -0.14R per call
+  GOLD: 22 calls +2.0R | SILVER: 21 calls -9.0R | CRUDEOIL: 21 calls -3.0R | NATURALGAS: 21 calls +2.0R | COPPER: 22 calls -7.3R
+
+NEW (85 + shartein): 21 calls
+  SL 15 | T1 ke baad cost 2 | T2 2 | time exit 2
+  Profit wali 4 (19%) | Loss wali 15 | Net -8.16R | Avg -0.39R per call
+  GOLD: 5 calls -2.5R | SILVER: 5 calls -5.0R | CRUDEOIL: 5 calls +1.0R | NATURALGAS: 4 calls +0.3R | COPPER: 2 calls -2.0R
+  Saari calls:
+   03 Nov 12:15 GOLD        SELL score  94.7 -> sl    -1.00R
+   09 Nov 17:45 GOLD        BUY  score  86.9 -> sl    -1.00R
+   11 Nov 19:30 GOLD        SELL score  92.3 -> exit  +1.52R
+   18 Nov 18:00 GOLD        SELL score   100 -> sl    -1.00R
+   25 Nov 12:15 GOLD        SELL score  88.9 -> sl    -1.00R
+   12 Nov 10:45 SILVER      SELL score  89.4 -> sl    -1.00R
+   16 Nov 11:15 SILVER      SELL score   100 -> sl    -1.00R
+   18 Nov 13:30 SILVER      SELL score  86.6 -> sl    -1.00R
+   24 Nov 13:45 SILVER      SELL score  98.7 -> sl    -1.00R
+   25 Nov 11:15 SILVER      SELL score  88.3 -> sl    -1.00R
+   04 Nov 19:00 CRUDEOIL    SELL score  99.7 -> t2    +2.00R
+   09 Nov 12:00 CRUDEOIL    SELL score  87.8 -> sl    -1.00R
+   23 Nov 18:45 CRUDEOIL    SELL score  94.7 -> t2    +2.00R
+   24 Nov 10:30 CRUDEOIL    SELL score  86.5 -> sl    -1.00R
+   25 Nov 13:15 CRUDEOIL    SELL score    95 -> sl    -1.00R
+   10 Nov 10:45 NATURALGAS  BUY  score   100 -> cost  +0.00R
+   18 Nov 21:45 NATURALGAS  BUY  score   100 -> exit  +1.32R
+   19 Nov 17:15 NATURALGAS  BUY  score  90.2 -> cost  +0.00R
+   20 Nov 22:00 NATURALGAS  BUY  score  89.3 -> sl    -1.00R
+   20 Nov 11:00 COPPER      SELL score  96.2 -> sl    -1.00R
+   24 Nov 13:45 COPPER      SELL score   100 -> sl    -1.00R
