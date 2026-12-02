@@ -24,7 +24,7 @@ Market khulte hi scanner lagatar chalta hai. Jaise hi kisi segment mein hot setu
 | 12:30 PM | Midday: indices, gainers/losers |
 | 3:45 PM | Closing bell |
 
-**Segments:** Nifty & Bank Nifty options (CE/PE, strike, expiry) • Stocks cash (Nifty 50) • Stock futures (50+ F&O stocks) • MCX (Gold, Silver, Crude, Natural Gas, Copper) • ~~Currency~~ (band hai — `calls.py` mein `DISABLED_SEGMENTS`)
+**Segments:** Nifty, Bank Nifty & Sensex options (CE/PE, strike, expiry — Sensex ki weekly expiry Thursday) • Stocks cash (Nifty 50) • Stock futures (50+ F&O stocks) • MCX (Gold, Silver, Crude, Natural Gas, Copper) • ~~Currency~~ (band hai — `calls.py` mein `DISABLED_SEGMENTS`)
 
 Ye bot GitHub Actions par chalta hai, isliye aapka computer band ho tab bhi post karta hai. Sab kuch free hai.
 

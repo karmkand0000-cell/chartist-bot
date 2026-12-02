@@ -1,6 +1,6 @@
 """
 Hot Call Engine
-Segments: Index Options (Nifty, Bank Nifty), Stocks (Cash), Stock Futures,
+Segments: Index Options (Nifty, Bank Nifty, Sensex), Stocks (Cash), Stock Futures,
           Commodity (MCX), Currency (NSE CDS).
 
 Har instrument ko technical score (0-100) milta hai:
@@ -52,9 +52,11 @@ FNO_STOCKS = [
 ]
 
 INDEX_OPTIONS = [
-    # name, yahoo, strike step, expiry type
-    ("NIFTY", "^NSEI", 50, "weekly"),
-    ("BANKNIFTY", "^NSEBANK", 100, "monthly"),
+    # name, yahoo, strike step, expiry type, expiry weekday (0=Mon, 1=Tue, 3=Thu)
+    # NSE (Nifty, Bank Nifty) ki expiry Tuesday; BSE (Sensex) ki expiry Thursday
+    ("NIFTY", "^NSEI", 50, "weekly", 1),
+    ("BANKNIFTY", "^NSEBANK", 100, "monthly", 1),
+    ("SENSEX", "^BSESN", 100, "weekly", 3),
 ]
 
 # MCX ka free data nahi milta, isliye international futures ko INR mein badalte hain.
@@ -85,6 +87,7 @@ SEGMENT_TITLES = {
     "CURRENCY": "💱 Currency",
 }
 NSE_SEGMENTS = {"INDEX_OPT", "STOCK", "STOCK_FUT"}
+SPOT_LABELS = {"NIFTY": "Nifty", "BANKNIFTY": "Bank Nifty", "SENSEX": "Sensex"}
 # Band kiye gaye segments: inke naye calls kabhi nahi aayenge (SEGMENTS variable kuch bhi ho).
 # Dobara chalu karna ho to yahan se naam hata dein.
 DISABLED_SEGMENTS = {"CURRENCY"}
@@ -221,16 +224,17 @@ def _prev_trading(d, holidays):
     return d
 
 
-def _last_tuesday(y, m):
+def _last_tuesday(y, m, weekday=1):
+    """Mahine ka aakhri Tuesday (weekday=3 dene par aakhri Thursday)."""
     nxt = dt.date(y + (m == 12), m % 12 + 1, 1)
     d = nxt - dt.timedelta(days=1)
-    while d.weekday() != 1:
+    while d.weekday() != weekday:
         d -= dt.timedelta(days=1)
     return d
 
 
-def weekly_expiry(today, holidays, skip_today=True):
-    d = today + dt.timedelta(days=(1 - today.weekday()) % 7)
+def weekly_expiry(today, holidays, skip_today=True, weekday=1):
+    d = today + dt.timedelta(days=(weekday - today.weekday()) % 7)
     for _ in range(3):
         e = _prev_trading(d, holidays)
         if e > today or (e == today and not skip_today):
@@ -239,10 +243,10 @@ def weekly_expiry(today, holidays, skip_today=True):
     return e
 
 
-def monthly_expiry(today, holidays, skip_today=True):
+def monthly_expiry(today, holidays, skip_today=True, weekday=1):
     y, m = today.year, today.month
     for _ in range(3):
-        e = _prev_trading(_last_tuesday(y, m), holidays)
+        e = _prev_trading(_last_tuesday(y, m, weekday), holidays)
         if e > today or (e == today and not skip_today):
             return e
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
@@ -355,7 +359,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
 
     tickers = []
     if "INDEX_OPT" in segments:
-        tickers += [y for _, y, _, _ in INDEX_OPTIONS]
+        tickers += [o[1] for o in INDEX_OPTIONS]
     if "STOCK" in segments:
         tickers += [f"{s}.NS" for s in NIFTY50]
     if "STOCK_FUT" in segments:
@@ -397,8 +401,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         found.append(call)
 
     if "INDEX_OPT" in segments:
-        for name, y, step, etype in INDEX_OPTIONS:
-            exp = (weekly_expiry if etype == "weekly" else monthly_expiry)(today, holidays, skip_exp_today)
+        for name, y, step, etype, wd in INDEX_OPTIONS:
+            exp = (weekly_expiry if etype == "weekly" else monthly_expiry)(today, holidays, skip_exp_today, wd)
             consider("INDEX_OPT", name, y, 0.05, extra={"step": step, "expiry": exp})
     if "STOCK" in segments:
         for s in NIFTY50:
@@ -437,7 +441,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         step = c["step"]
         c["strike"] = int(round(c["cmp"] / step) * step)
         c["opt_type"] = "CE" if c["side"] == "BUY" else "PE"
-        ltp = option_ltp(c["name"], c["expiry"], c["strike"], c["opt_type"])
+        # Sensex BSE par trade hota hai; NSE option chain mein nahi milta -> abhi spot levels
+        ltp = None if c["name"] == "SENSEX" else option_ltp(c["name"], c["expiry"], c["strike"], c["opt_type"])
         if ltp:
             d = 0.5  # ATM delta approx
             c["prem"] = {
@@ -503,7 +508,7 @@ def format_hot(calls, esc, numbered=True):
                 if c.get("prem"):
                     pr = c["prem"]
                     lines.append(f"   Premium: ₹{_p(pr['entry'], .05)} | SL ₹{_p(pr['sl'], .05)} | 🎯 ₹{_p(pr['t1'], .05)} / ₹{_p(pr['t2'], .05)}")
-                spot = "Nifty" if c["name"] == "NIFTY" else "Bank Nifty"
+                spot = SPOT_LABELS.get(c["name"], c["name"].title())
                 lines.append(f"   {spot} spot: {word} {_p(c['entry'], t)} | SL {_p(c['sl'], t)} | 🎯 {_p(c['t1'], t)} / {_p(c['t2'], t)}")
             else:
                 title = esc(call_title(c))
