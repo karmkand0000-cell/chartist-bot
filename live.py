@@ -25,6 +25,7 @@ import yfinance as yf
 
 import bot
 import calls as scanner
+import swing_tcm
 
 IST = scanner.IST
 STATE_PATH = os.path.join(scanner.HERE, "state", "calls.json")
@@ -44,6 +45,8 @@ MAX_PER_SCAN = int(_env_f("MAX_PER_SCAN", 3))
 MAX_CALLS_PER_DAY = int(_env_f("MAX_CALLS_PER_DAY", 12))
 MAX_PER_SEGMENT_DAY = int(_env_f("MAX_PER_SEGMENT_DAY", 4))
 GIT_COMMIT_STATE = os.getenv("GIT_COMMIT_STATE", "") == "1"
+TCM_SWING = os.getenv("TCM_SWING", "1") != "0"     # trade-call-master swing calls (cash stocks)
+TCM_SWING_MAX = int(_env_f("TCM_SWING_MAX", 2))
 
 T = dt.time
 # Naye intraday calls kis time window mein aayenge
@@ -108,6 +111,8 @@ def save_state(st, note="state update"):
 # ---------------- Posting ----------------
 def post_new_call(st, c, kind, now):
     label = "Intraday" if kind == "intraday" else "Swing / BTST"
+    if c.get("source") == "TCM":
+        label = f"Swing, {c['hold_days']} din tak"
     compact = c["segment"] == "INDEX_OPT" and kind == "intraday"
     if compact:
         parts = []          # index option intraday call: bina header ke, seedha call
@@ -275,7 +280,7 @@ def track(st, now):
                 c["status"] = "cancel"
                 post_update(c, "cancel")
                 changed = True
-            elif c["triggered"] and age >= 7 and now.time() >= T(15, 0):
+            elif c["triggered"] and age >= c.get("hold_days", 7) and now.time() >= T(15, 0):
                 c["status"] = "exit"
                 post_update(c, "exit", last_price)
                 changed = True
@@ -313,6 +318,22 @@ def scan(st, now, kind, segments):
         posted = True
     log(f"{kind} scan {','.join(segments)} -> {len(found)} hot")
     return posted
+
+
+def scan_tcm_swing(st, now):
+    """trade-call-master swing: sirf grade A+/A cash stock BUY."""
+    exclude = {(c["segment"], c["name"]) for c in _today_calls(st, now.date())}
+    exclude |= {(c["segment"], c["name"]) for c in st["calls"] if c["status"] in ACTIVE}
+    try:
+        found = swing_tcm.find_calls(exclude, TCM_SWING_MAX, log)
+    except Exception:
+        log("TCM swing error:\n" + traceback.format_exc())
+        return False
+    for c in found:
+        post_new_call(st, c, "swing", now)
+        st["calls"][-1]["id"] += "|tcm"
+    log(f"TCM swing scan -> {len(found)} calls")
+    return bool(found)
 
 
 def allowed_segments():
@@ -364,6 +385,8 @@ def main():
                 segs = [s for s in SWING_SEGMENTS if s in allowed]
                 if segs:
                     scan(st, now, "swing", segs)
+                if TCM_SWING and "STOCK" in allowed:
+                    scan_tcm_swing(st, now)
                 changed = True
         except Exception:
             log("error:\n" + traceback.format_exc())

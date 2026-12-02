@@ -707,6 +707,7 @@ def format_hot(calls, esc, numbered=True, heading=True):
                     f"   Entry: {word} {cur}{_p(c['entry'], t)}  (CMP {cur}{_p(c['cmp'], t)})",
                     f"   Stop Loss: {cur}{_p(c['sl'], t)}",
                     f"   🎯 Target 1: {cur}{_p(c['t1'], t)} | Target 2: {cur}{_p(c['t2'], t)}",
+                ] + ([f"   Hold: {c['hold_days']} trading din tak"] if c.get("hold_days") else []) + [
                 ]
             if seg != "INDEX_OPT":   # index call ke baad "----" line hi kaafi hai
                 lines.append("")

@@ -148,3 +148,11 @@ Call tabhi jaati hai jab **saari** shartein poori hon:
 8. Stop loss kam se kam 0.5% (index 0.35%) taaki noise se hit na ho
 
 Jo setup reject hota hai, uski wajah Actions log mein `[skip]` line mein dikhti hai.
+
+## Swing calls (trade-call-master engine)
+Roz 3:15–3:40 PM ke swing scan ke saath `swing_tcm.py` chalta hai:
+- Sirf Nifty 50 **cash stocks**, sirf **BUY**, sirf **grade A+/A** (Trade Quality Score 80+)
+- Daily chart par full technical engine (`tcm/ta_pro.py`) + market breadth (Nifty 50 ke % shares 200-DMA ke upar)
+- Target 1 kam se kam 1R door hona zaroori; din mein max 2 calls (`TCM_SWING_MAX`)
+- Hold 15 trading din tak; entry trigger 3 din mein na toote to call cancel
+- Band karna ho to GitHub variable `TCM_SWING=0`
