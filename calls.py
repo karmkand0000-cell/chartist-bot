@@ -540,7 +540,7 @@ def call_title(c):
     return f"{c['side']} {c['name']}"
 
 
-def format_hot(calls, esc, numbered=True):
+def format_hot(calls, esc, numbered=True, heading=True):
     lines = []
     order = list(SEGMENT_TITLES.keys())
     n = 0
@@ -548,7 +548,8 @@ def format_hot(calls, esc, numbered=True):
         seg_calls = [c for c in calls if c["segment"] == seg]
         if not seg_calls:
             continue
-        lines += [f"<b>{SEGMENT_TITLES[seg]}</b>"]
+        if heading:
+            lines += [f"<b>{SEGMENT_TITLES[seg]}</b>"]
         for c in seg_calls:
             n += 1
             num = f"{n}) " if numbered else ""
@@ -561,16 +562,13 @@ def format_hot(calls, esc, numbered=True):
                 e = dt.date.fromisoformat(e) if isinstance(e, str) else e
                 exp = e.strftime("%d %b").upper()
                 lines.append(f"{num}{dot} <b>{esc(call_title(c))}</b> | Exp {exp}")
-                lines.append("")
                 t3 = c.get("t3", c["t2"])
                 if c.get("prem"):
                     pr = c["prem"]
                     q = lambda x: _p(x, .05).replace(".00", "")
                     lines += [
                         f"<b>ABOVE {q(pr['entry'])}</b>",
-                        "",
                         f"Maintain Strict SL: <b>{q(pr['sl'])}</b>",
-                        "",
                         f"🎯 TARGET: <b>{q(pr['t1'])}, {q(pr['t2'])}, {q(pr.get('t3', pr['t2']))}</b>",
                     ]
                 else:
@@ -578,9 +576,7 @@ def format_hot(calls, esc, numbered=True):
                     spot = SPOT_LABELS.get(c["name"], c["name"].title())
                     lines += [
                         f"<b>{spot} spot {word.upper()} {_p(c['entry'], t)}</b>",
-                        "",
                         f"Maintain Strict SL: <b>{_p(c['sl'], t)}</b> (spot)",
-                        "",
                         f"🎯 TARGET (spot): <b>{_p(c['t1'], t)}, {_p(c['t2'], t)}, {_p(t3, t)}</b>",
                     ]
                 lines.append("-" * 40)
@@ -593,5 +589,6 @@ def format_hot(calls, esc, numbered=True):
                     f"   Stop Loss: {cur}{_p(c['sl'], t)}",
                     f"   🎯 Target 1: {cur}{_p(c['t1'], t)} | Target 2: {cur}{_p(c['t2'], t)}",
                 ]
-            lines.append("")
+            if seg != "INDEX_OPT":   # index call ke baad "----" line hi kaafi hai
+                lines.append("")
     return lines
