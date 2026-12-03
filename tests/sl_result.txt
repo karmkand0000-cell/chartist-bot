@@ -1,50 +1,35 @@
 Bot naye niyam ki calls (25 trading din), charges ghata kar. Net % = trade value par kamai.\n
-STRUCT_1.5R_3R          183 calls | SL hit  11% | T2 hit   4% | jeet(net)  49% | avg net/call +0.116% | kul net  +21.2% | PF 1.37 | 50%-booking net +0.093%
-SL1%_1R_2R              183 calls | SL hit  20% | T2 hit   7% | jeet(net)  43% | avg net/call +0.021% | kul net   +3.9% | PF 1.07 | 50%-booking net +0.023%
-SL1%_1.5R_3R            183 calls | SL hit  21% | T2 hit   5% | jeet(net)  46% | avg net/call +0.067% | kul net  +12.2% | PF 1.21 | 50%-booking net +0.057%
-SL1%_2R_3R              183 calls | SL hit  22% | T2 hit   5% | jeet(net)  46% | avg net/call +0.057% | kul net  +10.4% | PF 1.17 | 50%-booking net +0.050%
-SL1%_2R_4R              183 calls | SL hit  22% | T2 hit   5% | jeet(net)  46% | avg net/call +0.065% | kul net  +11.9% | PF 1.20 | 50%-booking net +0.054%
-SL1%_2.5R_5R            183 calls | SL hit  22% | T2 hit   5% | jeet(net)  46% | avg net/call +0.076% | kul net  +13.9% | PF 1.23 | 50%-booking net +0.061%
-SL1%_3R_6R              183 calls | SL hit  22% | T2 hit   5% | jeet(net)  46% | avg net/call +0.087% | kul net  +15.9% | PF 1.26 | 50%-booking net +0.072%
+STRUCT_1.5R_3R          180 calls | SL hit  11% | T2 hit   4% | jeet(net)  49% | avg net/call +0.129% | kul net  +23.3% | PF 1.43 | 50%-booking net +0.106%
+SL1%_3R_6R              180 calls | SL hit  22% | T2 hit   6% | jeet(net)  47% | avg net/call +0.102% | kul net  +18.4% | PF 1.32 | 50%-booking net +0.087%
+STRUCTmin1%_1R_2R       180 calls | SL hit  10% | T2 hit   4% | jeet(net)  47% | avg net/call +0.067% | kul net  +12.0% | PF 1.22 | 50%-booking net +0.063%
+STRUCTmin1%_1.5R_3R     180 calls | SL hit  10% | T2 hit   4% | jeet(net)  49% | avg net/call +0.133% | kul net  +24.0% | PF 1.44 | 50%-booking net +0.112%
+STRUCTmin1%_2R_4R       180 calls | SL hit  10% | T2 hit   3% | jeet(net)  49% | avg net/call +0.102% | kul net  +18.4% | PF 1.33 | 50%-booking net +0.104%
+STRUCTmin1%_3R_6R       180 calls | SL hit  10% | T2 hit   3% | jeet(net)  49% | avg net/call +0.102% | kul net  +18.4% | PF 1.33 | 50%-booking net +0.118%
 \nSegment-wise:
 INDEX_OPT STRUCT_1.5R_3R   11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.332% | kul net   +3.6% | PF 3.46 | 50%-booking net +0.285%
-INDEX_OPT SL1%_1R_2R     11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.266% | kul net   +2.9% | PF 2.60 | 50%-booking net +0.203%
-INDEX_OPT SL1%_1.5R_3R   11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.300% | kul net   +3.3% | PF 2.80 | 50%-booking net +0.260%
-INDEX_OPT SL1%_2R_3R     11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.300% | kul net   +3.3% | PF 2.80 | 50%-booking net +0.283%
-INDEX_OPT SL1%_2R_4R     11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.300% | kul net   +3.3% | PF 2.80 | 50%-booking net +0.283%
-INDEX_OPT SL1%_2.5R_5R   11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.300% | kul net   +3.3% | PF 2.80 | 50%-booking net +0.300%
 INDEX_OPT SL1%_3R_6R     11 calls | SL hit   9% | T2 hit   9% | jeet(net)  55% | avg net/call +0.300% | kul net   +3.3% | PF 2.80 | 50%-booking net +0.300%
-STOCK STRUCT_1.5R_3R     69 calls | SL hit   4% | T2 hit   1% | jeet(net)  48% | avg net/call +0.010% | kul net   +0.7% | PF 1.04 | 50%-booking net +0.004%
-STOCK SL1%_1R_2R         69 calls | SL hit  16% | T2 hit   4% | jeet(net)  46% | avg net/call -0.015% | kul net   -1.1% | PF 0.94 | 50%-booking net -0.012%
-STOCK SL1%_1.5R_3R       69 calls | SL hit  17% | T2 hit   1% | jeet(net)  48% | avg net/call -0.032% | kul net   -2.2% | PF 0.89 | 50%-booking net -0.034%
-STOCK SL1%_2R_3R         69 calls | SL hit  17% | T2 hit   1% | jeet(net)  48% | avg net/call -0.032% | kul net   -2.2% | PF 0.89 | 50%-booking net -0.028%
-STOCK SL1%_2R_4R         69 calls | SL hit  17% | T2 hit   1% | jeet(net)  48% | avg net/call -0.032% | kul net   -2.2% | PF 0.89 | 50%-booking net -0.028%
-STOCK SL1%_2.5R_5R       69 calls | SL hit  17% | T2 hit   1% | jeet(net)  48% | avg net/call -0.032% | kul net   -2.2% | PF 0.89 | 50%-booking net -0.031%
-STOCK SL1%_3R_6R         69 calls | SL hit  17% | T2 hit   1% | jeet(net)  48% | avg net/call -0.032% | kul net   -2.2% | PF 0.89 | 50%-booking net -0.032%
-STOCK_FUT STRUCT_1.5R_3R   84 calls | SL hit   8% | T2 hit   5% | jeet(net)  50% | avg net/call +0.185% | kul net  +15.5% | PF 1.62 | 50%-booking net +0.152%
-STOCK_FUT SL1%_1R_2R     84 calls | SL hit  15% | T2 hit  11% | jeet(net)  45% | avg net/call +0.161% | kul net  +13.6% | PF 1.62 | 50%-booking net +0.142%
-STOCK_FUT SL1%_1.5R_3R   84 calls | SL hit  17% | T2 hit   7% | jeet(net)  46% | avg net/call +0.173% | kul net  +14.5% | PF 1.62 | 50%-booking net +0.160%
-STOCK_FUT SL1%_2R_3R     84 calls | SL hit  18% | T2 hit   7% | jeet(net)  48% | avg net/call +0.162% | kul net  +13.6% | PF 1.56 | 50%-booking net +0.148%
-STOCK_FUT SL1%_2R_4R     84 calls | SL hit  18% | T2 hit   7% | jeet(net)  48% | avg net/call +0.174% | kul net  +14.6% | PF 1.60 | 50%-booking net +0.154%
-STOCK_FUT SL1%_2.5R_5R   84 calls | SL hit  18% | T2 hit   7% | jeet(net)  48% | avg net/call +0.186% | kul net  +15.6% | PF 1.64 | 50%-booking net +0.168%
-STOCK_FUT SL1%_3R_6R     84 calls | SL hit  18% | T2 hit   7% | jeet(net)  48% | avg net/call +0.198% | kul net  +16.6% | PF 1.69 | 50%-booking net +0.180%
-COMMODITY STRUCT_1.5R_3R   19 calls | SL hit  47% | T2 hit  11% | jeet(net)  42% | avg net/call +0.073% | kul net   +1.4% | PF 1.11 | 50%-booking net +0.044%
-COMMODITY SL1%_1R_2R     19 calls | SL hit  63% | T2 hit   0% | jeet(net)  11% | avg net/call -0.608% | kul net  -11.6% | PF 0.14 | 50%-booking net -0.482%
-COMMODITY SL1%_1.5R_3R   19 calls | SL hit  63% | T2 hit  11% | jeet(net)  32% | avg net/call -0.179% | kul net   -3.4% | PF 0.74 | 50%-booking net -0.188%
-COMMODITY SL1%_2R_3R     19 calls | SL hit  68% | T2 hit  11% | jeet(net)  32% | avg net/call -0.231% | kul net   -4.4% | PF 0.69 | 50%-booking net -0.236%
-COMMODITY SL1%_2R_4R     19 calls | SL hit  68% | T2 hit  11% | jeet(net)  32% | avg net/call -0.204% | kul net   -3.9% | PF 0.72 | 50%-booking net -0.222%
-COMMODITY SL1%_2.5R_5R   19 calls | SL hit  68% | T2 hit  11% | jeet(net)  32% | avg net/call -0.151% | kul net   -2.9% | PF 0.80 | 50%-booking net -0.218%
+INDEX_OPT STRUCTmin1%_1R_2R   11 calls | SL hit   0% | T2 hit   9% | jeet(net)  55% | avg net/call +0.306% | kul net   +3.4% | PF 3.41 | 50%-booking net +0.243%
+INDEX_OPT STRUCTmin1%_1.5R_3R   11 calls | SL hit   0% | T2 hit   9% | jeet(net)  55% | avg net/call +0.340% | kul net   +3.7% | PF 3.68 | 50%-booking net +0.300%
+INDEX_OPT STRUCTmin1%_2R_4R   11 calls | SL hit   0% | T2 hit   9% | jeet(net)  55% | avg net/call +0.340% | kul net   +3.7% | PF 3.68 | 50%-booking net +0.323%
+INDEX_OPT STRUCTmin1%_3R_6R   11 calls | SL hit   0% | T2 hit   9% | jeet(net)  55% | avg net/call +0.340% | kul net   +3.7% | PF 3.68 | 50%-booking net +0.340%
+STOCK STRUCT_1.5R_3R     66 calls | SL hit   5% | T2 hit   2% | jeet(net)  50% | avg net/call +0.040% | kul net   +2.6% | PF 1.18 | 50%-booking net +0.034%
+STOCK SL1%_3R_6R         66 calls | SL hit  15% | T2 hit   2% | jeet(net)  50% | avg net/call +0.004% | kul net   +0.3% | PF 1.02 | 50%-booking net +0.004%
+STOCK STRUCTmin1%_1R_2R   66 calls | SL hit   3% | T2 hit   2% | jeet(net)  50% | avg net/call +0.042% | kul net   +2.7% | PF 1.19 | 50%-booking net +0.049%
+STOCK STRUCTmin1%_1.5R_3R   66 calls | SL hit   3% | T2 hit   2% | jeet(net)  50% | avg net/call +0.045% | kul net   +3.0% | PF 1.20 | 50%-booking net +0.039%
+STOCK STRUCTmin1%_2R_4R   66 calls | SL hit   3% | T2 hit   2% | jeet(net)  50% | avg net/call +0.045% | kul net   +3.0% | PF 1.20 | 50%-booking net +0.043%
+STOCK STRUCTmin1%_3R_6R   66 calls | SL hit   3% | T2 hit   2% | jeet(net)  50% | avg net/call +0.045% | kul net   +3.0% | PF 1.20 | 50%-booking net +0.045%
+STOCK_FUT STRUCT_1.5R_3R   84 calls | SL hit   8% | T2 hit   5% | jeet(net)  50% | avg net/call +0.185% | kul net  +15.6% | PF 1.62 | 50%-booking net +0.153%
+STOCK_FUT SL1%_3R_6R     84 calls | SL hit  18% | T2 hit   7% | jeet(net)  48% | avg net/call +0.199% | kul net  +16.7% | PF 1.69 | 50%-booking net +0.181%
+STOCK_FUT STRUCTmin1%_1R_2R   84 calls | SL hit   8% | T2 hit   4% | jeet(net)  49% | avg net/call +0.153% | kul net  +12.8% | PF 1.51 | 50%-booking net +0.122%
+STOCK_FUT STRUCTmin1%_1.5R_3R   84 calls | SL hit   8% | T2 hit   4% | jeet(net)  50% | avg net/call +0.191% | kul net  +16.1% | PF 1.64 | 50%-booking net +0.164%
+STOCK_FUT STRUCTmin1%_2R_4R   84 calls | SL hit   8% | T2 hit   2% | jeet(net)  49% | avg net/call +0.120% | kul net  +10.1% | PF 1.40 | 50%-booking net +0.137%
+STOCK_FUT STRUCTmin1%_3R_6R   84 calls | SL hit   8% | T2 hit   2% | jeet(net)  49% | avg net/call +0.120% | kul net  +10.1% | PF 1.40 | 50%-booking net +0.156%
+COMMODITY STRUCT_1.5R_3R   19 calls | SL hit  47% | T2 hit  11% | jeet(net)  42% | avg net/call +0.075% | kul net   +1.4% | PF 1.11 | 50%-booking net +0.045%
 COMMODITY SL1%_3R_6R     19 calls | SL hit  68% | T2 hit  11% | jeet(net)  32% | avg net/call -0.099% | kul net   -1.9% | PF 0.87 | 50%-booking net -0.165%
+COMMODITY STRUCTmin1%_1R_2R   19 calls | SL hit  47% | T2 hit  11% | jeet(net)  21% | avg net/call -0.364% | kul net   -6.9% | PF 0.52 | 50%-booking net -0.261%
+COMMODITY STRUCTmin1%_1.5R_3R   19 calls | SL hit  47% | T2 hit  11% | jeet(net)  42% | avg net/call +0.065% | kul net   +1.2% | PF 1.09 | 50%-booking net +0.027%
+COMMODITY STRUCTmin1%_2R_4R   19 calls | SL hit  47% | T2 hit  11% | jeet(net)  42% | avg net/call +0.087% | kul net   +1.7% | PF 1.12 | 50%-booking net +0.043%
+COMMODITY STRUCTmin1%_3R_6R   19 calls | SL hit  47% | T2 hit  11% | jeet(net)  42% | avg net/call +0.087% | kul net   +1.7% | PF 1.12 | 50%-booking net +0.076%
 \nBUY vs SELL (SL1% variants):
-BUY SL1%_1R_2R          152 calls | SL hit  17% | T2 hit   8% | jeet(net)  47% | avg net/call +0.084% | kul net  +12.8% | PF 1.31 | 50%-booking net +0.079%
-BUY SL1%_1.5R_3R        152 calls | SL hit  18% | T2 hit   5% | jeet(net)  48% | avg net/call +0.081% | kul net  +12.3% | PF 1.28 | 50%-booking net +0.080%
-BUY SL1%_2R_3R          152 calls | SL hit  20% | T2 hit   5% | jeet(net)  49% | avg net/call +0.068% | kul net  +10.4% | PF 1.23 | 50%-booking net +0.063%
-BUY SL1%_2R_4R          152 calls | SL hit  20% | T2 hit   5% | jeet(net)  49% | avg net/call +0.075% | kul net  +11.4% | PF 1.25 | 50%-booking net +0.067%
-BUY SL1%_2.5R_5R        152 calls | SL hit  20% | T2 hit   5% | jeet(net)  49% | avg net/call +0.082% | kul net  +12.4% | PF 1.27 | 50%-booking net +0.073%
-BUY SL1%_3R_6R          152 calls | SL hit  20% | T2 hit   5% | jeet(net)  49% | avg net/call +0.088% | kul net  +13.4% | PF 1.29 | 50%-booking net +0.078%
-SELL SL1%_1R_2R          31 calls | SL hit  35% | T2 hit   3% | jeet(net)  23% | avg net/call -0.288% | kul net   -8.9% | PF 0.39 | 50%-booking net -0.250%
-SELL SL1%_1.5R_3R        31 calls | SL hit  35% | T2 hit  10% | jeet(net)  35% | avg net/call -0.002% | kul net   -0.1% | PF 1.00 | 50%-booking net -0.059%
-SELL SL1%_2R_3R          31 calls | SL hit  35% | T2 hit  10% | jeet(net)  35% | avg net/call -0.002% | kul net   -0.1% | PF 1.00 | 50%-booking net -0.016%
-SELL SL1%_2R_4R          31 calls | SL hit  35% | T2 hit  10% | jeet(net)  35% | avg net/call +0.015% | kul net   +0.5% | PF 1.03 | 50%-booking net -0.007%
-SELL SL1%_2.5R_5R        31 calls | SL hit  35% | T2 hit  10% | jeet(net)  35% | avg net/call +0.047% | kul net   +1.5% | PF 1.10 | 50%-booking net +0.003%
-SELL SL1%_3R_6R          31 calls | SL hit  35% | T2 hit  10% | jeet(net)  35% | avg net/call +0.080% | kul net   +2.5% | PF 1.17 | 50%-booking net +0.039%
+BUY SL1%_3R_6R          149 calls | SL hit  19% | T2 hit   5% | jeet(net)  50% | avg net/call +0.106% | kul net  +15.9% | PF 1.37 | 50%-booking net +0.096%
+SELL SL1%_3R_6R          31 calls | SL hit  35% | T2 hit  10% | jeet(net)  35% | avg net/call +0.081% | kul net   +2.5% | PF 1.17 | 50%-booking net +0.041%
