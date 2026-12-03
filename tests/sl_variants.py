@@ -101,23 +101,17 @@ def simulate(df, i, side, entry, stop, t1, t2, sq_time, trigger=False, hold_bars
     return {"full": round(full, 3), "half": round(half, 3)}
 
 rows = []
-VARIANTS = ["A_abhi_15mATR", "B_1hATR", "C_structure_1.5R3R", "D_dailyATR40"]
+# (naam, SL type, T1 multiple, T2 multiple)
+VARIANTS = [("STRUCT_1.5R_3R", "struct", 1.5, 3.0)] + [
+    (f"SL1%_{a}R_{b}R", "pct1", a, b) for a, b in ((1, 2), (1.5, 3), (2, 3), (2, 4), (2.5, 5), (3, 6))]
 
 def risk_for(v, sig, win, dd_prev, entry, side, min_pct):
+    if v[1] == "pct1":
+        return entry * 0.01
     a15 = sig["atr"]
-    if v == "A_abhi_15mATR":
-        r = 1.2 * a15
-    elif v == "B_1hATR":
-        hh = C._hourly(win)
-        r = float(C.atr(hh, 14).iloc[-1]) if len(hh) > 20 else 1.2 * a15
-    elif v == "C_structure_1.5R3R":
-        lb = win.iloc[-9:-1]
-        lvl = lb["Low"].min() - 0.1 * a15 if side > 0 else lb["High"].max() + 0.1 * a15
-        r = abs(entry - lvl)
-        r = min(r, entry * 0.02)
-    else:
-        r = 0.4 * float(C.atr(dd_prev, 14).iloc[-1]) if len(dd_prev) > 20 else 1.2 * a15
-    return max(r, entry * min_pct / 100)
+    lb = win.iloc[-9:-1]
+    lvl = lb["Low"].min() - 0.1 * a15 if side > 0 else lb["High"].max() + 0.1 * a15
+    return max(min(abs(entry - lvl), entry * 0.02), entry * min_pct / 100)
 
 for name, y, seg, tick in mine:
     df = fr(D15, y); dd = fr(DD, y)
@@ -144,12 +138,12 @@ for name, y, seg, tick in mine:
         first = close_t <= dt.time(9, 45) if nse else False
         for v in VARIANTS:
             r = risk_for(v, sig, win, dd[dd.index.date < day], e, s, C.MIN_RISK_PCT.get(seg, 0))
-            m1, m2 = (1.5, 3.0) if v.startswith("C") else (1.0, 2.0)
+            m1, m2 = v[2], v[3]
             res = simulate(df, i, s, e, e - s * r, e + s * m1 * r, e + s * m2 * r, SQ)
             if res:
-                rows.append({"variant": v, "name": name, "segment": seg, "time": ts, "first_candle": first,
+                rows.append({"variant": v[0], "name": name, "side": sig["side"], "segment": seg, "time": ts, "first_candle": first,
                              "risk_pct": round(r / e * 100, 2), "R_full": res["full"], "R_half": res["half"],
-                             "pct_full": round(res["full"] * r / e * 100, 3)})
+                             "pct_full": round(res["full"] * r / e * 100, 3), "pct_half": round(res["half"] * r / e * 100, 3)})
     print(f"  {name}: done", flush=True)
 
 os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
