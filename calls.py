@@ -658,6 +658,8 @@ def call_title(c):
         return f"{c['side']} {c['name']} (MCX)"
     if c.get("source") == "TCM":
         return f"{c['side']} {c['name']} (Swing)"
+    if c.get("kind") == "swing":
+        return f"{c['side']} {c['name']} (Swing / BTST)"
     return f"{c['side']} {c['name']}"
 
 

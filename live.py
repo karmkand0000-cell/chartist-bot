@@ -110,14 +110,10 @@ def save_state(st, note="state update"):
 
 # ---------------- Posting ----------------
 def post_new_call(st, c, kind, now):
-    label = "Intraday" if kind == "intraday" else "Swing / BTST"
+    # Header (brand / HOT CALL / time) kisi call mein nahi; seedha call
     compact = (c["segment"] == "INDEX_OPT" and kind == "intraday") or c.get("source") == "TCM"
-    if compact:
-        parts = []          # index option intraday call: bina header ke, seedha call
-    else:
-        parts = [f"<b>{bot.esc(bot.BRAND)} | 🔥 HOT CALL ({label})</b>",
-                 f"⏰ {now.strftime('%d %b %Y, %I:%M %p')}", ""]
-    parts += scanner.format_hot([c], bot.esc, numbered=False, heading=not compact)
+    c = dict(c, kind=kind)
+    parts = scanner.format_hot([c], bot.esc, numbered=False, heading=not compact)
     ids = bot.send_message(bot.finalize(parts, calls_post=True))
     if not ids:
         log(f"post fail: {c['name']}")
