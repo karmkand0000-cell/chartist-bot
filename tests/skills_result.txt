@@ -1,0 +1,22 @@
+Dono skill repos, Indian shares (Nifty 50 + 50 F&O stocks), daily, Jun 2021 se. R = SL ki doori ke guna (charges ke baad, INDIA strategies mein).
+
+INDIA 52w-high                       623 trades ( 125/saal) | jeet  34% | SL(<=-0.9R)  46% | >=2R  16% | >=3R  12% | avg +0.50R | PF 1.84
+INDIA bollinger-reversion           1672 trades ( 322/saal) | jeet  65% | SL(<=-0.9R)  22% | >=2R   0% | >=3R   0% | avg +0.05R | PF 1.18
+INDIA donchian-breakout             1881 trades ( 362/saal) | jeet  33% | SL(<=-0.9R)  45% | >=2R  12% | >=3R   8% | avg +0.18R | PF 1.32
+INDIA ema-pullback                  2829 trades ( 545/saal) | jeet  40% | SL(<=-0.9R)  35% | >=2R   1% | >=3R   0% | avg +0.05R | PF 1.11
+INDIA rsi-reversion                 2933 trades ( 565/saal) | jeet  63% | SL(<=-0.9R)  10% | >=2R   0% | >=3R   0% | avg +0.02R | PF 1.11
+INDIA sma-cross                     1042 trades ( 201/saal) | jeet  37% | SL(<=-0.9R)  39% | >=2R  14% | >=3R  10% | avg +0.53R | PF 2.06
+US vcp (Minervini)                    94 trades (  17/saal) | jeet  52% | SL(<=-0.9R)  17% | >=2R   4% | >=3R   3% | avg +0.27R | PF 2.07
+
+US VCP: trade ke dauran 2R tak 15%, 3R tak 4%, 5R tak 0%
+
+Saal-wise avg R (har strategy):
+yr                          2021  2022  2023  2024  2025  2026
+source strategy                                               
+INDIA  52w-high            -0.96 -0.44  1.93 -0.02  0.12 -0.53
+       bollinger-reversion  0.14 -0.07  0.05  0.09  0.16 -0.25
+       donchian-breakout   -0.30 -0.30  1.37 -0.14 -0.04 -0.16
+       ema-pullback        -0.08 -0.11  0.34  0.09 -0.06 -0.26
+       rsi-reversion       -0.06 -0.06  0.07  0.04  0.04 -0.05
+       sma-cross           -0.18 -0.44  2.62  0.14  0.12 -0.32
+US     vcp (Minervini)      0.72  0.02  0.18 -0.08  0.21  0.52
