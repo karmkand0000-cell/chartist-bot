@@ -1,0 +1,24 @@
+Bot naye niyam ki calls (pichhle ~40 trading din). R = SL ki doori ke guna. 'Pahunchi' = trade ke dauran price itna gaya.
+
+A abhi: fixed 1.5R/3R, intraday           275 calls | SL   7% | 2R tak   2% | 3R tak   0% | 5R tak   0% | profit mein  58% | avg +0.15R | kul  +41.0R | PF 1.93
+B + posture filter                        130 calls | SL   5% | 2R tak   2% | 3R tak   1% | 5R tak   0% | profit mein  65% | avg +0.22R | kul  +28.8R | PF 2.75
+C trailing, intraday                      275 calls | SL   7% | 2R tak   2% | 3R tak   0% | 5R tak   0% | profit mein  57% | avg +0.15R | kul  +40.1R | PF 1.91
+D posture + trailing, intraday            130 calls | SL   5% | 2R tak   2% | 3R tak   1% | 5R tak   0% | profit mein  64% | avg +0.21R | kul  +27.8R | PF 2.70
+E posture + trailing, 3 din tak           130 calls | SL  38% | 2R tak  24% | 3R tak  10% | 5R tak   2% | profit mein  37% | avg +0.24R | kul  +30.8R | PF 1.61
+F posture + trailing, 5 din tak           130 calls | SL  40% | 2R tak  28% | 3R tak  11% | 5R tak   2% | profit mein  34% | avg +0.22R | kul  +28.9R | PF 1.56
+G posture + fixed 1.5R/3R, 5 din tak      130 calls | SL  48% | 2R tak  32% | 3R tak  18% | 5R tak   0% | profit mein  29% | avg +0.16R | kul  +20.4R | PF 1.33
+
+Segment-wise (D, E, F):
+STOCK D posture + trailing, intrad         63 calls | SL   3% | 2R tak   0% | 3R tak   0% | 5R tak   0% | profit mein  62% | avg +0.12R | kul   +7.8R | PF 2.01
+STOCK E posture + trailing, 3 din          63 calls | SL  49% | 2R tak  24% | 3R tak  10% | 5R tak   3% | profit mein  29% | avg +0.12R | kul   +7.5R | PF 1.24
+STOCK F posture + trailing, 5 din          63 calls | SL  49% | 2R tak  27% | 3R tak  10% | 5R tak   3% | profit mein  27% | avg +0.10R | kul   +6.6R | PF 1.21
+STOCK_FUT D posture + trailing, intrad     54 calls | SL   6% | 2R tak   2% | 3R tak   2% | 5R tak   0% | profit mein  63% | avg +0.27R | kul  +14.8R | PF 2.95
+STOCK_FUT E posture + trailing, 3 din      54 calls | SL  26% | 2R tak  28% | 3R tak  13% | 5R tak   2% | profit mein  50% | avg +0.45R | kul  +24.1R | PF 2.72
+STOCK_FUT F posture + trailing, 5 din      54 calls | SL  28% | 2R tak  31% | 3R tak  15% | 5R tak   2% | profit mein  44% | avg +0.47R | kul  +25.3R | PF 2.68
+INDEX_OPT D posture + trailing, intrad     13 calls | SL   8% | 2R tak   8% | 3R tak   0% | 5R tak   0% | profit mein  77% | avg +0.41R | kul   +5.3R | PF 5.71
+INDEX_OPT E posture + trailing, 3 din      13 calls | SL  38% | 2R tak   8% | 3R tak   0% | 5R tak   0% | profit mein  23% | avg -0.06R | kul   -0.8R | PF 0.84
+INDEX_OPT F posture + trailing, 5 din      13 calls | SL  46% | 2R tak  15% | 3R tak   0% | 5R tak   0% | profit mein  23% | avg -0.22R | kul   -2.9R | PF 0.51
+
+BUY vs SELL (F):
+BUY                                        60 calls | SL  35% | 2R tak  33% | 3R tak  12% | 5R tak   3% | profit mein  43% | avg +0.42R | kul  +25.2R | PF 2.19
+SELL                                       70 calls | SL  44% | 2R tak  23% | 3R tak  10% | 5R tak   1% | profit mein  26% | avg +0.05R | kul   +3.7R | PF 1.12
