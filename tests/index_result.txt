@@ -1,0 +1,17 @@
+NIFTY: 1483 bars, 2026-09-04 se 2026-12-03
+BANKNIFTY: 1483 bars, 2026-09-04 se 2026-12-03
+SENSEX: 1482 bars, 2026-09-04 se 2026-12-03
+FINNIFTY: 1483 bars, 2026-09-04 se 2026-12-03
+MIDCPNIFTY: 1483 bars, 2026-09-04 se 2026-12-03
+BANKEX: 1482 bars, 2026-09-04 se 2026-12-03
+
+60 trading din. R = SL ki doori ke guna me kamai (T1 1.5R, T2 3R). Spot ke hisaab se, option premium nahi.
+
+V0 abhi (85 + sab, 1/din)         28 calls (0.47/din) | T1 hit   7% | SL   0% | jeet  61% | avg +0.23R | PF 3.65 | BANKNIFTY:10/+0.23 FINNIFTY:7/+0.21 NIFTY:6/+0.40 SENSEX:5/+0.08
+V1 score 80                       34 calls (0.57/din) | T1 hit   6% | SL   0% | jeet  59% | avg +0.24R | PF 3.22 | BANKNIFTY:11/+0.19 FINNIFTY:10/+0.20 NIFTY:7/+0.51 SENSEX:6/+0.08
+V2 candle shart hatao             30 calls (0.50/din) | T1 hit   7% | SL   0% | jeet  60% | avg +0.25R | PF 3.95 | BANKNIFTY:10/+0.23 FINNIFTY:8/+0.18 NIFTY:6/+0.40 SENSEX:6/+0.22
+V3 daily shart hatao              41 calls (0.68/din) | T1 hit   5% | SL   0% | jeet  54% | avg +0.17R | PF 2.62 | BANKEX:7/-0.11 BANKNIFTY:10/+0.23 FINNIFTY:8/+0.17 MIDCPNIFTY:5/+0.26 NIFTY:6/+0.40 SENSEX:5/+0.08
+V4 1h shart hatao                 33 calls (0.55/din) | T1 hit   6% | SL   0% | jeet  61% | avg +0.22R | PF 3.75 | BANKNIFTY:10/+0.23 FINNIFTY:10/+0.20 NIFTY:8/+0.33 SENSEX:5/+0.08
+V5 ADX 18                         28 calls (0.47/din) | T1 hit   7% | SL   0% | jeet  61% | avg +0.23R | PF 3.65 | BANKNIFTY:10/+0.23 FINNIFTY:7/+0.21 NIFTY:6/+0.40 SENSEX:5/+0.08
+V6 nifty shart hatao              28 calls (0.47/din) | T1 hit   7% | SL   0% | jeet  61% | avg +0.23R | PF 3.65 | BANKNIFTY:10/+0.23 FINNIFTY:7/+0.21 NIFTY:6/+0.40 SENSEX:5/+0.08
+V7 sab shartein, din mein 3 tak   28 calls (0.47/din) | T1 hit   7% | SL   0% | jeet  61% | avg +0.23R | PF 3.65 | BANKNIFTY:10/+0.23 FINNIFTY:7/+0.21 NIFTY:6/+0.40 SENSEX:5/+0.08
