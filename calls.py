@@ -223,7 +223,10 @@ MIN_SCORE = 85          # isse kam score par call kabhi nahi (env kuch bhi ho)
 MIN_ADX = 22            # trend hona zaroori; sideways market mein call nahi
 MIN_VOL_RATIO = 1.2     # stocks/futures/MCX: volume average se 20% zyada
 MAX_RISK_PCT = 2.0      # intraday SL kabhi 2% se zyada door nahi
-MIN_RISK_PCT = {"INDEX_OPT": 0.35, "STOCK": 0.5, "STOCK_FUT": 0.5, "COMMODITY": 0.5, "CURRENCY": 0.15}
+# SL kam se kam 1% (structure SL zyada door ho to wahi). Backtest (180 calls, charges ghata kar):
+# structure + min 1% + targets 1.5R/3R = sabse achha (net +0.13%/call, PF 1.44, SL hit 10%);
+# fixed 1% SL ya bade targets (2R/4R, 3R/6R) se net kamai kam hui.
+MIN_RISK_PCT = {"INDEX_OPT": 1.0, "STOCK": 1.0, "STOCK_FUT": 1.0, "COMMODITY": 1.0, "CURRENCY": 1.0}
 NO_VOLUME_SEGMENTS = {"INDEX_OPT", "CURRENCY"}   # index ka volume data nahi milta
 
 
