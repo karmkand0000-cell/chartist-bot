@@ -1,0 +1,31 @@
+Long setups scanned: 183 | grade counts: {'B': 79, 'C': 60, 'D': 24, 'A': 18, 'A+': 2}
+
+A+/A, weekly BUY aur daily BUY dono:
+     stock                       industry grade  q  w_verdict  w_score  d_verdict              setup    close    entry     stop       t1       t2  rr1  risk_pct        rs                                     phase
+  UNOMINDA Automobile and Auto Components    A+ 87 STRONG BUY     72.8 STRONG BUY           Breakout  1428.70  1428.70  1256.49  1621.00  1691.76 1.12     12.05 weakening                        markup (advancing)
+ MINDACORP Automobile and Auto Components    A+ 85        BUY     36.8 STRONG BUY     Trend pullback   721.00   739.35   645.45   875.85  1058.70 1.45     12.70 weakening                        markup (advancing)
+PERSISTENT         Information Technology     A 84 STRONG BUY     68.1 STRONG BUY           Breakout  6191.50  6191.50  5483.48  6979.50  7039.08 1.11     11.44   leading                        markup (advancing)
+BAJFINANCE             Financial Services     A 84 STRONG BUY     62.1 STRONG BUY     Trend pullback  1080.50  1103.97   992.40  1215.69  1301.79 1.00     10.11 weakening                        markup (advancing)
+  HDFCBANK             Financial Services     A 84 STRONG BUY     60.9 STRONG BUY           Breakout   863.50   863.50   784.33   950.89   989.45 1.10      9.17 improving                      markdown (declining)
+  PRESTIGE                         Realty     A 83 STRONG BUY     53.7 STRONG BUY           Breakout  1774.30  1774.30  1537.53  2035.60  2074.80 1.10     13.34   leading                        markup (advancing)
+  TVSMOTOR Automobile and Auto Components     A 83 STRONG BUY     48.9        BUY     Trend pullback  4388.90  4626.60  4122.72  5188.72  6082.92 1.12     10.89 weakening                        markup (advancing)
+      KIMS                     Healthcare     A 83 STRONG BUY     46.7 STRONG BUY     Trend pullback   796.30   796.30   723.12   902.28  1055.08 1.45      9.19 weakening                        markup (advancing)
+   RBLBANK             Financial Services     A 82        BUY     43.0        BUY     Trend pullback   392.10   392.10   361.18   429.60   442.91 1.21      7.89 weakening                        markup (advancing)
+NEULANDLAB                     Healthcare     A 82        BUY     39.4 STRONG BUY     Trend pullback 21535.00 21535.00 19974.04 23960.98 24225.00 1.55      7.25 weakening                        markup (advancing)
+   ACUTAAS                     Healthcare     A 81 STRONG BUY     71.9 STRONG BUY Trend continuation  4196.30  4196.30  3562.42  4975.45  6177.15 1.23     15.11 weakening                        markup (advancing)
+ UNIONBANK             Financial Services     A 81 STRONG BUY     57.7 STRONG BUY           Breakout   209.55   209.55   186.94   229.29   234.66 0.87     10.79   leading                        markup (advancing)
+BAJAJHLDNG             Financial Services     A 80 STRONG BUY     75.4        BUY           Breakout 12213.00 12213.00 10820.42 13679.10 14671.42 1.05     11.40 weakening                        markup (advancing)
+      LTTS         Information Technology     A 80 STRONG BUY     69.8 STRONG BUY           Breakout  4359.40  4359.40  3828.50  4386.00  5100.00 0.05     12.18   leading                                transition
+POONAWALLA             Financial Services     A 80 STRONG BUY     63.0        BUY     Trend pullback   499.25   523.87   449.24   617.06   754.21 1.25     14.25 weakening distribution (top-building after advance)
+
+Reasons (top 10):
+UNOMINDA | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Breakout +6; RSI 65 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +73 +6; Candle confirmation +3
+MINDACORP | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 58 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +37 +3.7; Candle confirmation +3
+PERSISTENT | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Breakout +6; RSI 64 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +68 +6
+BAJFINANCE | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 57 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +62 +6
+HDFCBANK | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Breakout +6; RSI 66 in the momentum zone +6; ADX 24: trending +4; Higher timeframe up +4; Engine score +61 +6
+PRESTIGE | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Breakout +6; RSI 63 in the momentum zone +6; ADX 21: trending +4; Higher timeframe up +4; Engine score +54 +5.4
+TVSMOTOR | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 59 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +49 +4.9
+KIMS | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 57 in the momentum zone +6; ADX 23: trending +4; Higher timeframe up +4; Engine score +47 +4.7
+RBLBANK | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 55 in the momentum zone +6; ADX 24: trending +4; Higher timeframe up +4; Engine score +43 +4.3
+NEULANDLAB | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 59 in the momentum zone +6; ADX 33: trending +4; Higher timeframe up +4; Engine score +39 +3.9
