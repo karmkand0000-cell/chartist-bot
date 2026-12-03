@@ -1,0 +1,46 @@
+name: Skills backtest (dry run)
+on:
+  push:
+    branches: [test/commodity-scan]
+    paths: ["tests/skills_bt.py", "tests/skills_bt_agg.py"]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Clone skill repos (pinned)
+        run: |
+          git clone -q https://github.com/Shubhamkumartrichy/claude-trading-skills-india ext/ctindia && git -C ext/ctindia checkout -q b62336d657b560c6c2419db036004aab28b60702
+          git clone -q https://github.com/tradermonty/claude-trading-skills ext/ctskills && git -C ext/ctskills checkout -q 9d83e780186940c9e2fff093c8eb5aa9a76ad2c2
+      - run: python tests/skills_bt.py ${{ matrix.chunk }} 8
+        env: {DRY_RUN: "1", PYTHONUNBUFFERED: "1"}
+      - uses: actions/upload-artifact@v4
+        with: {name: "skills-${{ matrix.chunk }}", path: tests/out/}
+  aggregate:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas
+      - uses: actions/download-artifact@v4
+        with: {path: tests/out/}
+      - run: python tests/skills_bt_agg.py | tee tests/skills_result.txt
+      - run: |
+          git config user.name market-bot; git config user.email market-bot@users.noreply.github.com
+          git add tests/skills_result.txt; git commit -m "skills result [skip ci]" && git pull --rebase -q && git push
