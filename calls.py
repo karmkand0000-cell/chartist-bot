@@ -478,15 +478,38 @@ def prem_from_spot(c, spot):
 def download(tickers, kind):
     period, interval = ("10d", "15m") if kind == "intraday" else ("1y", "1d")
     tickers = sorted(set(tickers))
+    data = pd.DataFrame()
     for attempt in range(3):
         try:
-            return yf.download(
+            data = yf.download(
                 tickers, period=period, interval=interval, group_by="ticker",
                 progress=False, auto_adjust=False, threads=True,
             )
+            break
         except Exception as e:
             print(f"[warn] download fail ({attempt + 1}): {e}")
-    return pd.DataFrame()
+    # Batch mein kabhi kuch ticker khaali aa jaate hain (jaise FINNIFTY) -> unhe akele dobara lao
+    missing = [t for t in tickers if _frame(data, t) is None]
+    if missing and len(missing) < len(tickers):
+        got = {}
+        for t in missing:
+            for attempt in range(2):
+                try:
+                    d = yf.download(t, period=period, interval=interval, group_by="ticker",
+                                    progress=False, auto_adjust=False, threads=False)
+                except Exception:
+                    continue
+                if _frame(d, t) is not None:
+                    got[t] = d[t]
+                    break
+        if got:
+            print(f"[info] dobara download hue: {', '.join(got)}")
+            data = pd.concat([data] + [g.set_axis(pd.MultiIndex.from_product([[t], g.columns]), axis=1)
+                                       for t, g in got.items()], axis=1)
+        left = [t for t in missing if t not in got]
+        if left:
+            print(f"[warn] data nahi mila: {', '.join(left)}")
+    return data
 
 
 def _frame(data, ticker):
