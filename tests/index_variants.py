@@ -36,15 +36,12 @@ def gates(sig, df, daily, mk, ts):
 ALL = ["adx22", "di", "rsi", "candle", "h1", "daily", "nifty"]
 REL = ["adx22", "di", "rsi", "daily", "nifty"]   # candle + 1h hata kar
 VAR = {  # naam: (min score, shartein, max/din, SL floor %, T1 R, T2 R)
-    "A abhi: sab, SL1%, 1.5R/3R": (85, ALL, 1, 1.0, 1.5, 3.0),
-    "B sab, SL0.35%, 1.5R/3R": (85, ALL, 1, 0.35, 1.5, 3.0),
-    "C sab, SL0.5%, 1.5R/3R": (85, ALL, 1, 0.5, 1.5, 3.0),
-    "D sab, SL0.35%, 1R/2R": (85, ALL, 1, 0.35, 1.0, 2.0),
-    "E dheela(80,-candle,-1h), SL0.35%, 1.5R/3R": (80, REL, 1, 0.35, 1.5, 3.0),
-    "F dheela, SL0.5%, 1.5R/3R": (80, REL, 1, 0.5, 1.5, 3.0),
-    "G dheela, SL0.35%, 1R/2R": (80, REL, 1, 0.35, 1.0, 2.0),
-    "H dheela, SL0.5%, 1R/2R": (80, REL, 1, 0.5, 1.0, 2.0),
-    "I dheela, SL0.35%, 1R/2R, 2/din": (80, REL, 2, 0.35, 1.0, 2.0),
+    "A abhi: 85 sab, SL1%, 1.5R/3R": (85, ALL, 1, 1.0, 1.5, 3.0),
+    "F 80 dheela, SL0.5%, 1.5R/3R": (80, REL, 1, 0.5, 1.5, 3.0),
+    "H 80 dheela, SL0.5%, 1R/2R": (80, REL, 1, 0.5, 1.0, 2.0),
+    "J 85 dheela, SL0.5%, 1.5R/3R": (85, REL, 1, 0.5, 1.5, 3.0),
+    "K 85 dheela, SL0.5%, 1R/2R": (85, REL, 1, 0.5, 1.0, 2.0),
+    "L 85 dheela, SL0.5%, 1R/2R, 2/din": (85, REL, 2, 0.5, 1.0, 2.0),
 }
 W0, W1, SQ = dt.time(9, 30), dt.time(14, 45), dt.time(15, 15)
 
