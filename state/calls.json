@@ -1074,9 +1074,36 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 35.45,
-   "last_check": "2026-12-03T10:38:27.953934+05:30",
+   "last_check": "2026-12-03T11:32:07.044562+05:30",
    "msg_ids": {
     "-1004291303805": 113
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ANGELONE",
+   "side": "BUY",
+   "score": 97.0,
+   "tick": 0.05,
+   "ticker": "ANGELONE.NS",
+   "scale": 1.0,
+   "entry": 388.75,
+   "cmp": 388.75,
+   "sl": 380.95,
+   "t1": 400.4,
+   "t2": 412.1,
+   "risk": 7.775,
+   "expiry": "2026-12-29",
+   "kind": "intraday",
+   "id": "2026-12-03|intraday|STOCK_FUT|ANGELONE",
+   "date": "2026-12-03",
+   "created": "2026-12-03T11:32:07.044562+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 380.95,
+   "last_check": "2026-12-03T11:32:07.044562+05:30",
+   "msg_ids": {
+    "-1004291303805": 118
    }
   }
  ],
