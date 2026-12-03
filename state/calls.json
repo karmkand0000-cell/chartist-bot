@@ -1051,6 +1051,33 @@
    "msg_ids": {
     "-1004291303805": 107
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SUZLON",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "SUZLON.NS",
+   "scale": 1.0,
+   "entry": 35.45,
+   "cmp": 35.45,
+   "sl": 35.6,
+   "t1": 35.25,
+   "t2": 35.1,
+   "risk": 0.1771500015258789,
+   "expiry": "2026-12-29",
+   "id": "2026-12-03|intraday|STOCK_FUT|SUZLON",
+   "date": "2026-12-03",
+   "created": "2026-12-03T10:02:10.483725+05:30",
+   "kind": "intraday",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 35.6,
+   "last_check": "2026-12-03T10:02:10.483725+05:30",
+   "msg_ids": {
+    "-1004291303805": 113
+   }
   }
  ],
  "meta": {
