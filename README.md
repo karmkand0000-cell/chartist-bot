@@ -156,3 +156,9 @@ Roz 3:15–3:40 PM ke swing scan ke saath `swing_tcm.py` chalta hai:
 - Target 1 kam se kam 1R door hona zaroori; din mein max 2 calls (`TCM_SWING_MAX`)
 - Hold 15 trading din tak; entry trigger 3 din mein na toote to call cancel
 - Band karna ho to GitHub variable `TCM_SWING=0`
+
+## Target time (koi andaza nahi)
+`target_time.py`: har investment call mein target ka samay do aadhar par —
+1. **Price data:** share ke pichhle 3 saal mein utni tezi aane mein lage dino ka median
+2. **Fundamentals:** munafe ki growth (3Y CAGR aur TTM mein jo kam ho) se, P/E sthir maan kar
+Kisi bhi aadhar ka data na mile to call nahi jaati.
