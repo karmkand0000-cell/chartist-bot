@@ -971,6 +971,86 @@
    "msg_ids": {
     "-1004291303805": 88
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "BHEL",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "BHEL.NS",
+   "scale": 1.0,
+   "entry": 451.15,
+   "cmp": 451.15,
+   "sl": 448.5,
+   "t1": 453.8,
+   "t2": 456.5,
+   "risk": 2.6699938503107146,
+   "expiry": "2026-12-29",
+   "id": "2026-12-03|intraday|STOCK_FUT|BHEL",
+   "date": "2026-12-03",
+   "created": "2026-12-03T09:32:25.977466+05:30",
+   "kind": "intraday",
+   "status": "sl",
+   "triggered": true,
+   "cur_sl": 448.5,
+   "last_check": "2026-12-03T09:40:53.456466+05:30",
+   "msg_ids": {
+    "-1004291303805": 105
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "COFORGE",
+   "side": "BUY",
+   "score": 95,
+   "tick": 0.05,
+   "ticker": "COFORGE.NS",
+   "scale": 1.0,
+   "entry": 2083.3,
+   "cmp": 2083.3,
+   "sl": 2072.45,
+   "t1": 2094.15,
+   "t2": 2104.95,
+   "risk": 10.83465301143581,
+   "expiry": "2026-12-29",
+   "id": "2026-12-03|intraday|STOCK_FUT|COFORGE",
+   "date": "2026-12-03",
+   "created": "2026-12-03T09:32:25.977466+05:30",
+   "kind": "intraday",
+   "status": "t1",
+   "triggered": true,
+   "cur_sl": 2083.3,
+   "last_check": "2026-12-03T09:40:53.456466+05:30",
+   "msg_ids": {
+    "-1004291303805": 106
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "COALINDIA",
+   "side": "BUY",
+   "score": 90.1,
+   "tick": 0.05,
+   "ticker": "COALINDIA.NS",
+   "scale": 1.0,
+   "entry": 394.95,
+   "cmp": 394.95,
+   "sl": 393.0,
+   "t1": 396.9,
+   "t2": 398.9,
+   "risk": 1.9747500610351563,
+   "id": "2026-12-03|intraday|STOCK|COALINDIA",
+   "date": "2026-12-03",
+   "created": "2026-12-03T09:32:25.977466+05:30",
+   "kind": "intraday",
+   "status": "sl",
+   "triggered": true,
+   "cur_sl": 393.0,
+   "last_check": "2026-12-03T09:36:48.418854+05:30",
+   "msg_ids": {
+    "-1004291303805": 107
+   }
   }
  ],
  "meta": {
