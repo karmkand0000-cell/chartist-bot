@@ -102,8 +102,8 @@ def simulate(df, i, side, entry, stop, t1, t2, sq_time, trigger=False, hold_bars
 
 rows = []
 # (naam, SL type, T1 multiple, T2 multiple)
-VARIANTS = [("STRUCT_1.5R_3R", "struct", 1.5, 3.0)] + [
-    (f"SL1%_{a}R_{b}R", "pct1", a, b) for a, b in ((1, 2), (1.5, 3), (2, 3), (2, 4), (2.5, 5), (3, 6))]
+VARIANTS = [("STRUCT_1.5R_3R", "struct", 1.5, 3.0), ("SL1%_3R_6R", "pct1", 3, 6)] + [
+    (f"STRUCTmin1%_{a}R_{b}R", "struct1", a, b) for a, b in ((1, 2), (1.5, 3), (2, 4), (3, 6))]
 
 def risk_for(v, sig, win, dd_prev, entry, side, min_pct):
     if v[1] == "pct1":
@@ -111,6 +111,8 @@ def risk_for(v, sig, win, dd_prev, entry, side, min_pct):
     a15 = sig["atr"]
     lb = win.iloc[-9:-1]
     lvl = lb["Low"].min() - 0.1 * a15 if side > 0 else lb["High"].max() + 0.1 * a15
+    if v[1] == "struct1":
+        min_pct = max(min_pct, 1.0)
     return max(min(abs(entry - lvl), entry * 0.02), entry * min_pct / 100)
 
 for name, y, seg, tick in mine:
