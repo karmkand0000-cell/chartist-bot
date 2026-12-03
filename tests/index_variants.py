@@ -34,20 +34,22 @@ def gates(sig, df, daily, mk, ts):
     return g
 
 ALL = ["adx22", "di", "rsi", "candle", "h1", "daily", "nifty"]
-VAR = {  # naam: (min score, zaroori shartein, din mein max calls per index)
-    "V0 abhi (85 + sab, 1/din)": (85, ALL, 1),
-    "V1 score 80": (80, ALL, 1),
-    "V2 candle shart hatao": (85, [x for x in ALL if x != "candle"], 1),
-    "V3 daily shart hatao": (85, [x for x in ALL if x != "daily"], 1),
-    "V4 1h shart hatao": (85, [x for x in ALL if x != "h1"], 1),
-    "V5 ADX 18": (85, ["adx18"] + [x for x in ALL if x != "adx22"], 1),
-    "V6 nifty shart hatao": (85, [x for x in ALL if x != "nifty"], 1),
-    "V7 sab shartein, din mein 3 tak": (85, ALL, 3),
+REL = ["adx22", "di", "rsi", "daily", "nifty"]   # candle + 1h hata kar
+VAR = {  # naam: (min score, shartein, max/din, SL floor %, T1 R, T2 R)
+    "A abhi: sab, SL1%, 1.5R/3R": (85, ALL, 1, 1.0, 1.5, 3.0),
+    "B sab, SL0.35%, 1.5R/3R": (85, ALL, 1, 0.35, 1.5, 3.0),
+    "C sab, SL0.5%, 1.5R/3R": (85, ALL, 1, 0.5, 1.5, 3.0),
+    "D sab, SL0.35%, 1R/2R": (85, ALL, 1, 0.35, 1.0, 2.0),
+    "E dheela(80,-candle,-1h), SL0.35%, 1.5R/3R": (80, REL, 1, 0.35, 1.5, 3.0),
+    "F dheela, SL0.5%, 1.5R/3R": (80, REL, 1, 0.5, 1.5, 3.0),
+    "G dheela, SL0.35%, 1R/2R": (80, REL, 1, 0.35, 1.0, 2.0),
+    "H dheela, SL0.5%, 1R/2R": (80, REL, 1, 0.5, 1.0, 2.0),
+    "I dheela, SL0.35%, 1R/2R, 2/din": (80, REL, 2, 0.35, 1.0, 2.0),
 }
 W0, W1, SQ = dt.time(9, 30), dt.time(14, 45), dt.time(15, 15)
 
-def sim(df, i, side, e, r):
-    sgn = 1 if side == "BUY" else -1; t1, t2, sl = e + sgn * 1.5 * r, e + sgn * 3 * r, e - sgn * r
+def sim(df, i, side, e, r, m1=1.5, m2=3.0):
+    sgn = 1 if side == "BUY" else -1; t1, t2, sl = e + sgn * m1 * r, e + sgn * m2 * r, e - sgn * r
     day = df.index[i].date(); st = "open"; s = sl
     for k in range(i + 1, len(df)):
         ts = df.index[k]
@@ -55,7 +57,7 @@ def sim(df, i, side, e, r):
         hi, lo = (df.High.iat[k], df.Low.iat[k]) if sgn > 0 else (df.Low.iat[k], df.High.iat[k])
         if sgn * (lo - s) <= 0: return (0.0 if st == "t1" else -1.0), k, st != "open"
         if st == "open" and sgn * (hi - t1) >= 0: st, s = "t1", e
-        if sgn * (hi - t2) >= 0: return 3.0, k, True
+        if sgn * (hi - t2) >= 0: return m2, k, True
     k = min(k, len(df) - 1); last = df.Close.iat[k - 1] if df.index[k].date() != day or df.index[k].time() >= SQ else df.Close.iat[k]
     mv = sgn * (last - e) / r
     return (max(mv, 0.0) if st == "t1" else mv), k, st != "open"
@@ -76,16 +78,19 @@ for name, t in IDX.items():
         g = gates(sig, win, dd, mk15, ts)
         e = sig["last"]; sgn = 1 if sig["side"] == "BUY" else -1
         lvl = (sig["swing_low"] - 0.1 * sig["atr"]) if sgn > 0 else (sig["swing_high"] + 0.1 * sig["atr"])
-        r = max(min(abs(e - lvl), e * 0.02), e * 0.01)
-        res = None
-        for v, (ms, req, mx) in VAR.items():
+        base = min(abs(e - lvl), e * 0.02)
+        cache = {}
+        for v, (ms, req, mx, fl, m1, m2) in VAR.items():
             S = state[v]
             if sig["score"] < ms or not all(g[x] for x in req): continue
             if i <= S["busy"] or S["cnt"].get(ts.date(), 0) >= mx: continue
-            if res is None: res = sim(df, i, sig["side"], e, r)
-            R, k, t1hit = res
+            r = max(base, e * fl / 100)
+            key = (round(r, 4), m1, m2)
+            if key not in cache: cache[key] = sim(df, i, sig["side"], e, r, m1, m2)
+            R, k, t1hit = cache[key]
             S["busy"] = k; S["cnt"][ts.date()] = S["cnt"].get(ts.date(), 0) + 1
-            rows.append({"variant": v, "index": name, "time": ts, "side": sig["side"], "R": R, "t1": t1hit, "risk_pct": r / e * 100})
+            rows.append({"variant": v, "index": name, "time": ts, "side": sig["side"], "R": R, "t1": t1hit,
+                         "risk_pct": r / e * 100, "pct": R * r / e * 100})
 out = pd.DataFrame(rows)
 ndays = len(set(mk15.index.date))
 print(f"\n{ndays} trading din. R = SL ki doori ke guna me kamai (T1 1.5R, T2 3R). Spot ke hisaab se, option premium nahi.\n")
@@ -94,5 +99,5 @@ for v in VAR:
     if not len(g): print(f"{v}: 0 calls"); continue
     pf = g.R[g.R > 0].sum() / max(1e-9, -g.R[g.R < 0].sum())
     print(f"{v:32} {len(g):3} calls ({len(g)/ndays:.2f}/din) | T1 hit {g.t1.mean():4.0%} | SL {(g.R <= -0.99).mean():4.0%} | "
-          f"jeet {(g.R > 0).mean():4.0%} | avg {g.R.mean():+.2f}R | PF {pf:.2f} | " +
+          f"jeet {(g.R > 0).mean():4.0%} | avg {g.R.mean():+.2f}R ({g.pct.mean():+.2f}% spot) | SL avg {g.risk_pct.mean():.2f}% | PF {pf:.2f} | " +
           " ".join(f"{n}:{len(x)}/{x.R.mean():+.2f}" for n, x in g.groupby("index")))
