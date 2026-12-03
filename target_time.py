@@ -74,7 +74,9 @@ def fmt_days(d):
 
 
 def target_time_lines(df, ticker, entry, t1, t2, growth_pct=None):
-    """Call mein jodne layak lines. Koi aadhar missing ho to None (call nahi bhejni)."""
+    """Call mein sirf ek line: 'Target time: T1 ~X | T2 ~Y' (price data ka samay).
+    Fundamentals (profit growth) andar check hote hain: growth data na mile ya g <= 0 ho to
+    None (call nahi bhejni). Call mein vistar ya tareeka nahi likha jaata."""
     d1, _ = data_days(df, entry, t1)
     d2, _ = data_days(df, entry, t2)
     if growth_pct is None:
@@ -82,5 +84,4 @@ def target_time_lines(df, ticker, entry, t1, t2, growth_pct=None):
     f1, f2 = fundamental_days(entry, t1, growth_pct), fundamental_days(entry, t2, growth_pct)
     if None in (d1, d2, f1, f2):
         return None
-    return [f"   Target time (price data): T1 {fmt_days(d1)} | T2 {fmt_days(d2)}",
-            f"   Target time (fundamentals, profit growth {growth_pct:.0f}%/saal): T1 {fmt_days(f1)} | T2 {fmt_days(f2)}"]
+    return [f"   Target time: T1 ~{d1} trading din ({fmt_days(d1)}) | T2 ~{d2} trading din ({fmt_days(d2)})"]
