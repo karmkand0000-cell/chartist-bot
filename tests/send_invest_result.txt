@@ -1,0 +1,14 @@
+live: UNOMINDA 1432.20, BAJFINANCE 1081.30
+<b>BUY BAJFINANCE (Investment)</b>
+   Entry: above ₹1,104 (CMP ₹1,081)
+   Stop Loss: ₹992 (weekly closing basis)
+   Target 1: ₹1,216 | Target 2: ₹1,302
+[ok] Posted to -1004291303805
+{'-1004291303805': 115}
+<b>BUY UNOMINDA (Investment)</b>
+   Entry: ₹1,432 (CMP ₹1,432)
+   Stop Loss: ₹1,256 (weekly closing basis)
+   Target 1: ₹1,621 | Target 2: ₹1,692
+[ok] Posted to -1004291303805
+{'-1004291303805': 116}
+sent 2
