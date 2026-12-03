@@ -17,6 +17,7 @@ Timeframes:
   swing     -> daily candles,  entry = candle high/low, SL = 1.5 ATR, T1 = 1.5R, T2 = 3R
 """
 
+import math
 import os
 import datetime as dt
 from zoneinfo import ZoneInfo
@@ -142,6 +143,18 @@ def di(df, n=14):
 
 def round_tick(x, t):
     return round(round(x / t) * t, 4)
+
+
+def round_away(x, t, ref):
+    """Tick par aise round karo ki ref (entry) se doori kam na ho (SL kabhi tight na ho)."""
+    q = x / t
+    q = math.floor(q + 1e-9) if x < ref else math.ceil(q - 1e-9)
+    return round(q * t, 4)
+
+
+def stock_tick(price):
+    """NSE equity/stock-futures tick: ₹250 se neeche ₹0.01, warna ₹0.05."""
+    return 0.01 if price < 250 else 0.05
 
 
 # ---------------- Scoring ----------------
@@ -301,7 +314,7 @@ def make_plan(sig, kind, tick, min_risk_pct=0.0):
     return {
         "entry": round_tick(entry, tick),
         "cmp": round_tick(sig["last"], tick),
-        "sl": round_tick(entry - sign * risk, tick),
+        "sl": round_away(entry - sign * risk, tick, entry),
         "t1": round_tick(entry + sign * r1 * risk, tick),
         "t2": round_tick(entry + sign * r2 * risk, tick),
         "risk": risk,
@@ -567,6 +580,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         sig = score_signal(df)
         if not sig or sig["score"] < hot_score:
             return
+        if tick == "AUTO":
+            tick = stock_tick(sig["last"])
         daily = _frame(daily_data, ticker)
         if daily is not None and scale != 1.0:
             daily = _scale(daily, scale)
@@ -586,11 +601,11 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             consider("INDEX_OPT", name, y, 0.05, extra={"step": step, "expiry": exp})
     if "STOCK" in segments:
         for s in NIFTY50:
-            consider("STOCK", s, f"{s}.NS", 0.05)
+            consider("STOCK", s, f"{s}.NS", "AUTO")
     if "STOCK_FUT" in segments:
         fut_exp = monthly_expiry(today, holidays, skip_today=False)
         for s in FNO_STOCKS:
-            consider("STOCK_FUT", s, f"{s}.NS", 0.05, extra={"expiry": fut_exp})
+            consider("STOCK_FUT", s, f"{s}.NS", "AUTO", extra={"expiry": fut_exp})
     if "COMMODITY" in segments:
         usd = _frame(data, "INR=X")
         if usd is not None:
