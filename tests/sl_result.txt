@@ -1,0 +1,31 @@
+Bot naye niyam ki calls, alag-alag SL/target (pichhle 25 trading din)
+
+A_abhi_15mATR (sab calls)           181 calls | SL hit  37% | jeet  38% | avg +0.11R | PF 1.26 | half-booking avg +0.09R | avg SL 0.55% | avg kamai/call +0.054%
+A_abhi_15mATR (9:30 candle ke bina)  157 calls | SL hit  35% | jeet  38% | avg +0.08R | PF 1.22 | half-booking avg +0.08R | avg SL 0.55% | avg kamai/call +0.043%
+
+B_1hATR (sab calls)                 181 calls | SL hit  26% | jeet  45% | avg +0.13R | PF 1.42 | half-booking avg +0.12R | avg SL 0.82% | avg kamai/call +0.089%
+B_1hATR (9:30 candle ke bina)       157 calls | SL hit  26% | jeet  44% | avg +0.06R | PF 1.19 | half-booking avg +0.07R | avg SL 0.82% | avg kamai/call +0.039%
+
+C_structure_1.5R3R (sab calls)      181 calls | SL hit  11% | jeet  55% | avg +0.16R | PF 1.82 | half-booking avg +0.14R | avg SL 1.45% | avg kamai/call +0.189%
+C_structure_1.5R3R (9:30 candle ke bina)  157 calls | SL hit  11% | jeet  54% | avg +0.12R | PF 1.58 | half-booking avg +0.10R | avg SL 1.44% | avg kamai/call +0.117%
+
+D_dailyATR40 (sab calls)            181 calls | SL hit  20% | jeet  50% | avg +0.13R | PF 1.50 | half-booking avg +0.12R | avg SL 1.08% | avg kamai/call +0.110%
+D_dailyATR40 (9:30 candle ke bina)  157 calls | SL hit  19% | jeet  49% | avg +0.08R | PF 1.31 | half-booking avg +0.09R | avg SL 1.08% | avg kamai/call +0.067%
+
+Segment-wise (9:30 candle ke bina):
+  A_abhi_15mATR COMMODITY            20 calls | SL hit  65% | jeet  25% | avg -0.21R | PF 0.68 | half-booking avg -0.25R | avg SL 0.59% | avg kamai/call -0.117%
+  A_abhi_15mATR INDEX_OPT            10 calls | SL hit  30% | jeet  50% | avg +0.41R | PF 2.36 | half-booking avg +0.38R | avg SL 0.37% | avg kamai/call +0.134%
+  A_abhi_15mATR STOCK                61 calls | SL hit  31% | jeet  39% | avg +0.02R | PF 1.06 | half-booking avg +0.05R | avg SL 0.53% | avg kamai/call +0.008%
+  A_abhi_15mATR STOCK_FUT            66 calls | SL hit  30% | jeet  39% | avg +0.18R | PF 1.52 | half-booking avg +0.17R | avg SL 0.59% | avg kamai/call +0.110%
+  B_1hATR COMMODITY                  20 calls | SL hit  55% | jeet  15% | avg -0.36R | PF 0.39 | half-booking avg -0.27R | avg SL 0.84% | avg kamai/call -0.333%
+  B_1hATR INDEX_OPT                  10 calls | SL hit  30% | jeet  60% | avg +0.34R | PF 2.12 | half-booking avg +0.29R | avg SL 0.51% | avg kamai/call +0.127%
+  B_1hATR STOCK                      61 calls | SL hit  21% | jeet  46% | avg +0.01R | PF 1.04 | half-booking avg +0.04R | avg SL 0.78% | avg kamai/call +0.016%
+  B_1hATR STOCK_FUT                  66 calls | SL hit  21% | jeet  48% | avg +0.19R | PF 1.72 | half-booking avg +0.18R | avg SL 0.89% | avg kamai/call +0.159%
+  C_structure_1.5R3R COMMODITY       20 calls | SL hit  45% | jeet  50% | avg +0.27R | PF 1.57 | half-booking avg +0.21R | avg SL 1.28% | avg kamai/call +0.221%
+  C_structure_1.5R3R INDEX_OPT       10 calls | SL hit  10% | jeet  60% | avg +0.33R | PF 3.47 | half-booking avg +0.33R | avg SL 1.04% | avg kamai/call +0.238%
+  C_structure_1.5R3R STOCK           61 calls | SL hit   3% | jeet  52% | avg +0.04R | PF 1.28 | half-booking avg +0.04R | avg SL 1.37% | avg kamai/call +0.055%
+  C_structure_1.5R3R STOCK_FUT       66 calls | SL hit   9% | jeet  55% | avg +0.11R | PF 1.60 | half-booking avg +0.09R | avg SL 1.61% | avg kamai/call +0.123%
+  D_dailyATR40 COMMODITY             20 calls | SL hit  50% | jeet  40% | avg -0.06R | PF 0.88 | half-booking avg -0.08R | avg SL 1.51% | avg kamai/call -0.134%
+  D_dailyATR40 INDEX_OPT             10 calls | SL hit  20% | jeet  60% | avg +0.38R | PF 2.89 | half-booking avg +0.40R | avg SL 0.56% | avg kamai/call +0.193%
+  D_dailyATR40 STOCK                 61 calls | SL hit  13% | jeet  48% | avg +0.01R | PF 1.03 | half-booking avg +0.04R | avg SL 0.96% | avg kamai/call +0.013%
+  D_dailyATR40 STOCK_FUT             66 calls | SL hit  15% | jeet  52% | avg +0.15R | PF 1.67 | half-booking avg +0.14R | avg SL 1.14% | avg kamai/call +0.158%
