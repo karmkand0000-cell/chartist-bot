@@ -7,12 +7,9 @@ BANKEX: 1482 bars, 2026-09-04 se 2026-12-03
 
 60 trading din. R = SL ki doori ke guna me kamai (T1 1.5R, T2 3R). Spot ke hisaab se, option premium nahi.
 
-A abhi: sab, SL1%, 1.5R/3R        28 calls (0.47/din) | T1 hit   7% | SL   0% | jeet  61% | avg +0.23R (+0.21% spot) | SL avg 1.21% | PF 3.65 | BANKNIFTY:10/+0.23 FINNIFTY:7/+0.21 NIFTY:6/+0.40 SENSEX:5/+0.08
-B sab, SL0.35%, 1.5R/3R           28 calls (0.47/din) | T1 hit  11% | SL  14% | jeet  61% | avg +0.20R (+0.18% spot) | SL avg 0.95% | PF 2.05 | BANKNIFTY:10/+0.06 FINNIFTY:7/+0.23 NIFTY:6/+0.58 SENSEX:5/-0.02
-C sab, SL0.5%, 1.5R/3R            28 calls (0.47/din) | T1 hit  11% | SL  11% | jeet  61% | avg +0.22R (+0.18% spot) | SL avg 0.97% | PF 2.25 | BANKNIFTY:10/+0.06 FINNIFTY:7/+0.23 NIFTY:6/+0.58 SENSEX:5/+0.07
-D sab, SL0.35%, 1R/2R             28 calls (0.47/din) | T1 hit  18% | SL  14% | jeet  61% | avg +0.18R (+0.16% spot) | SL avg 0.95% | PF 1.92 | BANKNIFTY:10/-0.00 FINNIFTY:7/+0.23 NIFTY:6/+0.58 SENSEX:5/-0.02
-E dheela(80,-candle,-1h), SL0.35%, 1.5R/3R  45 calls (0.75/din) | T1 hit  18% | SL  11% | jeet  58% | avg +0.25R (+0.21% spot) | SL avg 0.92% | PF 2.33 | BANKNIFTY:12/+0.03 FINNIFTY:15/+0.28 NIFTY:10/+0.53 SENSEX:8/+0.15
-F dheela, SL0.5%, 1.5R/3R         45 calls (0.75/din) | T1 hit  18% | SL   7% | jeet  58% | avg +0.27R (+0.22% spot) | SL avg 0.94% | PF 2.72 | BANKNIFTY:12/+0.03 FINNIFTY:15/+0.33 NIFTY:10/+0.53 SENSEX:8/+0.20
-G dheela, SL0.35%, 1R/2R          45 calls (0.75/din) | T1 hit  27% | SL  11% | jeet  58% | avg +0.23R (+0.20% spot) | SL avg 0.92% | PF 2.25 | BANKNIFTY:12/-0.02 FINNIFTY:15/+0.28 NIFTY:10/+0.53 SENSEX:8/+0.15
-H dheela, SL0.5%, 1R/2R           45 calls (0.75/din) | T1 hit  27% | SL   7% | jeet  58% | avg +0.25R (+0.20% spot) | SL avg 0.94% | PF 2.62 | BANKNIFTY:12/-0.02 FINNIFTY:15/+0.32 NIFTY:10/+0.53 SENSEX:8/+0.20
-I dheela, SL0.35%, 1R/2R, 2/din   45 calls (0.75/din) | T1 hit  27% | SL  11% | jeet  58% | avg +0.23R (+0.20% spot) | SL avg 0.92% | PF 2.25 | BANKNIFTY:12/-0.02 FINNIFTY:15/+0.28 NIFTY:10/+0.53 SENSEX:8/+0.15
+A abhi: 85 sab, SL1%, 1.5R/3R     28 calls (0.47/din) | T1 hit   7% | SL   0% | jeet  61% | avg +0.23R (+0.21% spot) | SL avg 1.21% | PF 3.65 | BANKNIFTY:10/+0.23 FINNIFTY:7/+0.21 NIFTY:6/+0.40 SENSEX:5/+0.08
+F 80 dheela, SL0.5%, 1.5R/3R      45 calls (0.75/din) | T1 hit  18% | SL   7% | jeet  58% | avg +0.27R (+0.22% spot) | SL avg 0.94% | PF 2.72 | BANKNIFTY:12/+0.03 FINNIFTY:15/+0.33 NIFTY:10/+0.53 SENSEX:8/+0.20
+H 80 dheela, SL0.5%, 1R/2R        45 calls (0.75/din) | T1 hit  27% | SL   7% | jeet  58% | avg +0.25R (+0.20% spot) | SL avg 0.94% | PF 2.62 | BANKNIFTY:12/-0.02 FINNIFTY:15/+0.32 NIFTY:10/+0.53 SENSEX:8/+0.20
+J 85 dheela, SL0.5%, 1.5R/3R      36 calls (0.60/din) | T1 hit  11% | SL   8% | jeet  58% | avg +0.21R (+0.19% spot) | SL avg 0.96% | PF 2.44 | BANKNIFTY:10/+0.06 FINNIFTY:11/+0.17 NIFTY:8/+0.47 SENSEX:7/+0.20
+K 85 dheela, SL0.5%, 1R/2R        36 calls (0.60/din) | T1 hit  17% | SL   8% | jeet  58% | avg +0.20R (+0.18% spot) | SL avg 0.96% | PF 2.31 | BANKNIFTY:10/-0.00 FINNIFTY:11/+0.17 NIFTY:8/+0.47 SENSEX:7/+0.20
+L 85 dheela, SL0.5%, 1R/2R, 2/din  36 calls (0.60/din) | T1 hit  17% | SL   8% | jeet  58% | avg +0.20R (+0.18% spot) | SL avg 0.96% | PF 2.31 | BANKNIFTY:10/-0.00 FINNIFTY:11/+0.17 NIFTY:8/+0.47 SENSEX:7/+0.20
