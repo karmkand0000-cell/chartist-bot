@@ -1,0 +1,46 @@
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^NIFTYFIN"}}}
+$^NIFTYFIN: No data found, symbol may be delisted
+
+1 Failed download:
+['^NIFTYFIN']: No data found, symbol may be delisted
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ^NIFTYFIN"}}}
+$^NIFTYFIN: No data found, symbol may be delisted
+
+1 Failed download:
+['^NIFTYFIN']: No data found, symbol may be delisted
+$^CNXFINANCE: No data found, symbol may be delisted
+
+1 Failed download:
+['^CNXFINANCE']: No data found, symbol may be delisted
+$^CNXFINANCE: No data found, symbol may be delisted
+
+1 Failed download:
+['^CNXFINANCE']: No data found, symbol may be delisted
+$NIFTYFIN.NS: No data found, symbol may be delisted
+
+1 Failed download:
+['NIFTYFIN.NS']: No data found, symbol may be delisted
+$NIFTYFIN.NS: No data found, symbol may be delisted
+
+1 Failed download:
+['NIFTYFIN.NS']: No data found, symbol may be delisted
+$^NSEFIN: No data found, symbol may be delisted
+
+1 Failed download:
+['^NSEFIN']: No data found, symbol may be delisted
+$^NSEFIN: No data found, symbol may be delisted
+
+1 Failed download:
+['^NSEFIN']: No data found, symbol may be delisted
+NIFTY_FIN_SERVICE.NS 15m 125 (28563.6, '2026-12-03 15:15:00+05:30')
+NIFTY_FIN_SERVICE.NS 1d 21 (28613.0, '2026-12-03 00:00:00')
+^CNXFIN 15m 125 (30462.95, '2026-12-03 15:15:00+05:30')
+^CNXFIN 1d 1 (30462.95, '2026-12-03 00:00:00')
+^NIFTYFIN 15m 0 
+^NIFTYFIN 1d 0 
+^CNXFINANCE 15m 0 
+^CNXFINANCE 1d 0 
+NIFTYFIN.NS 15m 0 
+NIFTYFIN.NS 1d 0 
+^NSEFIN 15m 0 
+^NSEFIN 1d 0 
