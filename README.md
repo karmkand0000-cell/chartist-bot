@@ -138,7 +138,7 @@ Ek baar calibrate karo: MCX ka live Gold price ÷ bot ka Gold CMP = ratio. `MCX_
 
 ## Call dene ki shartein (koi call guess se nahi)
 Call tabhi jaati hai jab **saari** shartein poori hon:
-1. Score **85–100** (85 se kam kabhi nahi — `HOT_SCORE` variable kam ho tab bhi)
+1. Score **85–100** (85 se kam kabhi nahi — `HOT_SCORE` variable kam ho tab bhi). Index options ke liye minimum **75**.
 2. ADX ≥ 22 aur DI usi disha mein (trend hai, sideways nahi)
 3. RSI zone: BUY 52–72, SELL 28–48
 4. Volume average se 20% zyada (stocks, futures, MCX)

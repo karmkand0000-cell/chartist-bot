@@ -224,6 +224,11 @@ def score_signal(df):
 
 # ---------------- Confirmation (koi bhi call guess se nahi) ----------------
 MIN_SCORE = 85          # isse kam score par call kabhi nahi (env kuch bhi ho)
+SEG_MIN_SCORE = {"INDEX_OPT": 75}   # index options: 75 (user ka faisla); baaki sab 85
+
+
+def min_score(seg):
+    return SEG_MIN_SCORE.get(seg, MIN_SCORE)
 MIN_ADX = 22            # trend hona zaroori; sideways market mein call nahi
 MIN_VOL_RATIO = 1.2     # stocks/futures/MCX: volume average se 20% zyada
 # Index targets 1R/2R (T3 3R): 1.5R/3R jaisi kamai, lekin 50% zyada calls target tak (60 din backtest)
@@ -260,8 +265,8 @@ def _hourly(df):
 def confirm(sig, seg, kind, df, daily=None, market=None, market_daily=None):
     """Saari shartein poori hon tabhi True. Return (ok, wajah)."""
     side, buy = sig["side"], sig["side"] == "BUY"
-    if sig["score"] < MIN_SCORE:
-        return False, f"score {sig['score']} < {MIN_SCORE}"
+    if sig["score"] < min_score(seg):
+        return False, f"score {sig['score']} < {min_score(seg)}"
     # 1) Trend ki taakat aur disha (ADX + DI)
     if sig["adx"] < MIN_ADX:
         return False, f"ADX {sig['adx']:.1f} < {MIN_ADX} (sideways)"
@@ -612,7 +617,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         if scale != 1.0:
             df = _scale(df, scale)
         sig = score_signal(df)
-        if not sig or sig["score"] < hot_score:
+        thr = SEG_MIN_SCORE.get(seg, hot_score)   # index 75, baaki hot_score (85+)
+        if not sig or sig["score"] < thr:
             return
         if tick == "AUTO":
             tick = stock_tick(sig["last"])
