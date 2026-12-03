@@ -1,0 +1,109 @@
+
+== NIFTY  (aaj ke bars: 25)
+09:30 signal nahi
+09:45 signal nahi
+10:00 SELL score    43 ADX 24.7 RSI 48.3 close 25652.9 -> score 43 < 85
+10:15 SELL score    55 ADX 23.0 RSI 43.4 close 25602.3 -> score 55 < 85
+10:30 SELL score    55 ADX 21.4 RSI 45.0 close 25615.9 -> score 55 < 85
+10:45 SELL score    55 ADX 20.4 RSI 41.5 close 25578.9 -> score 55 < 85
+11:00 SELL score    50 ADX 19.5 RSI 44.1 close 25599.8 -> score 50 < 85
+11:15 signal nahi
+11:30 signal nahi
+11:45 SELL score    50 ADX 16.6 RSI 42.9 close 25582.9 -> score 50 < 85
+12:00 SELL score    75 ADX 16.5 RSI 40.0 close 25552.1 -> score 75 < 85
+12:15 SELL score    75 ADX 16.7 RSI 37.6 close 25525.4 -> score 75 < 85
+12:30 SELL score    50 ADX 16.8 RSI 38.0 close 25527.5 -> score 50 < 85
+12:45 SELL score    75 ADX 17.2 RSI 35.3 close 25497.6 -> score 75 < 85
+13:00 SELL score    50 ADX 17.9 RSI 37.6 close 25512.2 -> score 50 < 85
+13:15 SELL score    38 ADX 17.1 RSI 45.0 close 25563.2 -> score 38 < 85
+13:30 SELL score    38 ADX 16.4 RSI 47.0 close 25577.9 -> score 38 < 85
+13:45 signal nahi
+14:00 signal nahi
+14:15 signal nahi
+14:30 signal nahi
+14:45 signal nahi
+15:00 SELL score    38 ADX 12.3 RSI 45.5 close 25570.7 -> score 38 < 85
+15:15 signal nahi
+15:30 signal nahi
+
+== BANKNIFTY  (aaj ke bars: 25)
+09:30 signal nahi
+09:45 signal nahi
+10:00 SELL score    55 ADX 23.9 RSI 44.8 close 63532.9 -> score 55 < 85
+10:15 SELL score    55 ADX 23.1 RSI 42.6 close 63480.4 -> score 55 < 85
+10:30 SELL score    43 ADX 22.7 RSI 46.7 close 63559.1 -> score 43 < 85
+10:45 SELL score    55 ADX 22.0 RSI 41.9 close 63440.9 -> score 55 < 85
+11:00 SELL score    55 ADX 20.4 RSI 40.4 close 63402.4 -> score 55 < 85
+11:15 SELL score    50 ADX 19.5 RSI 42.4 close 63438.2 -> score 50 < 85
+11:30 SELL score    50 ADX 18.6 RSI 42.9 close 63446.2 -> score 50 < 85
+11:45 SELL score    75 ADX 17.7 RSI 36.1 close 63274.5 -> score 75 < 85
+12:00 SELL score    75 ADX 17.7 RSI 32.0 close 63145.6 -> score 75 < 85
+12:15 SELL score    75 ADX 18.3 RSI 29.9 close 63069.8 -> score 75 < 85
+12:30 SELL score    50 ADX 18.8 RSI 29.2 close 63046.1 -> score 50 < 85
+12:45 SELL score    63 ADX 19.6 RSI 27.7 close 62990.6 -> score 63 < 85
+13:00 SELL score    55 ADX 20.4 RSI 29.2 close 63011.6 -> score 55 < 85
+13:15 SELL score    50 ADX 19.7 RSI 38.7 close 63155.9 -> score 50 < 85
+13:30 SELL score    50 ADX 19.0 RSI 40.4 close 63184.1 -> score 50 < 85
+13:45 SELL score    38 ADX 17.8 RSI 45.2 close 63267.0 -> score 38 < 85
+14:00 SELL score    50 ADX 16.6 RSI 43.6 close 63231.6 -> score 50 < 85
+14:15 SELL score    50 ADX 15.7 RSI 42.6 close 63210.5 -> score 50 < 85
+14:30 SELL score    50 ADX 14.7 RSI 40.5 close 63164.2 -> score 50 < 85
+14:45 SELL score    50 ADX 13.7 RSI 41.2 close 63174.5 -> score 50 < 85
+15:00 SELL score    50 ADX 13.5 RSI 36.1 close 63060.8 -> score 50 < 85
+15:15 SELL score    50 ADX 12.8 RSI 42.8 close 63161.5 -> score 50 < 85
+15:30 SELL score    50 ADX 12.2 RSI 43.0 close 63163.9 -> score 50 < 85
+
+== SENSEX  (aaj ke bars: 25)
+09:30 signal nahi
+09:45 signal nahi
+10:00 SELL score    63 ADX 35.8 RSI 48.0 close 83592.3 -> score 63 < 85
+10:15 SELL score    75 ADX 38.5 RSI 43.6 close 83435.4 -> score 75 < 85
+10:30 SELL score    75 ADX 41.1 RSI 44.5 close 83462.8 -> score 75 < 85
+10:45 SELL score    75 ADX 43.6 RSI 41.6 close 83357.4 -> score 75 < 85
+11:00 SELL score    75 ADX 45.9 RSI 42.9 close 83392.1 -> score 75 < 85
+11:15 signal nahi
+11:30 signal nahi
+11:45 SELL score    75 ADX 48.7 RSI 42.8 close 83366.0 -> score 75 < 85
+12:00 SELL score    75 ADX 49.8 RSI 39.6 close 83248.2 -> score 75 < 85
+12:15 SELL score    75 ADX 51.0 RSI 36.6 close 83134.3 -> score 75 < 85
+12:30 SELL score    75 ADX 52.0 RSI 38.0 close 83164.9 -> score 75 < 85
+12:45 SELL score    75 ADX 53.1 RSI 35.4 close 83067.0 -> score 75 < 85
+13:00 SELL score    75 ADX 54.2 RSI 37.0 close 83100.5 -> score 75 < 85
+13:15 SELL score    75 ADX 53.5 RSI 43.9 close 83260.3 -> score 75 < 85
+13:30 SELL score    63 ADX 52.8 RSI 46.7 close 83330.7 -> score 63 < 85
+13:45 signal nahi
+14:00 SELL score    63 ADX 50.1 RSI 48.1 close 83365.3 -> score 63 < 85
+14:15 signal nahi
+14:30 signal nahi
+14:45 signal nahi
+15:00 SELL score    75 ADX 45.0 RSI 44.5 close 83275.6 -> score 75 < 85
+15:15 signal nahi
+15:30 SELL score    63 ADX 44.1 RSI 48.5 close 83367.4 -> score 63 < 85
+FINNIFTY DATA NAHI
+
+== MIDCPNIFTY  (aaj ke bars: 25)
+09:30 signal nahi
+09:45 signal nahi
+10:00 SELL score    56 ADX 28.2 RSI 46.0 close 14406.2 -> score 56 < 85
+10:15 SELL score    68 ADX 26.4 RSI 41.9 close 14386.5 -> score 68 < 85
+10:30 SELL score    43 ADX 24.9 RSI 47.2 close 14407.2 -> score 43 < 85
+10:45 SELL score    55 ADX 23.4 RSI 41.5 close 14378.5 -> score 55 < 85
+11:00 SELL score    55 ADX 21.9 RSI 42.5 close 14382.2 -> score 55 < 85
+11:15 SELL score    43 ADX 20.6 RSI 45.3 close 14393.0 -> score 43 < 85
+11:30 SELL score    50 ADX 19.5 RSI 43.1 close 14382.5 -> score 50 < 85
+11:45 SELL score    75 ADX 19.4 RSI 34.8 close 14335.2 -> score 75 < 85
+12:00 SELL score    80 ADX 20.1 RSI 31.8 close 14313.8 -> score 80 < 85
+12:15 SELL score    55 ADX 20.8 RSI 31.6 close 14312.8 -> score 55 < 85
+12:30 SELL score    55 ADX 21.2 RSI 31.2 close 14309.5 -> score 55 < 85
+12:45 SELL score    68 ADX 22.0 RSI 27.7 close 14283.7 -> score 68 < 85
+13:00 SELL score    55 ADX 22.9 RSI 31.1 close 14294.3 -> score 55 < 85
+13:15 SELL score    55 ADX 22.5 RSI 37.2 close 14314.3 -> score 55 < 85
+13:30 SELL score    55 ADX 21.9 RSI 41.1 close 14328.5 -> score 55 < 85
+13:45 SELL score    55 ADX 20.6 RSI 44.3 close 14340.7 -> score 55 < 85
+14:00 SELL score    50 ADX 19.4 RSI 44.2 close 14339.8 -> score 50 < 85
+14:15 signal nahi
+14:30 SELL score    38 ADX 17.2 RSI 46.6 close 14348.5 -> score 38 < 85
+14:45 SELL score    50 ADX 16.2 RSI 44.1 close 14338.7 -> score 50 < 85
+15:00 SELL score    50 ADX 15.1 RSI 43.8 close 14337.5 -> score 50 < 85
+15:15 signal nahi
+15:30 signal nahi
