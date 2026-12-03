@@ -649,18 +649,21 @@ def _p(x, tick):
 def call_title(c):
     seg = c["segment"]
     if seg == "INDEX_OPT":
-        return f"BUY {c['name']} {c['strike']} {c['opt_type']}"
-    if seg == "STOCK_FUT":
+        t = f"BUY {c['name']} {c['strike']} {c['opt_type']}"
+    elif seg == "STOCK_FUT":
         exp = c["expiry"]
         exp = dt.date.fromisoformat(exp) if isinstance(exp, str) else exp
-        return f"{c['side']} {c['name']} {exp.strftime('%b').upper()} FUT"
-    if seg == "COMMODITY":
-        return f"{c['side']} {c['name']} (MCX)"
+        t = f"{c['side']} {c['name']} {exp.strftime('%b').upper()} FUT"
+    elif seg == "COMMODITY":
+        t = f"{c['side']} {c['name']} (MCX)"
+    else:
+        t = f"{c['side']} {c['name']}"
+    # Header hat gaya hai, isliye swing call title mein hi pehchani jaye
     if c.get("source") == "TCM":
-        return f"{c['side']} {c['name']} (Swing)"
-    if c.get("kind") == "swing":
-        return f"{c['side']} {c['name']} (Swing / BTST)"
-    return f"{c['side']} {c['name']}"
+        t += " (Swing)"
+    elif c.get("kind") == "swing":
+        t += " (Swing / BTST)"
+    return t
 
 
 def format_hot(calls, esc, numbered=True, heading=True):
