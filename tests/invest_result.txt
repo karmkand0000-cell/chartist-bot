@@ -1,0 +1,21 @@
+breadth200 71.4% (49)
+     stock  w_verdict  w_score grade  q              setup side    close    entry     stop       t1       t2  rr1  risk_pct       d_verdict  d_score        rs htf                                     phase
+  HDFCBANK STRONG BUY     60.9     A 84           Breakout LONG   864.25   864.25   785.08   950.89   989.45 1.09      9.16      STRONG BUY     51.7 improving  up                      markdown (declining)
+BAJFINANCE STRONG BUY     62.1     A 84     Trend pullback LONG  1080.10  1103.97   992.40  1215.69  1301.79 1.00     10.11      STRONG BUY     49.7 weakening  up                        markup (advancing)
+    MARUTI        BUY     21.0     A 80           Breakout LONG 13473.00 13473.00 12491.52 14598.00 15243.66 1.15      7.28 NO TRADE / WAIT     13.2   lagging  up                        markup (advancing)
+  RELIANCE        BUY     38.5     B 79           Breakout LONG  1341.90  1341.90  1219.87  1469.56  1473.40 1.05      9.09      STRONG BUY     50.9 improving  up                        markup (advancing)
+  JSWSTEEL STRONG BUY     50.2     B 79     Trend pullback LONG  1319.60  1359.02  1234.13  1501.02  1713.02 1.14      9.19             BUY     38.9 weakening  up distribution (top-building after advance)
+    GRASIM        BUY     38.1     B 78     Trend pullback LONG  3085.00  3246.42  2965.92  3932.47  4212.97 2.45      8.64             BUY     24.7   lagging  up                        markup (advancing)
+APOLLOHOSP STRONG BUY     46.8     B 77 Trend continuation LONG  9146.50  9146.50  8331.25 10612.01 12557.01 1.80      8.91      STRONG BUY     65.4 weakening  up                        markup (advancing)
+ SUNPHARMA        BUY     34.4     B 77     Trend pullback LONG  1895.80  1973.97  1815.01  2375.96  2534.92 2.53      8.05      STRONG BUY     70.7   lagging  up                        markup (advancing)
+       M&M        BUY     36.1     B 76 Trend continuation LONG  3386.30  3386.30  3027.89  3794.59  3839.90 1.14     10.58      STRONG BUY     51.6   lagging  up                        markup (advancing)
+ULTRACEMCO STRONG BUY     51.3     B 74 Trend continuation LONG 12133.00 12133.00 11230.05 13103.50 13684.86 1.07      7.44             BUY     29.7   leading  up                        markup (advancing)
+ADANIPORTS STRONG BUY     58.7     B 74 Trend continuation LONG  1915.60  1915.60  1732.45  2217.49  2603.39 1.65      9.56             BUY     37.8 weakening  up distribution (top-building after advance)
+      SBIN        BUY     41.8     B 73 Trend continuation LONG  1122.70  1122.70  1036.36  1234.70  1248.00 1.30      7.69      STRONG BUY     54.6 weakening  up                        markup (advancing)
+     TECHM STRONG BUY     45.2     B 72 Trend continuation LONG   892.10   892.10   798.75  1034.16  1138.10 1.52     10.46             BUY     21.5   leading  up distribution (top-building after advance)
+  AXISBANK STRONG BUY     54.6     B 72           Breakout LONG  1411.10  1411.10  1281.41  1634.35  1655.07 1.72      9.19      STRONG BUY     81.5   leading  up distribution (top-building after advance)
+       BEL        BUY     29.4     B 71 Trend continuation LONG   426.00   426.00   387.98   468.93   473.07 1.13      8.92      STRONG BUY     56.2   lagging  up distribution (top-building after advance)
+
+HDFCBANK | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Breakout +6; RSI 66 in the momentum zone +6; ADX 24: trending +4; Higher timeframe up +4; Engine score +61 +6
+BAJFINANCE | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Trend pullback +6; RSI 56 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +62 +6
+MARUTI | Breadth healthy: 71% above 200-DMA +8; Not trading into a level +10; Setup: Breakout +6; RSI 55 in the momentum zone +6; ADX 22: trending +4; Higher timeframe up +4; Engine score +21 +2.1
