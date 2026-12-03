@@ -1098,16 +1098,46 @@
    "id": "2026-12-03|intraday|STOCK_FUT|ANGELONE",
    "date": "2026-12-03",
    "created": "2026-12-03T11:32:07.044562+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 380.95,
-   "last_check": "2026-12-03T11:58:23.256451+05:30",
+   "last_check": "2026-12-03T15:15:19.712777+05:30",
    "msg_ids": {
     "-1004291303805": 118
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "TCS",
+   "side": "BUY",
+   "score": 82,
+   "grade": "A",
+   "source": "TCM",
+   "hold_days": 13,
+   "hold_hit": 21,
+   "tick": 0.05,
+   "ticker": "TCS.NS",
+   "scale": 1.0,
+   "entry": 2557.55,
+   "cmp": 2500.0,
+   "sl": 2409.65,
+   "t1": 2728.25,
+   "t2": 2840.1,
+   "risk": 147.88999999999987,
+   "kind": "swing",
+   "id": "2026-12-03|swing|STOCK|TCS|tcm",
+   "date": "2026-12-03",
+   "created": "2026-12-03T15:15:19.712777+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2409.65,
+   "last_check": "2026-12-03T15:15:19.712777+05:30",
+   "msg_ids": {
+    "-1004291303805": 121
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-02"
+  "swing_date": "2026-12-03"
  }
 }
