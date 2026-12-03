@@ -145,7 +145,7 @@ Call tabhi jaati hai jab **saari** shartein poori hon:
 5. Signal candle mazboot: BUY mein hari aur upar ke 40% mein band; SELL mein ulta
 6. 1-hour trend aur daily trend (EMA20) dono saath
 7. Nifty ki disha saath (stocks, futures, index options)
-8. Stop loss kam se kam 0.5% (index 0.35%) taaki noise se hit na ho
+8. Stop loss kam se kam 1% (ya pichhli 8 candles ka structure, jo zyada door ho); targets 1.5R / 3R
 
 Jo setup reject hota hai, uski wajah Actions log mein `[skip]` line mein dikhti hai.
 
