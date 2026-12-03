@@ -58,6 +58,9 @@ INDEX_OPTIONS = [
     ("NIFTY", "^NSEI", 50, "weekly", 1),
     ("BANKNIFTY", "^NSEBANK", 100, "monthly", 1),
     ("SENSEX", "^BSESN", 100, "weekly", 3),
+    # Monthly expiry (mahine ka aakhri Tuesday). Backtest: FinNifty index calls mein sabse achha raha.
+    ("FINNIFTY", "NIFTY_FIN_SERVICE.NS", 50, "monthly", 1),
+    ("MIDCPNIFTY", "NIFTY_MID_SELECT.NS", 25, "monthly", 1),
 ]
 
 # MCX ka free data nahi milta, isliye international futures ko INR mein badalte hain.
@@ -89,7 +92,8 @@ SEGMENT_TITLES = {
 }
 NSE_SEGMENTS = {"INDEX_OPT", "STOCK", "STOCK_FUT"}
 MARKET_TICKER = "^NSEI"   # market ki disha ke liye Nifty 50
-SPOT_LABELS = {"NIFTY": "Nifty", "BANKNIFTY": "Bank Nifty", "SENSEX": "Sensex"}
+SPOT_LABELS = {"NIFTY": "Nifty", "BANKNIFTY": "Bank Nifty", "SENSEX": "Sensex",
+               "FINNIFTY": "Fin Nifty", "MIDCPNIFTY": "Midcap Nifty"}
 # Band kiye gaye segments: inke naye calls kabhi nahi aayenge (SEGMENTS variable kuch bhi ho).
 # Dobara chalu karna ho to yahan se naam hata dein.
 DISABLED_SEGMENTS = {"CURRENCY"}
@@ -222,11 +226,14 @@ def score_signal(df):
 MIN_SCORE = 85          # isse kam score par call kabhi nahi (env kuch bhi ho)
 MIN_ADX = 22            # trend hona zaroori; sideways market mein call nahi
 MIN_VOL_RATIO = 1.2     # stocks/futures/MCX: volume average se 20% zyada
+# Index targets 1R/2R (T3 3R): 1.5R/3R jaisi kamai, lekin 50% zyada calls target tak (60 din backtest)
+INDEX_TARGETS = (1.0, 2.0)
 MAX_RISK_PCT = 2.0      # intraday SL kabhi 2% se zyada door nahi
 # SL kam se kam 1% (structure SL zyada door ho to wahi). Backtest (180 calls, charges ghata kar):
 # structure + min 1% + targets 1.5R/3R = sabse achha (net +0.13%/call, PF 1.44, SL hit 10%);
 # fixed 1% SL ya bade targets (2R/4R, 3R/6R) se net kamai kam hui.
-MIN_RISK_PCT = {"INDEX_OPT": 1.0, "STOCK": 1.0, "STOCK_FUT": 1.0, "COMMODITY": 1.0, "CURRENCY": 1.0}
+# Index: 1% spot SL bahut chauda (na SL na target, sab 3:15 par band) -> 0.5% (backtest 60 din)
+MIN_RISK_PCT = {"INDEX_OPT": 0.5, "STOCK": 1.0, "STOCK_FUT": 1.0, "COMMODITY": 1.0, "CURRENCY": 1.0}
 NO_VOLUME_SEGMENTS = {"INDEX_OPT", "CURRENCY"}   # index ka volume data nahi milta
 
 
@@ -270,16 +277,17 @@ def confirm(sig, seg, kind, df, daily=None, market=None, market_daily=None):
             return False, f"volume kam ({sig['vol_ratio']})"
     # 4) Signal candle us disha mein mazboot band ho
     rng = sig["high"] - sig["low"]
+    idx = seg == "INDEX_OPT"   # index: candle aur 1-hour shart se accuracy nahi badhi (60 din backtest)
     if rng <= 0:
         return False, "candle range 0"
     pos = (sig["last"] - sig["low"]) / rng
-    if buy and not (sig["last"] > sig["open"] and pos >= 0.6):
+    if not idx and buy and not (sig["last"] > sig["open"] and pos >= 0.6):
         return False, "BUY candle kamzor"
-    if not buy and not (sig["last"] < sig["open"] and pos <= 0.4):
+    if not idx and not buy and not (sig["last"] < sig["open"] and pos <= 0.4):
         return False, "SELL candle kamzor"
     # 5) Bada timeframe: intraday ke liye 1-hour aur daily trend dono saath hon
     if kind == "intraday":
-        if not _trend_ok(_hourly(df), side, 20, 50 if len(df) >= 240 else 30):
+        if not idx and not _trend_ok(_hourly(df), side, 20, 50 if len(df) >= 240 else 30):
             return False, "1-hour trend saath nahi"
         if daily is not None and len(daily) >= 25:
             dc = daily["Close"]
@@ -300,12 +308,12 @@ def confirm(sig, seg, kind, df, daily=None, market=None, market_daily=None):
     return True, "ok"
 
 
-def make_plan(sig, kind, tick, min_risk_pct=0.0):
+def make_plan(sig, kind, tick, min_risk_pct=0.0, targets=(1.5, 3.0)):
     sign = 1 if sig["side"] == "BUY" else -1
     if kind == "intraday":
         # Backtest (25 din, 181 calls): structure SL + 1.5R/3R sabse achha raha
         # (SL hit 37% -> 11%, profit factor 1.26 -> 1.82, avg kamai/call 0.05% -> 0.19%)
-        entry, r1, r2 = sig["last"], 1.5, 3.0
+        entry, (r1, r2) = sig["last"], targets
         lvl = (sig["swing_low"] - 0.1 * sig["atr"]) if sign > 0 else (sig["swing_high"] + 0.1 * sig["atr"])
         risk = min(abs(entry - lvl), entry * MAX_RISK_PCT / 100)
     else:
@@ -594,7 +602,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             return
         call = {"segment": seg, "name": name, "side": sig["side"], "score": sig["score"],
                 "tick": tick, "ticker": ticker, "scale": scale,
-                **make_plan(sig, kind, tick, MIN_RISK_PCT.get(seg, 0.0))}
+                **make_plan(sig, kind, tick, MIN_RISK_PCT.get(seg, 0.0),
+                            INDEX_TARGETS if seg == "INDEX_OPT" else (1.5, 3.0))}
         call.update(extra or {})
         found.append(call)
 
@@ -635,7 +644,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             break
 
     # Index options: strike + premium + 3 targets
-    r3 = 4.5    # T1 1.5R, T2 3R, T3 4.5R
+    r3 = INDEX_TARGETS[1] + 1.0 if kind == "intraday" else 4.5
     for c in picked:
         if c["segment"] != "INDEX_OPT":
             continue
