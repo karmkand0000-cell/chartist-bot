@@ -1,4 +1,4 @@
-"""Aaj (ya DATE env) ke har 15-min bar par index options scan dobara: kaunsi shart par ruka."""
+"""(fix test) Aaj (ya DATE env) ke har 15-min bar par index options scan dobara: kaunsi shart par ruka."""
 import os, sys, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd, calls as C
