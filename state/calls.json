@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -830,10 +830,10 @@
    "id": "2026-12-04|intraday|STOCK|ULTRACEMCO",
    "date": "2026-12-04",
    "created": "2026-12-04T12:33:25.732245+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 12132.5,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 129
    }
@@ -857,10 +857,10 @@
    "id": "2026-12-04|intraday|STOCK_FUT|KARURVYSYA",
    "date": "2026-12-04",
    "created": "2026-12-04T12:33:25.732245+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 334.4,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 130
    }
@@ -884,10 +884,10 @@
    "id": "2026-12-04|intraday|STOCK_FUT|PIDILITIND",
    "date": "2026-12-04",
    "created": "2026-12-04T12:33:25.732245+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 1582.75,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 131
    }
@@ -911,10 +911,10 @@
    "id": "2026-12-04|intraday|STOCK_FUT|OIL",
    "date": "2026-12-04",
    "created": "2026-12-04T13:02:25.585279+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 433.15,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 132
    }
@@ -938,10 +938,10 @@
    "id": "2026-12-04|intraday|STOCK_FUT|NMDC",
    "date": "2026-12-04",
    "created": "2026-12-04T13:32:19.344861+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 67.36,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 133
    }
@@ -964,10 +964,10 @@
    "id": "2026-12-04|intraday|STOCK|WIPRO",
    "date": "2026-12-04",
    "created": "2026-12-04T13:47:03.115090+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 191.84,
-   "last_check": "2026-12-04T14:30:50.222328+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 134
    }
@@ -990,16 +990,134 @@
    "id": "2026-12-04|intraday|STOCK|CIPLA",
    "date": "2026-12-04",
    "created": "2026-12-04T14:32:20.871956+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 1451.25,
-   "last_check": "2026-12-04T14:32:20.871956+05:30",
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
    "msg_ids": {
     "-1004291303805": 135
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "HINDUNILVR",
+   "side": "BUY",
+   "score": 92.8,
+   "tick": 0.05,
+   "ticker": "HINDUNILVR.NS",
+   "scale": 1.0,
+   "entry": 2224.8,
+   "cmp": 2208.7,
+   "sl": 2148.3,
+   "t1": 2339.55,
+   "t2": 2454.3,
+   "risk": 76.4975216936381,
+   "kind": "swing",
+   "id": "2026-12-04|swing|STOCK|HINDUNILVR",
+   "date": "2026-12-04",
+   "created": "2026-12-04T15:15:01.769949+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2148.3,
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
+   "msg_ids": {
+    "-1004291303805": 143
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "NIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEI",
+   "scale": 1.0,
+   "entry": 25802.35,
+   "cmp": 25741.5,
+   "sl": 25262.2,
+   "t1": 26612.5,
+   "t2": 27422.65,
+   "risk": 540.1066096153713,
+   "step": 50,
+   "expiry": "2026-12-08",
+   "strike": 25750,
+   "opt_type": "CE",
+   "t3": 28232.85,
+   "kind": "swing",
+   "id": "2026-12-04|swing|INDEX_OPT|NIFTY",
+   "date": "2026-12-04",
+   "created": "2026-12-04T15:15:01.769949+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 25262.2,
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
+   "msg_ids": {
+    "-1004291303805": 144
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "BANKNIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEBANK",
+   "scale": 1.0,
+   "entry": 64379.7,
+   "cmp": 64241.6,
+   "sl": 62656.9,
+   "t1": 66963.85,
+   "t2": 69547.95,
+   "risk": 1722.757236174445,
+   "step": 100,
+   "expiry": "2026-12-29",
+   "strike": 64200,
+   "opt_type": "CE",
+   "t3": 72132.1,
+   "kind": "swing",
+   "id": "2026-12-04|swing|INDEX_OPT|BANKNIFTY",
+   "date": "2026-12-04",
+   "created": "2026-12-04T15:15:01.769949+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 62656.9,
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
+   "msg_ids": {
+    "-1004291303805": 145
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "SUNPHARMA",
+   "side": "BUY",
+   "score": 84,
+   "grade": "A",
+   "source": "TCM",
+   "hold_days": 13,
+   "hold_hit": 52,
+   "tick": 0.05,
+   "ticker": "SUNPHARMA.NS",
+   "scale": 1.0,
+   "entry": 1886.6,
+   "cmp": 1886.6,
+   "sl": 1844.05,
+   "t1": 1943.9,
+   "t2": 1984.8,
+   "risk": 42.569999999999936,
+   "kind": "swing",
+   "id": "2026-12-04|swing|STOCK|SUNPHARMA|tcm",
+   "date": "2026-12-04",
+   "created": "2026-12-04T15:15:01.769949+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1844.05,
+   "last_check": "2026-12-04T15:15:01.769949+05:30",
+   "msg_ids": {
+    "-1004291303805": 146
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-03"
+  "swing_date": "2026-12-04"
  }
 }
