@@ -189,6 +189,25 @@ def stock_tick(price):
 
 
 # ---------------- Scoring ----------------
+def _vol_baseline(vol, days=10, min_days=3):
+    """Volume ka 'normal' level jisse signal candle ki tulna hoti hai.
+
+    Intraday: pichhle (max 10) dinon mein USI samay ki candles ka average. Subah ka volume
+    hamesha zyada aur dopahar ka kam hota hai; pichhli 20 candles ke average se dopahar ki
+    candle lagbhag kabhi pass nahi hoti thi. Daily data ya kam history par purana tareeka
+    (pichhli 20 candles ka average).
+    """
+    idx = vol.index
+    intraday = hasattr(idx, "time") and len(set(idx[-30:].time)) > 1
+    if intraday:
+        last = idx[-1]
+        prev = vol[(idx.time == last.time()) & (idx.normalize() < last.normalize())]
+        prev = prev[prev > 0].iloc[-days:]
+        if len(prev) >= min_days:
+            return float(prev.mean())
+    return vol.rolling(20).mean().shift(1).iloc[-1]
+
+
 def score_signal(df):
     """Return dict(side, score, last, atr, high, low) ya None."""
     if df is None or len(df) < 60:
@@ -226,7 +245,7 @@ def score_signal(df):
         return None
 
     vol = df["Volume"] if "Volume" in df else None
-    vavg = vol.rolling(20).mean().shift(1).iloc[-1] if vol is not None else 0
+    vavg = _vol_baseline(vol) if vol is not None else 0
     if vol is not None and vavg and vavg > 0 and vol.iloc[-1] > 0:
         vr = float(vol.iloc[-1] / vavg)
         score += min(15, max(0, (vr - 1) * 15))
