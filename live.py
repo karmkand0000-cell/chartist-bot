@@ -101,11 +101,32 @@ def save_state(st, note="state update"):
             ["git", "config", "user.email", "market-bot@users.noreply.github.com"],
             ["git", "add", STATE_PATH],
             ["git", "commit", "-m", note],
-            ["git", "pull", "--rebase", "-X", "ours", "-q"],
-            ["git", "push", "-q"],
         ]
         for c in cmds:
             subprocess.run(c, cwd=scanner.HERE, capture_output=True)
+        # Rebase mein "theirs" = is run ki apni (sabse nayi) state. Pehle "ours" tha, jisse
+        # conflict par remote ki purani state jeet jaati thi aur calls kho jaati thi.
+        for attempt in range(3):
+            subprocess.run(["git", "pull", "--rebase", "-X", "theirs", "-q", "origin", "main"],
+                           cwd=scanner.HERE, capture_output=True)
+            r = subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=scanner.HERE,
+                               capture_output=True, text=True)
+            if r.returncode == 0:
+                break
+            log(f"[warn] state push fail ({attempt + 1}): {r.stderr.strip()[:200]}")
+            time.sleep(5)
+
+
+def sync_state():
+    """Run shuru hote hi main branch ki sabse nayi state lao. Queue mein ruka run purane
+    commit par checkout hota hai; uski purani state se band calls dobara band hoti thi
+    (duplicate Exit) aur nayi calls (jaise swing) kho jaati thi."""
+    if not GIT_COMMIT_STATE:
+        return
+    r = subprocess.run(["git", "pull", "--rebase", "-q", "origin", "main"], cwd=scanner.HERE,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        log(f"[warn] state sync fail: {r.stderr.strip()[:200]}")
 
 
 # ---------------- Posting ----------------
@@ -341,6 +362,7 @@ def allowed_segments():
 def main():
     start = now_ist()
     end = start + dt.timedelta(hours=RUN_HOURS) if RUN_HOURS > 0 else None
+    sync_state()
     st = load_state()
     holidays = scanner.load_holidays()
     allowed = allowed_segments()
