@@ -39,7 +39,7 @@ MAX_CALLS = int(os.getenv("MAX_CALLS", "6") or 6)
 POST_IF_NO_CALLS = os.getenv("POST_IF_NO_CALLS", "") == "1"
 REG_TEXT = os.getenv("REGISTRATION_TEXT", "").strip()
 CALLS_DISCLAIMER = os.getenv("CALLS_DISCLAIMER", "").strip() or \
-    "Note :- This Idea is for Educational Purposes. 𝑰 𝒂𝒎 𝑵𝒐𝒕 𝑺𝑬𝑩𝑰 𝑹e𝒈𝒊𝒔𝒕𝒆𝒓ed."
+    "Disclaimer: Shared only for learning and educational purposes. I am not registered with SEBI."
 
 INDIA = {
     "Nifty 50": "^NSEI",
