@@ -347,8 +347,9 @@ def confirm(sig, seg, kind, df, daily=None, market=None, market_daily=None):
                 return False, "daily trend saath nahi"
         else:
             return False, "daily data nahi mila"
-    # 6) Market (Nifty) ki disha: stocks, futures aur index options ke liye
-    if seg in ("STOCK", "STOCK_FUT", "INDEX_OPT"):
+    # 6) Market (Nifty) ki disha: sirf index options ke liye.
+    #    Stocks/futures ki call stock ke apne chart (15-min, 1-hour, daily trend) se hoti hai.
+    if seg == "INDEX_OPT":
         mk = market if kind == "intraday" else market_daily
         if mk is None or len(mk) < 25:
             return False, "Nifty data nahi mila"
