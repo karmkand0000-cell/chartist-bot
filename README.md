@@ -74,7 +74,7 @@ Repo → **Settings → Secrets and variables → Actions**
 | `MCX_PREMIUM` | MCX calibration, jaise `GOLD=0.06,SILVER=0.06` (neeche dekho) |
 | `OPTION_SKIP_EXPIRY_DAY` | `1` (default) = expiry wale din agli expiry ka option do; `0` = same day expiry |
 | `POST_IF_NO_CALLS` | `1` = setup na mile to bhi "aaj koi setup nahi" post karo (default: kuch post nahi) |
-| `CALLS_DISCLAIMER` | Calls post ki aakhri line (default: "Disclaimer: Shared only for learning and educational purposes…") |
+| `CALLS_DISCLAIMER` | Calls post ki aakhri line (default: "For study and learning purposes only. Not a SEBI-registered advisor.") |
 
 ### Step 5: Live scanner test karo
 Variables mein `DRY_RUN` = `1` daalo → Actions → *Live Hot Calls* → **Run workflow**.
