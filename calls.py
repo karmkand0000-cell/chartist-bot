@@ -507,8 +507,11 @@ def prem_from_spot(c, spot):
 
 
 # ---------------- Data ----------------
-def download(tickers, kind):
-    period, interval = ("10d", "15m") if kind == "intraday" else ("1y", "1d")
+def download(tickers, kind, tf_min=15):
+    if kind == "intraday":
+        period, interval = ("10d", "15m") if tf_min == 15 else ("5d", f"{tf_min}m")
+    else:
+        period, interval = ("1y", "1d")
     tickers = sorted(set(tickers))
     data = pd.DataFrame()
     for attempt in range(3):
@@ -588,7 +591,7 @@ def _mcx_premiums():
 
 # ---------------- Main scan ----------------
 def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_segment=2,
-              fetch=None, option_ltp=None, exclude=None):
+              fetch=None, option_ltp=None, exclude=None, tf_min=15):
     now = now or dt.datetime.now(IST)
     today = now.date()
     segments = set(segments or SEGMENT_TITLES.keys()) - DISABLED_SEGMENTS
@@ -614,12 +617,12 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
     need_mkt = bool({"INDEX_OPT", "STOCK", "STOCK_FUT"} & segments)
     if need_mkt:
         tickers.append(MARKET_TICKER)
-    data = fetch(tickers, kind)
+    data = fetch(tickers, kind) if tf_min == 15 else fetch(tickers, kind, tf_min)
     # Daily data: intraday calls ke bade trend ke liye
     daily_data = fetch(tickers, "swing") if kind == "intraday" else data
     market = _frame(data, MARKET_TICKER) if need_mkt else None
     if market is not None and kind == "intraday":
-        market = market[market.index + pd.Timedelta(minutes=15) <= pd.Timestamp(now)]
+        market = market[market.index + pd.Timedelta(minutes=tf_min) <= pd.Timestamp(now)]
     market_daily = _frame(daily_data, MARKET_TICKER) if need_mkt else None
     rejected = []
 
@@ -635,8 +638,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         if kind == "intraday":
             if df.index.tz is None:
                 df = df.set_axis(df.index.tz_localize(IST))
-            # sirf poori (closed) 15-min candles par signal
-            df = df[df.index + pd.Timedelta(minutes=15) <= pd.Timestamp(now)]
+            # sirf poori (closed) candles par signal (15-min, index options ke liye 5-min bhi)
+            df = df[df.index + pd.Timedelta(minutes=tf_min) <= pd.Timestamp(now)]
             if not len(df):
                 return
         if not _fresh(df, seg, kind, now):

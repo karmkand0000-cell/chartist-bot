@@ -286,7 +286,7 @@ def _today_calls(st, today):
     return [c for c in st["calls"] if c["date"] == today.isoformat()]
 
 
-def scan(st, now, kind, segments):
+def scan(st, now, kind, segments, tf_min=15):
     today_calls = _today_calls(st, now.date())
     if len(today_calls) >= MAX_CALLS_PER_DAY:
         return False
@@ -300,7 +300,8 @@ def scan(st, now, kind, segments):
         return False
 
     found = scanner.hot_calls(kind, now, segments, hot_score=HOT_SCORE,
-                              max_calls=MAX_PER_SCAN, max_per_segment=2, exclude=exclude)
+                              max_calls=MAX_PER_SCAN, max_per_segment=2, exclude=exclude,
+                              tf_min=tf_min)
     posted = False
     for c in found:
         if len(_today_calls(st, now.date())) >= MAX_CALLS_PER_DAY:
@@ -310,7 +311,8 @@ def scan(st, now, kind, segments):
         post_new_call(st, c, kind, now)
         per_seg[c["segment"]] = per_seg.get(c["segment"], 0) + 1
         posted = True
-    log(f"{kind} scan {','.join(segments)} -> {len(found)} hot")
+    tf = f" {tf_min}m" if tf_min != 15 else ""
+    log(f"{kind}{tf} scan {','.join(segments)} -> {len(found)} hot")
     return posted
 
 
@@ -342,7 +344,7 @@ def main():
     st = load_state()
     holidays = scanner.load_holidays()
     allowed = allowed_segments()
-    last_slot, last_track = None, 0.0
+    last_slot, last_slot5, last_track = None, None, 0.0
     log(f"Live scanner start. End: {end.strftime('%H:%M') if end else 'kabhi nahi'}")
 
     while True:
@@ -371,6 +373,14 @@ def main():
                           and s in allowed and (nse_open or s == "COMMODITY")]
                 if active:
                     changed |= scan(st, now, "intraday", active)
+
+            # 2b) Index options: har 5-min candle close ke ~1 min baad 5-min chart par scan
+            slot5 = now.replace(minute=now.minute // 5 * 5, second=0, microsecond=0)
+            if slot5 != last_slot5 and now.minute % 5 >= 1:
+                last_slot5 = slot5
+                a, b = WINDOWS["INDEX_OPT"]
+                if nse_open and "INDEX_OPT" in allowed and a <= now.time() <= b:
+                    changed |= scan(st, now, "intraday", ["INDEX_OPT"], tf_min=5)
 
             # 3) Din mein ek baar Swing/BTST scan
             if (nse_open and SWING_TIME[0] <= now.time() <= SWING_TIME[1]

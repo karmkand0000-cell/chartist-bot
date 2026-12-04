@@ -4,7 +4,7 @@ Ye bot har trading day (Mon–Fri) par apne-aap 3 update banata hai aur aapke sa
 
 ### 🔥 Hot Calls: live, koi fixed time nahi
 Market khulte hi scanner lagatar chalta hai. Jaise hi kisi segment mein hot setup banta hai, **call usi waqt** channels par chali jaati hai.
-- Har 15-min candle close hone ke ~2 min baad saare segments scan hote hain
+- Har 15-min candle close hone ke ~2 min baad saare segments scan hote hain. Index options (Nifty, Bank Nifty, Sensex) har 5 minute par 5-min chart par bhi scan hote hain
 - Har call ko bot track karta hai. Entry trigger, 🎯 Target 1, 🎯🎯 Target 2, ❌ SL ya ⏹ exit hote hi **usi call ke message par reply** mein update jaata hai
 - Target 1 ke baad SL apne-aap cost par shift maana jaata hai
 - Intraday calls ka square-off: equity/F&O 3:15 PM, currency 4:45 PM, MCX 11:15 PM
