@@ -41,16 +41,43 @@ NIFTY50 = [
     "TATACONSUM",
 ]
 
-# Nifty 50 ke bahar ke popular F&O stocks (stock futures ke liye)
+# NSE ke saare F&O stocks (Nifty 50 ke alawa) -> stock futures calls. Source: NSE list of underlyings, Dec 2026
 FNO_STOCKS = [
-    "TATAPOWER", "PNB", "BANKBARODA", "CANBK", "IDFCFIRSTB", "IRCTC", "DLF", "VEDL",
-    "SAIL", "NMDC", "GAIL", "BHEL", "RECLTD", "PFC", "HAL", "LUPIN", "AUROPHARMA",
-    "BIOCON", "TVSMOTOR", "HEROMOTOCO", "ASHOKLEY", "POLYCAB", "DIXON", "PERSISTENT",
-    "COFORGE", "MPHASIS", "ABB", "SIEMENS", "CHOLAFIN", "MUTHOOTFIN",
-    "INDUSINDBK", "FEDERALBNK", "AMBUJACEM", "GODREJPROP", "IOC", "BPCL", "HINDPETRO",
-    "VOLTAS", "ZYDUSLIFE", "TORNTPHARM", "PIDILITIND", "DABUR", "MARICO", "SRF",
-    "NAUKRI", "BSE", "CDSL", "ANGELONE", "MCX", "IEX", "LICI", "SUZLON",
+    "360ONE", "ABB", "APLAPOLLO", "AUBANK", "ACUTAAS", "ADANIENSOL", "ADANIGREEN",
+    "ADANIPOWER", "ABCAPITAL", "ALKEM", "AMBER", "AMBUJACEM", "ANANDRATHI", "ANGELONE",
+    "APARINDS", "ASHOKLEY", "ASTRAL", "ATHERENERG", "AUROPHARMA", "DMART", "BSE",
+    "BANDHANBNK", "BANKBARODA", "BANKINDIA", "MAHABANK", "BDL", "BHARATFORG", "BHEL",
+    "BPCL", "BIOCON", "BLUESTARCO", "BOSCHLTD", "BRITANNIA", "CGPOWER", "CANBK", "CDSL",
+    "CHOLAFIN", "CUB", "COCHINSHIP", "COFORGE", "COLPAL", "CAMS", "CONCOR",
+    "COROMANDEL", "CROMPTON", "CUMMINSIND", "DLF", "DABUR", "DATAPATTNS", "DELHIVERY",
+    "DIVISLAB", "DIXON", "FORCEMOT", "NYKAA", "FORTIS", "GAIL", "GVT&D", "GMRAIRPORT",
+    "GLENMARK", "GODFRYPHLP", "GODREJCP", "GODREJPROP", "HDFCAMC", "HAVELLS",
+    "HEROMOTOCO", "HAL", "HINDPETRO", "HINDZINC", "POWERINDIA", "HYUNDAI", "ICICILIFE",
+    "ICICIGI", "IDFCFIRSTB", "INDIANB", "IOC", "IRFC", "INDUSTOWER", "INDUSINDBK",
+    "NAUKRI", "INOXWIND", "JINDALSTEL", "JSWENERGY", "JUBLFOOD", "KEI", "KPITTECH",
+    "KALYANKJIL", "KARURVYSYA", "KAYNES", "KFINTECH", "LTF", "LICHSGFIN", "LTM",
+    "LAURUSLABS", "LICI", "LODHA", "LUPIN", "MANAPPURAM", "MANKIND", "MARICO", "MFSL",
+    "MAZDOCK", "MOTILALOFS", "MPHASIS", "MCX", "MUTHOOTFIN", "NBCC", "NHPC", "NMDC",
+    "NATIONALUM", "NAVINFLUOR", "NAM-INDIA", "OBEROIRLTY", "OIL", "PAYTM", "OFSS",
+    "POLICYBZR", "PGEL", "PIIND", "PNBHOUSING", "PAGEIND", "PATANJALI", "PERSISTENT",
+    "PETRONET", "PIDILITIND", "POLYCAB", "PFC", "PREMIERENE", "PRESTIGE", "PNB",
+    "RBLBANK", "RECLTD", "RADICO", "RVNL", "SAGILITY", "SBICARD", "SHREECEM", "SRF",
+    "MOTHERSON", "ENRIN", "SIEMENS", "SOLARINDS", "SONACOMS", "SAIL", "SUPREMEIND",
+    "SUZLON", "SWIGGY", "SYRMA", "TVSMOTOR", "TATAELXSI", "TMPV", "TATAPOWER",
+    "FEDERALBNK", "INDHOTEL", "PHOENIXLTD", "TORNTPHARM", "TIINDIA", "UNOMINDA", "UPL",
+    "UJJIVANSFB", "UNIONBANK", "UNITDSPR", "VBL", "VEDL", "VMM", "IDEA", "VOLTAS",
+    "WAAREEENER", "YESBANK", "ZYDUSLIFE",
 ]
+
+# Nifty 200 ke wo stocks jo F&O mein nahi hain -> cash calls (Nifty 50 ke saath). Source: niftyindices.com, Dec 2026
+NIFTY200_EXTRA = [
+    "ATGL", "BAJAJHLDNG", "GROWW", "EXIDEIND", "HINDCOPPER", "ICICIAMC", "IRCTC",
+    "IREDA", "LGEINDIA", "LENSKART", "MRF", "M&MFIN", "MEESHO", "NLCINDIA", "TATACAP",
+    "TATACOMM", "TMCV", "VAML",
+]
+
+# Cash (STOCK) segment ki poori list: Nifty 50 + upar wale. Isse poora Nifty 200 cover hota hai (baaki F&O mein)
+CASH_STOCKS = NIFTY50 + NIFTY200_EXTRA
 
 INDEX_OPTIONS = [
     # name, yahoo, strike step, expiry type, expiry weekday (0=Mon, 1=Tue, 3=Thu)
@@ -575,7 +602,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
     if "INDEX_OPT" in segments:
         tickers += [o[1] for o in INDEX_OPTIONS]
     if "STOCK" in segments:
-        tickers += [f"{s}.NS" for s in NIFTY50]
+        tickers += [f"{s}.NS" for s in CASH_STOCKS]
     if "STOCK_FUT" in segments:
         tickers += [f"{s}.NS" for s in FNO_STOCKS]
     if "COMMODITY" in segments:
@@ -641,7 +668,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             exp = (weekly_expiry if etype == "weekly" else monthly_expiry)(today, holidays, skip_exp_today, wd)
             consider("INDEX_OPT", name, y, 0.05, extra={"step": step, "expiry": exp})
     if "STOCK" in segments:
-        for s in NIFTY50:
+        for s in CASH_STOCKS:
             consider("STOCK", s, f"{s}.NS", "AUTO")
     if "STOCK_FUT" in segments:
         fut_exp = monthly_expiry(today, holidays, skip_today=False)
