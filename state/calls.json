@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-04T22:11:08.572855+05:30",
+   "last_check": "2026-12-07T09:00:23.651181+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1016,10 +1016,10 @@
    "id": "2026-12-04|swing|STOCK|HINDUNILVR",
    "date": "2026-12-04",
    "created": "2026-12-04T15:15:01.769949+05:30",
-   "status": "open",
+   "status": "cancel",
    "triggered": false,
    "cur_sl": 2148.3,
-   "last_check": "2026-12-04T22:11:08.572855+05:30",
+   "last_check": "2026-12-07T09:00:23.651181+05:30",
    "msg_ids": {
     "-1004291303805": 143
    }
@@ -1047,10 +1047,10 @@
    "id": "2026-12-04|swing|INDEX_OPT|NIFTY",
    "date": "2026-12-04",
    "created": "2026-12-04T15:15:01.769949+05:30",
-   "status": "open",
+   "status": "cancel",
    "triggered": false,
    "cur_sl": 25262.2,
-   "last_check": "2026-12-04T22:11:08.572855+05:30",
+   "last_check": "2026-12-07T09:00:23.651181+05:30",
    "msg_ids": {
     "-1004291303805": 144
    }
@@ -1078,10 +1078,10 @@
    "id": "2026-12-04|swing|INDEX_OPT|BANKNIFTY",
    "date": "2026-12-04",
    "created": "2026-12-04T15:15:01.769949+05:30",
-   "status": "open",
+   "status": "cancel",
    "triggered": false,
    "cur_sl": 62656.9,
-   "last_check": "2026-12-04T22:11:08.572855+05:30",
+   "last_check": "2026-12-07T09:00:23.651181+05:30",
    "msg_ids": {
     "-1004291303805": 145
    }
@@ -1108,10 +1108,10 @@
    "id": "2026-12-04|swing|STOCK|SUNPHARMA|tcm",
    "date": "2026-12-04",
    "created": "2026-12-04T15:15:01.769949+05:30",
-   "status": "open",
+   "status": "cancel",
    "triggered": false,
    "cur_sl": 1844.05,
-   "last_check": "2026-12-04T22:11:08.572855+05:30",
+   "last_check": "2026-12-07T09:00:23.651181+05:30",
    "msg_ids": {
     "-1004291303805": 146
    }
