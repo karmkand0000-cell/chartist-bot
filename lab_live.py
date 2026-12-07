@@ -68,7 +68,8 @@ def load_config(path=RESULTS, override=None):
 def find_calls(now, cfg, exclude=None, max_calls=3, log=print, fetch=None):
     fetch = fetch or (lambda t, kind: scanner.download(t, kind, period="2y"))
     exclude = set(exclude or [])
-    names = sorted(set(scanner.CASH_STOCKS) | set(scanner.NIFTY50))
+    # Wahi universe jis par Strategy Lab ka backtest hua (F&O stocks + Nifty 50)
+    names = sorted(set(scanner.FNO_STOCKS) | set(scanner.NIFTY50))
     tickers = [f"{s}.NS" for s in names] + [scanner.MARKET_TICKER]
     data = fetch(tickers, "swing")
     side = 1 if cfg["side"] == "LONG" else -1
