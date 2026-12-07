@@ -66,6 +66,10 @@ try:
 except ValueError:
     ENGINE_V2_OPTS = _S.get("engine_v2_opts") or {}
 V2_SEGMENTS = ("STOCK", "STOCK_FUT")
+# Strategy Lab ki jeeti strategy (swing, cash) - backtest/lab_results.json se
+LAB_SWING = (os.getenv("LAB_SWING") or ("1" if _S.get("lab_swing") else "0")) == "1"
+LAB_OVERRIDE = _S.get("lab_override") or {}
+LAB_MAX = int(_S.get("lab_max_calls", 3))
 
 T = dt.time
 # Naye intraday calls kis time window mein aayenge
@@ -175,7 +179,7 @@ def post_new_call(st, c, kind, now):
         "kind": kind,
         "status": "open",
         # intraday entry = CMP; naye engine mein entry level paar hone par hi trigger
-        "triggered": kind == "intraday" and c.get("entry_now", True),
+        "triggered": (kind == "intraday" and c.get("entry_now", True)) or (kind != "intraday" and c.get("entry_now") is True),
         "cur_sl": c["sl"],
         "last_check": now.isoformat(),
         "msg_ids": ids,
@@ -222,6 +226,8 @@ def post_update(c, event, price=None):
     has_t3 = "t3" in c
     if event == "trigger":
         txt = f"✅ <b>Entry triggered</b> | {title}\n@ {e}"
+    elif event == "tdone":
+        txt = f"🎯 <b>Target achieved</b> | {title}\n{_move(c, 't1')} ✅ Call complete"
     elif event == "t1":
         txt = f"🎯 <b>Target 1 achieved</b> | {title}\n{_move(c, 't1')}\nSL ko cost {e} par shift karein"
     elif event == "t2" and has_t3:
@@ -281,6 +287,11 @@ def track(st, now):
             if (buy and lo <= c["cur_sl"]) or (not buy and hi >= c["cur_sl"]):
                 c["status"] = {"t1": "cost", "t2o": "t2sl"}.get(c["status"], "sl")
                 post_update(c, c["status"])
+                changed = True
+                break
+            if c.get("single_target") and c["status"] == "open" and ((buy and hi >= c["t1"]) or (not buy and lo <= c["t1"])):
+                c["status"] = "t2"               # ek hi target: hit = call complete
+                post_update(c, "tdone")
                 changed = True
                 break
             if c["status"] == "open" and ((buy and hi >= c["t1"]) or (not buy and lo <= c["t1"])):
@@ -412,6 +423,24 @@ def scan_v2(st, now, segments):
     return posted
 
 
+def scan_lab_swing(st, now):
+    import lab_live
+    cfg = lab_live.load_config(override=LAB_OVERRIDE)
+    if not cfg:
+        log("lab swing: live-laayak config nahi mila (lab_results.json)")
+        return
+    exclude = {(c["segment"], c["name"]) for c in st["calls"] if c["status"] in ACTIVE}
+    exclude |= {(c["segment"], c["name"]) for c in _today_calls(st, now.date())}
+    try:
+        found = lab_live.find_calls(now, cfg, exclude, LAB_MAX, log)
+        found = engine_v2.news_deals_filter(found, now, log)
+    except Exception:
+        log("lab swing error:\n" + traceback.format_exc())
+        return
+    for c in found[:LAB_MAX]:
+        post_new_call(st, c, "swing", now)
+
+
 def scan_tcm_swing(st, now):
     """trade-call-master swing: sirf grade A+/A cash stock BUY."""
     exclude = {(c["segment"], c["name"]) for c in _today_calls(st, now.date())}
@@ -495,6 +524,8 @@ def main():
                     scan(st, now, "swing", segs)
                 if TCM_SWING and "STOCK" in allowed:
                     scan_tcm_swing(st, now)
+                if LAB_SWING and "STOCK" in allowed:
+                    scan_lab_swing(st, now)
                 changed = True
         except Exception:
             log("error:\n" + traceback.format_exc())
