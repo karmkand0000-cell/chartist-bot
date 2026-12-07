@@ -1,0 +1,887 @@
+{
+ "info": {
+  "generated": "2026-12-07 12:54 IST",
+  "synthetic": false,
+  "days": [
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07"
+  ],
+  "n_days": 41,
+  "stocks": 236,
+  "shards_found": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "shards_missing": [],
+  "missing_tickers": [],
+  "engine_v2": true,
+  "caps": {
+   "MAX_PER_SCAN": 3,
+   "MAX_CALLS_PER_DAY": 12,
+   "MAX_PER_SEGMENT_DAY": 4,
+   "MAX_PER_SEGMENT_SCAN": 2,
+   "MAX_CORR": 0.7,
+   "HOT_SCORE": 85.0
+  },
+  "cost_pct": {
+   "STOCK_FUT": 0.05,
+   "STOCK": 0.12
+  },
+  "old_days": 10,
+  "v2_days": 20,
+  "evaluations": 1219176,
+  "cpu_secs": 53895
+ },
+ "results": {
+  "OLD": {
+   "ALL": {
+    "calls": 295,
+    "triggered": 295,
+    "expired": 0,
+    "win_rate": 7.5,
+    "t2_rate": 0.7,
+    "sl_rate": 14.6,
+    "cost_rate": 0.0,
+    "squareoff_rate": 84.7,
+    "avg_R": 0.062,
+    "avg_R_net": 0.009,
+    "total_net_pct": 10.264,
+    "avg_net_pct": 0.0348,
+    "total_net_pct_alt50": 9.143,
+    "avg_net_pct_alt50": 0.031,
+    "profit_factor": 1.07,
+    "max_losing_streak": 8,
+    "calls_per_day": 7.2,
+    "candidates": 1040,
+    "skipped_corr": 13
+   },
+   "BUY": {
+    "calls": 190,
+    "triggered": 190,
+    "expired": 0,
+    "win_rate": 6.3,
+    "t2_rate": 1.1,
+    "sl_rate": 15.8,
+    "cost_rate": 0.0,
+    "squareoff_rate": 83.2,
+    "avg_R": 0.011,
+    "avg_R_net": -0.041,
+    "total_net_pct": -6.491,
+    "avg_net_pct": -0.0342,
+    "total_net_pct_alt50": -7.466,
+    "avg_net_pct_alt50": -0.0393,
+    "profit_factor": 0.93,
+    "max_losing_streak": 6,
+    "calls_per_day": 4.63
+   },
+   "SELL": {
+    "calls": 105,
+    "triggered": 105,
+    "expired": 0,
+    "win_rate": 9.5,
+    "t2_rate": 0.0,
+    "sl_rate": 12.4,
+    "cost_rate": 0.0,
+    "squareoff_rate": 87.6,
+    "avg_R": 0.153,
+    "avg_R_net": 0.099,
+    "total_net_pct": 16.755,
+    "avg_net_pct": 0.1596,
+    "total_net_pct_alt50": 16.608,
+    "avg_net_pct_alt50": 0.1582,
+    "profit_factor": 1.41,
+    "max_losing_streak": 9,
+    "calls_per_day": 2.56
+   },
+   "STOCK": {
+    "calls": 131,
+    "triggered": 131,
+    "expired": 0,
+    "win_rate": 3.8,
+    "t2_rate": 0.0,
+    "sl_rate": 9.9,
+    "cost_rate": 0.0,
+    "squareoff_rate": 90.1,
+    "avg_R": 0.033,
+    "avg_R_net": -0.049,
+    "total_net_pct": -7.758,
+    "avg_net_pct": -0.0592,
+    "total_net_pct_alt50": -5.777,
+    "avg_net_pct_alt50": -0.0441,
+    "profit_factor": 0.85,
+    "max_losing_streak": 6,
+    "calls_per_day": 3.2
+   },
+   "STOCK_FUT": {
+    "calls": 164,
+    "triggered": 164,
+    "expired": 0,
+    "win_rate": 10.4,
+    "t2_rate": 1.2,
+    "sl_rate": 18.3,
+    "cost_rate": 0.0,
+    "squareoff_rate": 80.5,
+    "avg_R": 0.085,
+    "avg_R_net": 0.055,
+    "total_net_pct": 18.022,
+    "avg_net_pct": 0.1099,
+    "total_net_pct_alt50": 14.92,
+    "avg_net_pct_alt50": 0.091,
+    "profit_factor": 1.21,
+    "max_losing_streak": 8,
+    "calls_per_day": 4.0
+   }
+  },
+  "V2": {
+   "ALL": {
+    "calls": 42,
+    "triggered": 41,
+    "expired": 1,
+    "win_rate": 26.8,
+    "t2_rate": 12.2,
+    "sl_rate": 36.6,
+    "cost_rate": 2.4,
+    "squareoff_rate": 48.8,
+    "avg_R": -0.033,
+    "avg_R_net": -0.123,
+    "total_net_pct": -4.417,
+    "avg_net_pct": -0.1077,
+    "total_net_pct_alt50": -5.085,
+    "avg_net_pct_alt50": -0.124,
+    "profit_factor": 0.73,
+    "max_losing_streak": 9,
+    "calls_per_day": 1.02,
+    "candidates": 63,
+    "skipped_corr": 0
+   },
+   "BUY": {
+    "calls": 42,
+    "triggered": 41,
+    "expired": 1,
+    "win_rate": 26.8,
+    "t2_rate": 12.2,
+    "sl_rate": 36.6,
+    "cost_rate": 2.4,
+    "squareoff_rate": 48.8,
+    "avg_R": -0.033,
+    "avg_R_net": -0.123,
+    "total_net_pct": -4.417,
+    "avg_net_pct": -0.1077,
+    "total_net_pct_alt50": -5.085,
+    "avg_net_pct_alt50": -0.124,
+    "profit_factor": 0.73,
+    "max_losing_streak": 9,
+    "calls_per_day": 1.02
+   },
+   "SELL": {
+    "calls": 0,
+    "triggered": 0,
+    "expired": 0,
+    "win_rate": null,
+    "t2_rate": null,
+    "sl_rate": null,
+    "cost_rate": null,
+    "squareoff_rate": null,
+    "avg_R": null,
+    "avg_R_net": null,
+    "total_net_pct": 0.0,
+    "avg_net_pct": null,
+    "total_net_pct_alt50": 0.0,
+    "avg_net_pct_alt50": null,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "calls_per_day": 0.0
+   },
+   "STOCK": {
+    "calls": 13,
+    "triggered": 13,
+    "expired": 0,
+    "win_rate": 30.8,
+    "t2_rate": 23.1,
+    "sl_rate": 38.5,
+    "cost_rate": 0.0,
+    "squareoff_rate": 38.5,
+    "avg_R": 0.079,
+    "avg_R_net": -0.081,
+    "total_net_pct": -0.711,
+    "avg_net_pct": -0.0547,
+    "total_net_pct_alt50": -1.333,
+    "avg_net_pct_alt50": -0.1025,
+    "profit_factor": 0.87,
+    "max_losing_streak": 5,
+    "calls_per_day": 0.32
+   },
+   "STOCK_FUT": {
+    "calls": 29,
+    "triggered": 28,
+    "expired": 1,
+    "win_rate": 25.0,
+    "t2_rate": 7.1,
+    "sl_rate": 35.7,
+    "cost_rate": 3.6,
+    "squareoff_rate": 53.6,
+    "avg_R": -0.084,
+    "avg_R_net": -0.143,
+    "total_net_pct": -3.705,
+    "avg_net_pct": -0.1323,
+    "total_net_pct_alt50": -3.753,
+    "avg_net_pct_alt50": -0.134,
+    "profit_factor": 0.66,
+    "max_losing_streak": 8,
+    "calls_per_day": 0.71
+   }
+  },
+  "V2_LONG_ONLY": {
+   "ALL": {
+    "calls": 42,
+    "triggered": 41,
+    "expired": 1,
+    "win_rate": 26.8,
+    "t2_rate": 12.2,
+    "sl_rate": 36.6,
+    "cost_rate": 2.4,
+    "squareoff_rate": 48.8,
+    "avg_R": -0.033,
+    "avg_R_net": -0.123,
+    "total_net_pct": -4.417,
+    "avg_net_pct": -0.1077,
+    "total_net_pct_alt50": -5.085,
+    "avg_net_pct_alt50": -0.124,
+    "profit_factor": 0.73,
+    "max_losing_streak": 9,
+    "calls_per_day": 1.02,
+    "candidates": 63,
+    "skipped_corr": 0
+   },
+   "BUY": {
+    "calls": 42,
+    "triggered": 41,
+    "expired": 1,
+    "win_rate": 26.8,
+    "t2_rate": 12.2,
+    "sl_rate": 36.6,
+    "cost_rate": 2.4,
+    "squareoff_rate": 48.8,
+    "avg_R": -0.033,
+    "avg_R_net": -0.123,
+    "total_net_pct": -4.417,
+    "avg_net_pct": -0.1077,
+    "total_net_pct_alt50": -5.085,
+    "avg_net_pct_alt50": -0.124,
+    "profit_factor": 0.73,
+    "max_losing_streak": 9,
+    "calls_per_day": 1.02
+   },
+   "SELL": {
+    "calls": 0,
+    "triggered": 0,
+    "expired": 0,
+    "win_rate": null,
+    "t2_rate": null,
+    "sl_rate": null,
+    "cost_rate": null,
+    "squareoff_rate": null,
+    "avg_R": null,
+    "avg_R_net": null,
+    "total_net_pct": 0.0,
+    "avg_net_pct": null,
+    "total_net_pct_alt50": 0.0,
+    "avg_net_pct_alt50": null,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "calls_per_day": 0.0
+   },
+   "STOCK": {
+    "calls": 13,
+    "triggered": 13,
+    "expired": 0,
+    "win_rate": 30.8,
+    "t2_rate": 23.1,
+    "sl_rate": 38.5,
+    "cost_rate": 0.0,
+    "squareoff_rate": 38.5,
+    "avg_R": 0.079,
+    "avg_R_net": -0.081,
+    "total_net_pct": -0.711,
+    "avg_net_pct": -0.0547,
+    "total_net_pct_alt50": -1.333,
+    "avg_net_pct_alt50": -0.1025,
+    "profit_factor": 0.87,
+    "max_losing_streak": 5,
+    "calls_per_day": 0.32
+   },
+   "STOCK_FUT": {
+    "calls": 29,
+    "triggered": 28,
+    "expired": 1,
+    "win_rate": 25.0,
+    "t2_rate": 7.1,
+    "sl_rate": 35.7,
+    "cost_rate": 3.6,
+    "squareoff_rate": 53.6,
+    "avg_R": -0.084,
+    "avg_R_net": -0.143,
+    "total_net_pct": -3.705,
+    "avg_net_pct": -0.1323,
+    "total_net_pct_alt50": -3.753,
+    "avg_net_pct_alt50": -0.134,
+    "profit_factor": 0.66,
+    "max_losing_streak": 8,
+    "calls_per_day": 0.71
+   }
+  },
+  "V2_NO_RS": {
+   "ALL": {
+    "calls": 49,
+    "triggered": 47,
+    "expired": 2,
+    "win_rate": 25.5,
+    "t2_rate": 10.6,
+    "sl_rate": 34.0,
+    "cost_rate": 2.1,
+    "squareoff_rate": 53.2,
+    "avg_R": 0.021,
+    "avg_R_net": -0.068,
+    "total_net_pct": -1.787,
+    "avg_net_pct": -0.038,
+    "total_net_pct_alt50": -2.736,
+    "avg_net_pct_alt50": -0.0582,
+    "profit_factor": 0.89,
+    "max_losing_streak": 7,
+    "calls_per_day": 1.2,
+    "candidates": 92,
+    "skipped_corr": 1
+   },
+   "BUY": {
+    "calls": 49,
+    "triggered": 47,
+    "expired": 2,
+    "win_rate": 25.5,
+    "t2_rate": 10.6,
+    "sl_rate": 34.0,
+    "cost_rate": 2.1,
+    "squareoff_rate": 53.2,
+    "avg_R": 0.021,
+    "avg_R_net": -0.068,
+    "total_net_pct": -1.787,
+    "avg_net_pct": -0.038,
+    "total_net_pct_alt50": -2.736,
+    "avg_net_pct_alt50": -0.0582,
+    "profit_factor": 0.89,
+    "max_losing_streak": 7,
+    "calls_per_day": 1.2
+   },
+   "SELL": {
+    "calls": 0,
+    "triggered": 0,
+    "expired": 0,
+    "win_rate": null,
+    "t2_rate": null,
+    "sl_rate": null,
+    "cost_rate": null,
+    "squareoff_rate": null,
+    "avg_R": null,
+    "avg_R_net": null,
+    "total_net_pct": 0.0,
+    "avg_net_pct": null,
+    "total_net_pct_alt50": 0.0,
+    "avg_net_pct_alt50": null,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "calls_per_day": 0.0
+   },
+   "STOCK": {
+    "calls": 14,
+    "triggered": 14,
+    "expired": 0,
+    "win_rate": 28.6,
+    "t2_rate": 21.4,
+    "sl_rate": 35.7,
+    "cost_rate": 0.0,
+    "squareoff_rate": 42.9,
+    "avg_R": 0.057,
+    "avg_R_net": -0.104,
+    "total_net_pct": -0.975,
+    "avg_net_pct": -0.0697,
+    "total_net_pct_alt50": -1.597,
+    "avg_net_pct_alt50": -0.114,
+    "profit_factor": 0.83,
+    "max_losing_streak": 5,
+    "calls_per_day": 0.34
+   },
+   "STOCK_FUT": {
+    "calls": 35,
+    "triggered": 33,
+    "expired": 2,
+    "win_rate": 24.2,
+    "t2_rate": 6.1,
+    "sl_rate": 33.3,
+    "cost_rate": 3.0,
+    "squareoff_rate": 57.6,
+    "avg_R": 0.006,
+    "avg_R_net": -0.052,
+    "total_net_pct": -0.812,
+    "avg_net_pct": -0.0246,
+    "total_net_pct_alt50": -1.14,
+    "avg_net_pct_alt50": -0.0345,
+    "profit_factor": 0.93,
+    "max_losing_streak": 6,
+    "calls_per_day": 0.85
+   }
+  },
+  "V2_NO_FIRSTCANDLE": {
+   "ALL": {
+    "calls": 45,
+    "triggered": 43,
+    "expired": 2,
+    "win_rate": 25.6,
+    "t2_rate": 11.6,
+    "sl_rate": 39.5,
+    "cost_rate": 2.3,
+    "squareoff_rate": 46.5,
+    "avg_R": -0.082,
+    "avg_R_net": -0.171,
+    "total_net_pct": -6.641,
+    "avg_net_pct": -0.1545,
+    "total_net_pct_alt50": -7.23,
+    "avg_net_pct_alt50": -0.1681,
+    "profit_factor": 0.64,
+    "max_losing_streak": 9,
+    "calls_per_day": 1.1,
+    "candidates": 68,
+    "skipped_corr": 0
+   },
+   "BUY": {
+    "calls": 45,
+    "triggered": 43,
+    "expired": 2,
+    "win_rate": 25.6,
+    "t2_rate": 11.6,
+    "sl_rate": 39.5,
+    "cost_rate": 2.3,
+    "squareoff_rate": 46.5,
+    "avg_R": -0.082,
+    "avg_R_net": -0.171,
+    "total_net_pct": -6.641,
+    "avg_net_pct": -0.1545,
+    "total_net_pct_alt50": -7.23,
+    "avg_net_pct_alt50": -0.1681,
+    "profit_factor": 0.64,
+    "max_losing_streak": 9,
+    "calls_per_day": 1.1
+   },
+   "SELL": {
+    "calls": 0,
+    "triggered": 0,
+    "expired": 0,
+    "win_rate": null,
+    "t2_rate": null,
+    "sl_rate": null,
+    "cost_rate": null,
+    "squareoff_rate": null,
+    "avg_R": null,
+    "avg_R_net": null,
+    "total_net_pct": 0.0,
+    "avg_net_pct": null,
+    "total_net_pct_alt50": 0.0,
+    "avg_net_pct_alt50": null,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "calls_per_day": 0.0
+   },
+   "STOCK": {
+    "calls": 15,
+    "triggered": 14,
+    "expired": 1,
+    "win_rate": 28.6,
+    "t2_rate": 21.4,
+    "sl_rate": 42.9,
+    "cost_rate": 0.0,
+    "squareoff_rate": 35.7,
+    "avg_R": 0.002,
+    "avg_R_net": -0.156,
+    "total_net_pct": -1.718,
+    "avg_net_pct": -0.1227,
+    "total_net_pct_alt50": -2.339,
+    "avg_net_pct_alt50": -0.1671,
+    "profit_factor": 0.73,
+    "max_losing_streak": 5,
+    "calls_per_day": 0.37
+   },
+   "STOCK_FUT": {
+    "calls": 30,
+    "triggered": 29,
+    "expired": 1,
+    "win_rate": 24.1,
+    "t2_rate": 6.9,
+    "sl_rate": 37.9,
+    "cost_rate": 3.4,
+    "squareoff_rate": 51.7,
+    "avg_R": -0.122,
+    "avg_R_net": -0.179,
+    "total_net_pct": -4.923,
+    "avg_net_pct": -0.1698,
+    "total_net_pct_alt50": -4.891,
+    "avg_net_pct_alt50": -0.1686,
+    "profit_factor": 0.59,
+    "max_losing_streak": 8,
+    "calls_per_day": 0.73
+   }
+  },
+  "V2_GRADE_B": {
+   "ALL": {
+    "calls": 177,
+    "triggered": 169,
+    "expired": 8,
+    "win_rate": 24.3,
+    "t2_rate": 14.8,
+    "sl_rate": 36.7,
+    "cost_rate": 3.0,
+    "squareoff_rate": 45.6,
+    "avg_R": 0.032,
+    "avg_R_net": -0.064,
+    "total_net_pct": -11.314,
+    "avg_net_pct": -0.0669,
+    "total_net_pct_alt50": -15.305,
+    "avg_net_pct_alt50": -0.0906,
+    "profit_factor": 0.84,
+    "max_losing_streak": 8,
+    "calls_per_day": 4.32,
+    "candidates": 690,
+    "skipped_corr": 14
+   },
+   "BUY": {
+    "calls": 131,
+    "triggered": 127,
+    "expired": 4,
+    "win_rate": 26.8,
+    "t2_rate": 15.7,
+    "sl_rate": 40.2,
+    "cost_rate": 3.1,
+    "squareoff_rate": 40.9,
+    "avg_R": 0.01,
+    "avg_R_net": -0.09,
+    "total_net_pct": -13.385,
+    "avg_net_pct": -0.1054,
+    "total_net_pct_alt50": -16.313,
+    "avg_net_pct_alt50": -0.1285,
+    "profit_factor": 0.77,
+    "max_losing_streak": 8,
+    "calls_per_day": 3.2
+   },
+   "SELL": {
+    "calls": 46,
+    "triggered": 42,
+    "expired": 4,
+    "win_rate": 16.7,
+    "t2_rate": 11.9,
+    "sl_rate": 26.2,
+    "cost_rate": 2.4,
+    "squareoff_rate": 59.5,
+    "avg_R": 0.099,
+    "avg_R_net": 0.015,
+    "total_net_pct": 2.071,
+    "avg_net_pct": 0.0493,
+    "total_net_pct_alt50": 1.008,
+    "avg_net_pct_alt50": 0.024,
+    "profit_factor": 1.17,
+    "max_losing_streak": 4,
+    "calls_per_day": 1.12
+   },
+   "STOCK": {
+    "calls": 70,
+    "triggered": 65,
+    "expired": 5,
+    "win_rate": 23.1,
+    "t2_rate": 15.4,
+    "sl_rate": 40.0,
+    "cost_rate": 1.5,
+    "squareoff_rate": 43.1,
+    "avg_R": -0.024,
+    "avg_R_net": -0.183,
+    "total_net_pct": -10.001,
+    "avg_net_pct": -0.1539,
+    "total_net_pct_alt50": -12.324,
+    "avg_net_pct_alt50": -0.1896,
+    "profit_factor": 0.65,
+    "max_losing_streak": 11,
+    "calls_per_day": 1.71
+   },
+   "STOCK_FUT": {
+    "calls": 107,
+    "triggered": 104,
+    "expired": 3,
+    "win_rate": 25.0,
+    "t2_rate": 14.4,
+    "sl_rate": 34.6,
+    "cost_rate": 3.8,
+    "squareoff_rate": 47.1,
+    "avg_R": 0.068,
+    "avg_R_net": 0.01,
+    "total_net_pct": -1.313,
+    "avg_net_pct": -0.0126,
+    "total_net_pct_alt50": -2.981,
+    "avg_net_pct_alt50": -0.0287,
+    "profit_factor": 0.97,
+    "max_losing_streak": 6,
+    "calls_per_day": 2.61
+   }
+  }
+ },
+ "top_reject_reasons": {
+  "OLD": [
+   [
+    "score kam / signal nahi",
+    197785
+   ],
+   [
+    "volume kam",
+    1992
+   ],
+   [
+    "ADX # < #",
+    857
+   ],
+   [
+    "RSI # zone ke bahar",
+    493
+   ],
+   [
+    "1-hour trend saath nahi",
+    345
+   ],
+   [
+    "data nahi",
+    231
+   ],
+   [
+    "BUY candle kamzor",
+    174
+   ],
+   [
+    "SELL candle kamzor",
+    136
+   ]
+  ],
+  "V2": [
+   [
+    "daily verdict ulta",
+    46566
+   ],
+   [
+    "setup nahi",
+    43895
+   ],
+   [
+    "daily structure ulta",
+    24901
+   ],
+   [
+    "grade D",
+    21801
+   ],
+   [
+    "weekly trend ulta",
+    15401
+   ],
+   [
+    "# ke baad nayi call nahi",
+    9661
+   ],
+   [
+    "gap # din, # se pehle call nahi",
+    8232
+   ],
+   [
+    "grade C",
+    8015
+   ]
+  ],
+  "V2_LONG_ONLY": [
+   [
+    "SELL band hai",
+    65765
+   ],
+   [
+    "setup nahi",
+    43895
+   ],
+   [
+    "daily verdict ulta",
+    25742
+   ],
+   [
+    "daily structure ulta",
+    17908
+   ],
+   [
+    "# ke baad nayi call nahi",
+    9661
+   ],
+   [
+    "gap # din, # se pehle call nahi",
+    8232
+   ],
+   [
+    "grade D",
+    6890
+   ],
+   [
+    "weekly trend ulta",
+    5577
+   ]
+  ],
+  "V2_NO_RS": [
+   [
+    "daily verdict ulta",
+    46566
+   ],
+   [
+    "setup nahi",
+    43895
+   ],
+   [
+    "grade D",
+    31595
+   ],
+   [
+    "daily structure ulta",
+    24901
+   ],
+   [
+    "weekly trend ulta",
+    15401
+   ],
+   [
+    "grade C",
+    11396
+   ],
+   [
+    "# ke baad nayi call nahi",
+    9661
+   ],
+   [
+    "gap # din, # se pehle call nahi",
+    8232
+   ]
+  ],
+  "V2_NO_FIRSTCANDLE": [
+   [
+    "daily verdict ulta",
+    49796
+   ],
+   [
+    "setup nahi",
+    47062
+   ],
+   [
+    "daily structure ulta",
+    26987
+   ],
+   [
+    "grade D",
+    23399
+   ],
+   [
+    "weekly trend ulta",
+    16692
+   ],
+   [
+    "# ke baad nayi call nahi",
+    9661
+   ],
+   [
+    "grade C",
+    8633
+   ],
+   [
+    "RS improving",
+    8422
+   ]
+  ],
+  "V2_GRADE_B": [
+   [
+    "daily verdict ulta",
+    46566
+   ],
+   [
+    "setup nahi",
+    43895
+   ],
+   [
+    "daily structure ulta",
+    24901
+   ],
+   [
+    "grade D",
+    21801
+   ],
+   [
+    "weekly trend ulta",
+    15401
+   ],
+   [
+    "# ke baad nayi call nahi",
+    9661
+   ],
+   [
+    "gap # din, # se pehle call nahi",
+    8232
+   ],
+   [
+    "grade C",
+    8015
+   ]
+  ]
+ },
+ "errors": {}
+}
