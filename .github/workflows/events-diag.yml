@@ -1,0 +1,55 @@
+name: Events source diag (deals / announcements / events)
+
+# stock_events.py ke har NSE/BSE endpoint ko GitHub runner ke IP se ek baar try karta hai,
+# taaki pata chale kaun sa source yahan se chalta hai aur kaun block hai.
+# Chalane ke 2 tareeke:
+#   1) stock_events_diag/RUN file mein kuch bhi badal kar git push karo
+#   2) Actions tab se "Run workflow"
+# Nateeja sirf logs aur job summary mein - repo mein kuch commit nahi hota.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - stock_events_diag/RUN
+
+concurrency:
+  group: events-diag
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fixture tests (network nahi)
+        run: python -m unittest tests/test_stock_events.py -v
+
+      - name: Endpoint diag (har source ek baar)
+        env:
+          PYTHONUNBUFFERED: "1"
+        # --diag khud $GITHUB_STEP_SUMMARY mein table likhta hai
+        run: python stock_events.py --diag RELIANCE
+
+      - name: Sample check - RELIANCE BUY
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python stock_events.py RELIANCE BUY | tee check.txt
+          {
+            echo "## stock_events RELIANCE BUY"
+            echo '```'
+            cat check.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

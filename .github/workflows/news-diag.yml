@@ -1,0 +1,54 @@
+name: News Diag
+
+# stock_news.py ka network check: har RSS feed ka HTTP status + item count, aur ek
+# sample stock (RELIANCE BUY) ka news faisla. Haath se (Run workflow) ya
+# stock_news_diag/RUN file badal kar push karne par chalta hai.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - stock_news_diag/RUN
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Offline selftest
+        run: python stock_news.py --selftest 2>&1 | tee selftest.txt
+
+      - name: Feed diag
+        run: python stock_news.py --diag 2>&1 | tee diag.txt
+
+      - name: Sample check (RELIANCE BUY)
+        run: python stock_news.py RELIANCE BUY 2>&1 | tee check.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## stock_news --diag"
+            echo '```'
+            cat diag.txt 2>/dev/null
+            echo '```'
+            echo "## stock_news RELIANCE BUY"
+            echo '```'
+            cat check.txt 2>/dev/null
+            echo '```'
+            echo "## selftest"
+            echo '```'
+            tail -n 5 selftest.txt 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

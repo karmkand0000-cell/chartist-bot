@@ -38,7 +38,7 @@ DEFAULT_OPTS = {
     "min_grade": ("A+", "A"),
     "require_daily_agree": True,
     "min_room_r": 1.0,
-    "no_entry_after": "14:30",
+    "no_entry_after": "14:30", "check_news": True,
     # 15-min ka 400 bars (~16 din) mein daily HTF (40 din chahiye) kabhi nahi banta -> "mixed".
     # True: daily chart ka structure trend hi intraday ka higher timeframe maana jaye (quality score ke liye).
     "htf_from_daily": True,
@@ -353,4 +353,53 @@ def scan(segments, now, exclude=None, max_calls=3, opts=None, log=print, fetch=N
         log(f"[v2 pass] {s} {seg} {c['side']} {why}")
         found.append(c)
     found.sort(key=lambda c: c["score"], reverse=True)
+    o = dict(DEFAULT_OPTS, **(opts or {}))
+    if o.get("check_news", True):
+        found = news_deals_filter(found, now, log)
     return found[:max_calls]
+
+
+# ---------------- News, deals, announcements, events ----------------
+def _mod(name):
+    try:
+        return __import__(name)
+    except Exception as e:          # module na chale to chart wali call rukti nahi, log mein dikhta hai
+        print(f"[warn] {name} load nahi hua: {e}")
+        return None
+
+
+def news_deals_filter(calls, now, log=print):
+    """Chart se pass hui har call par: results/board meeting, bulk/block deals, announcements, news.
+    Call ki ulti disha mein kuch mila -> call nahi. Saath mein mila -> ranking mein upar."""
+    ev, nw = _mod("stock_events"), _mod("stock_news")
+    for m in (ev, nw):
+        if m is not None:
+            try:
+                m.prefetch(now)
+            except Exception as e:
+                log(f"[warn] prefetch {m.__name__}: {e}")
+    out = []
+    for c in calls:
+        reasons, support, blocked = [], 0, False
+        for m in (ev, nw):
+            if m is None:
+                continue
+            try:
+                r = m.check(c["name"], c["side"], now)
+            except Exception as e:
+                log(f"[warn] {m.__name__} {c['name']}: {e}")
+                continue
+            reasons += r.get("reasons", [])[:3]
+            support += int(r.get("support", 0) or 0)
+            blocked = blocked or bool(r.get("block"))
+        if blocked:
+            log(f"[v2 news-block] {c['name']} {c['side']}: " + " | ".join(reasons))
+            continue
+        c["news_support"] = support
+        c["news"] = reasons
+        if reasons:
+            log(f"[v2 news] {c['name']} {c['side']} support {support}: " + " | ".join(reasons))
+        out.append(c)
+    # Jis call ke saath deal/news bhi hai wo pehle (phir chart score)
+    out.sort(key=lambda c: (min(c.get("news_support", 0), 3), c["score"]), reverse=True)
+    return out
