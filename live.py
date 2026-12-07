@@ -26,6 +26,7 @@ import yfinance as yf
 import bot
 import calls as scanner
 import swing_tcm
+import engine_v2
 
 IST = scanner.IST
 STATE_PATH = os.path.join(scanner.HERE, "state", "calls.json")
@@ -47,6 +48,24 @@ MAX_PER_SEGMENT_DAY = int(_env_f("MAX_PER_SEGMENT_DAY", 4))
 GIT_COMMIT_STATE = os.getenv("GIT_COMMIT_STATE", "") == "1"
 TCM_SWING = os.getenv("TCM_SWING", "1") != "0"     # trade-call-master swing calls (cash stocks)
 TCM_SWING_MAX = int(_env_f("TCM_SWING_MAX", 2))
+# Naya engine (poora chart analysis: S/R, patterns, structure, candles, RS, daily trend, grade)
+# STOCK / STOCK_FUT intraday calls ke liye. Backtest mein purane se behtar ho tabhi "1".
+# Switch repo ki settings.json mein (env ENGINE_V2 / ENGINE_V2_OPTS ho to wahi chalega).
+def _settings():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+_S = _settings()
+ENGINE_V2 = (os.getenv("ENGINE_V2") or ("1" if _S.get("engine_v2") else "0")) == "1"
+try:
+    ENGINE_V2_OPTS = json.loads(os.getenv("ENGINE_V2_OPTS") or "null") or _S.get("engine_v2_opts") or {}
+except ValueError:
+    ENGINE_V2_OPTS = _S.get("engine_v2_opts") or {}
+V2_SEGMENTS = ("STOCK", "STOCK_FUT")
 
 T = dt.time
 # Naye intraday calls kis time window mein aayenge
@@ -73,6 +92,15 @@ def now_ist():
 
 # Khuli calls ke status. "t2o" = index option ka Target 2 ho gaya, Target 3 baaki.
 ACTIVE = ("open", "t1", "t2o")
+SWING_ENTRY_SESSIONS = 2   # swing entry trigger ke liye agle 2 poore trading session
+_HOL = None
+
+
+def _holidays():
+    global _HOL
+    if _HOL is None:
+        _HOL = scanner.load_holidays()
+    return _HOL
 
 
 def log(msg):
@@ -146,7 +174,8 @@ def post_new_call(st, c, kind, now):
         "created": now.isoformat(),
         "kind": kind,
         "status": "open",
-        "triggered": kind == "intraday",      # intraday entry = CMP
+        # intraday entry = CMP; naye engine mein entry level paar hone par hi trigger
+        "triggered": kind == "intraday" and c.get("entry_now", True),
         "cur_sl": c["sl"],
         "last_check": now.isoformat(),
         "msg_ids": ids,
@@ -211,8 +240,8 @@ def post_update(c, event, price=None):
         txt = f"⚖️ <b>Cost par exit</b> | {title}\nTarget 1 ke baad price wapas entry {e} par aaya."
     elif event == "exit":
         txt = f"⏹ <b>Exit</b> | {title}\n{_move(c, spot=price)}"
-    else:  # cancel
-        txt = f"🚫 <b>Call cancel</b> | {title}\nEntry {e} trigger nahi hua."
+    else:
+        return  # trigger na hui call par channel mein koi message nahi (sirf SL / Target dikhte hain)
     bot.send_message(bot.strip_emoji(txt), reply_to=c.get("msg_ids"))
     log(f"UPDATE {event}: {scanner.call_title(c)}")
 
@@ -286,14 +315,14 @@ def track(st, now):
                     c["status"] = "exit"
                     post_update(c, "exit", last_price)
                 else:
-                    c["status"] = "cancel"
-                    post_update(c, "cancel")
+                    c["status"] = "expired"      # chupchaap tracking se bahar, koi post nahi
                 changed = True
         else:
-            age = (now.date() - created).days
-            if not c["triggered"] and age >= 3:
-                c["status"] = "cancel"
-                post_update(c, "cancel")
+            # Umar trading session mein (weekend/holiday nahi), aur faisla session ke ant mein,
+            # taaki Friday ki call Monday subah market khulne se pehle hi hat na jaye.
+            age = scanner.trading_sessions_between(created, now.date(), _holidays())
+            if not c["triggered"] and age >= SWING_ENTRY_SESSIONS and now.time() >= T(15, 15):
+                c["status"] = "expired"          # chupchaap tracking se bahar, koi post nahi
                 changed = True
             elif c["triggered"] and age >= c.get("hold_days", 7) and now.time() >= T(15, 0):
                 c["status"] = "exit"
@@ -322,7 +351,9 @@ def scan(st, now, kind, segments, tf_min=15):
 
     found = scanner.hot_calls(kind, now, segments, hot_score=HOT_SCORE,
                               max_calls=MAX_PER_SCAN, max_per_segment=2, exclude=exclude,
-                              tf_min=tf_min)
+                              tf_min=tf_min,
+                              held=[c for c in st["calls"] if c["status"] in ACTIVE
+                                    and c["segment"] in ("STOCK", "STOCK_FUT")])
     posted = False
     for c in found:
         if len(_today_calls(st, now.date())) >= MAX_CALLS_PER_DAY:
@@ -334,6 +365,50 @@ def scan(st, now, kind, segments, tf_min=15):
         posted = True
     tf = f" {tf_min}m" if tf_min != 15 else ""
     log(f"{kind}{tf} scan {','.join(segments)} -> {len(found)} hot")
+    return posted
+
+
+def scan_v2(st, now, segments):
+    """STOCK / STOCK_FUT intraday: naya engine. Wahi daily / segment limits aur correlation filter."""
+    today_calls = _today_calls(st, now.date())
+    if len(today_calls) >= MAX_CALLS_PER_DAY:
+        return False
+    exclude = {(c["segment"], c["name"]) for c in today_calls}
+    exclude |= {(c["segment"], c["name"]) for c in st["calls"] if c["status"] in ACTIVE}
+    per_seg = {}
+    for c in today_calls:
+        per_seg[c["segment"]] = per_seg.get(c["segment"], 0) + 1
+    segments = [s for s in segments if per_seg.get(s, 0) < MAX_PER_SEGMENT_DAY]
+    if not segments:
+        return False
+    try:
+        found = engine_v2.scan(segments, now, exclude=exclude, max_calls=MAX_PER_SCAN * 3,
+                               opts=ENGINE_V2_OPTS, log=log)
+    except Exception:
+        log("v2 scan error:\n" + traceback.format_exc())
+        return False
+    held = [c for c in st["calls"] if c["status"] in ACTIVE and c["segment"] in V2_SEGMENTS]
+    corr_data = None
+    if found:
+        tick = sorted({c["ticker"] for c in found} | {c["ticker"] for c in held})
+        corr_data = scanner.download(tick, "intraday")
+    posted, n = False, 0
+    for c in found:
+        if n >= MAX_PER_SCAN or len(_today_calls(st, now.date())) >= MAX_CALLS_PER_DAY:
+            break
+        if per_seg.get(c["segment"], 0) >= MAX_PER_SEGMENT_DAY:
+            continue
+        peers = [(h["ticker"], h["side"]) for h in held]
+        twin = scanner._correlated_peer(corr_data, c, peers) if corr_data is not None else None
+        if twin:
+            log(f"[v2 skip] {c['name']}: {twin} ke saath correlation >= {scanner.MAX_CORR}")
+            continue
+        log(f"v2 call {c['name']} {c['side']} grade {c.get('grade')} setup {c.get('setup')} | {c.get('why')}")
+        post_new_call(st, c, "intraday", now)
+        held.append(c)
+        per_seg[c["segment"]] = per_seg.get(c["segment"], 0) + 1
+        posted, n = True, n + 1
+    log(f"v2 scan {','.join(segments)} -> {len(found)} pass, {n} posted")
     return posted
 
 
@@ -393,7 +468,14 @@ def main():
                 last_slot = slot
                 active = [s for s, (a, b) in scanner_windows() if a <= now.time() <= b
                           and s in allowed and (nse_open or s == "COMMODITY")]
-                if active:
+                if active and ENGINE_V2:
+                    v2 = [x for x in active if x in V2_SEGMENTS]
+                    rest = [x for x in active if x not in V2_SEGMENTS]
+                    if v2:
+                        changed |= scan_v2(st, now, v2)
+                    if rest:
+                        changed |= scan(st, now, "intraday", rest)
+                elif active:
                     changed |= scan(st, now, "intraday", active)
 
             # 2b) Index options: har 5-min candle close ke ~1 min baad 5-min chart par scan

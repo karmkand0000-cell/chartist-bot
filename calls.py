@@ -400,6 +400,16 @@ def load_holidays():
     return out
 
 
+def trading_sessions_between(d0, d1, holidays):
+    """d0 ke BAAD se d1 tak (d1 shaamil) kitne NSE trading session hain (weekend/holiday nahi)."""
+    n, d = 0, d0
+    while d < d1:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in holidays:
+            n += 1
+    return n
+
+
 def _prev_trading(d, holidays):
     while d.weekday() >= 5 or d in holidays:
         d -= dt.timedelta(days=1)
@@ -527,11 +537,12 @@ def prem_from_spot(c, spot):
 
 
 # ---------------- Data ----------------
-def download(tickers, kind, tf_min=15):
+def download(tickers, kind, tf_min=15, period=None):
     if kind == "intraday":
-        period, interval = ("10d", "15m") if tf_min == 15 else ("5d", f"{tf_min}m")
+        p, interval = ("10d", "15m") if tf_min == 15 else ("5d", f"{tf_min}m")
     else:
-        period, interval = ("1y", "1d")
+        p, interval = ("1y", "1d")
+    period = period or p
     tickers = sorted(set(tickers))
     data = pd.DataFrame()
     for attempt in range(3):
@@ -610,8 +621,35 @@ def _mcx_premiums():
 
 
 # ---------------- Main scan ----------------
+MAX_CORR = 0.7          # isse zyada correlation = wahi daav dobara
+CORR_BARS = 120         # pichhli ~120 candles ke returns
+
+
+def twin_corr(data, t1, t2):
+    a, b = _frame(data, t1), _frame(data, t2)
+    if a is None or b is None:
+        return 0.0
+    ra = a["Close"].pct_change().iloc[-CORR_BARS:]
+    rb = b["Close"].pct_change().iloc[-CORR_BARS:]
+    j = pd.concat([ra, rb], axis=1, join="inner").dropna()
+    if len(j) < 30:
+        return 0.0
+    v = j.iloc[:, 0].corr(j.iloc[:, 1])
+    return 0.0 if pd.isna(v) else float(v)
+
+
+def _correlated_peer(data, c, peers):
+    """Same disha ki koi khuli/chuni call jiska price isse bahut milta-julta chalta ho."""
+    if c["segment"] not in ("STOCK", "STOCK_FUT"):
+        return None
+    for t, side in peers:
+        if side == c["side"] and t != c["ticker"] and twin_corr(data, c["ticker"], t) >= MAX_CORR:
+            return t
+    return None
+
+
 def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_segment=2,
-              fetch=None, option_ltp=None, exclude=None, tf_min=15):
+              fetch=None, option_ltp=None, exclude=None, tf_min=15, held=None):
     now = now or dt.datetime.now(IST)
     today = now.date()
     segments = set(segments or SEGMENT_TITLES.keys()) - DISABLED_SEGMENTS
@@ -680,7 +718,7 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             rejected.append(f"{name}({sig['side']} {sig['score']}): {why}")
             return
         call = {"segment": seg, "name": name, "side": sig["side"], "score": sig["score"],
-                "tick": tick, "ticker": ticker, "scale": scale,
+                "tick": tick, "ticker": ticker, "scale": scale, "atr": sig["atr"],
                 **make_plan(sig, kind, tick, MIN_RISK_PCT.get(seg, 0.0),
                             INDEX_TARGETS if seg == "INDEX_OPT" else (1.5, 3.0))}
         call.update(extra or {})
@@ -714,8 +752,16 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
         print(f"[skip] {r}")
     found.sort(key=lambda c: c["score"], reverse=True)
     picked, per = [], {}
+    # Ek saath chalne wale stocks par ek hi disha ki kai calls = asal mein ek hi daav.
+    # Khuli calls (held) aur isi scan mein chuni calls se returns ka correlation dekho.
+    held = list(held or [])
     for c in found:
         if per.get(c["segment"], 0) >= max_per_segment:
+            continue
+        peers = [(h["ticker"], h["side"]) for h in held] + [(p["ticker"], p["side"]) for p in picked]
+        twin = _correlated_peer(data, c, peers)
+        if twin:
+            print(f"[skip] {c['name']}({c['side']}): {twin} se correlation {twin_corr(data, c['ticker'], twin):.2f} >= {MAX_CORR}")
             continue
         per[c["segment"]] = per.get(c["segment"], 0) + 1
         picked.append(c)
@@ -724,14 +770,28 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
 
     # Index options: strike + premium + 3 targets
     r3 = INDEX_TARGETS[1] + 1.0 if kind == "intraday" else 4.5
+    final = []
     for c in picked:
         if c["segment"] != "INDEX_OPT":
+            final.append(c)
             continue
         step = c["step"]
         sign = 1 if c["side"] == "BUY" else -1
+        t3 = c["entry"] + sign * r3 * c["risk"]
+        if kind != "intraday":
+            # Swing/BTST: expiry tak index jitna chal sakta hai (daily ATR x bache session),
+            # usse door ka target data se mel nahi khata. Target 2 bhi wahan tak na ho to call nahi.
+            exp = c["expiry"] if isinstance(c["expiry"], dt.date) else dt.date.fromisoformat(c["expiry"])
+            sessions = max(trading_sessions_between(today, exp, holidays), 1)
+            cap = c["atr"] * sessions
+            if abs(c["t2"] - c["entry"]) > cap:
+                print(f"[skip] {c['name']} swing: Target 2 {abs(c['t2'] - c['entry']):.0f} pts, "
+                      f"expiry tak {sessions} session x ATR {c['atr']:.0f} = {cap:.0f} pts hi")
+                continue
+            t3 = c["entry"] + sign * min(r3 * c["risk"], cap)
         c["strike"] = int(round(c["cmp"] / step) * step)
         c["opt_type"] = "CE" if c["side"] == "BUY" else "PE"
-        c["t3"] = round_tick(c["entry"] + sign * r3 * c["risk"], c["tick"])
+        c["t3"] = round_tick(t3, c["tick"])
         ltp = option_ltp(c["name"], c["expiry"], c["strike"], c["opt_type"])
         if ltp:
             # Premium levels spot levels se hi nikalte hain (delta 0.5), taaki
@@ -739,7 +799,8 @@ def hot_calls(kind, now=None, segments=None, hot_score=75, max_calls=6, max_per_
             c["prem"] = {"entry": prem_round(ltp)}
             for k in ("sl", "t1", "t2", "t3"):
                 c["prem"][k] = prem_round(prem_from_spot(c, c[k]))
-    return picked
+        final.append(c)
+    return final
 
 
 # ---------------- Message ----------------

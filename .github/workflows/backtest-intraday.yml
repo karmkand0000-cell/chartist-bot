@@ -1,0 +1,118 @@
+name: Backtest Intraday (OLD vs engine_v2)
+
+# OLD live scanner vs engine_v2 ke variants, Yahoo ke pichhle ~60 din ke 15-min data par.
+# Chalane ke 2 tareeke:
+#   1) backtest/RUN file mein kuch bhi badal kar git push karo (CLI/API ki zaroorat nahi)
+#   2) Actions tab se "Run workflow"
+# Nateeja: backtest/results.md, results.json, trades_*.csv repo mein commit ho jaate hain.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - backtest/RUN
+
+concurrency:
+  group: backtest-intraday
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Aaj ki date (data cache key)
+        id: day
+        run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      # Ek hi din mein dobara chalane par Yahoo se dobara download na ho
+      - uses: actions/cache@v4
+        with:
+          path: backtest/out/cache
+          key: bt-data-${{ steps.day.outputs.d }}-shard${{ matrix.shard }}of12
+
+      - name: Shard ${{ matrix.shard }} chalao
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python backtest/intraday_bt.py --shard ${{ matrix.shard }} --shards 12
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: backtest/out/shard_${{ matrix.shard }}.pkl
+          retention-days: 7
+
+  aggregate:
+    needs: shard
+    # Kuch shards fail hon tab bhi baaki ka nateeja aaye (results.md mein warning likhi jaati hai)
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: backtest/out
+          merge-multiple: true
+
+      - name: Aggregate (caps + correlation + trades)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python backtest/intraday_bt.py --aggregate
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-results
+          path: |
+            backtest/results.md
+            backtest/results.json
+            backtest/trades_*.csv
+
+      # Live scanner bhi state commit karta hai: rebase karke push, fail ho to dobara koshish
+      - name: Results commit karo
+        run: |
+          git config user.name "market-bot"
+          git config user.email "market-bot@users.noreply.github.com"
+          git add backtest/results.md backtest/results.json backtest/trades_*.csv
+          if git diff --cached --quiet; then
+            echo "Koi badlav nahi"
+            exit 0
+          fi
+          git commit -m "backtest results $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            echo "push fail ($i), dobara koshish..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "push nahi hua"
+          exit 1
