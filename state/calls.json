@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-07T09:00:23.651181+05:30",
+   "last_check": "2026-12-07T09:30:32.182771+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1114,6 +1114,86 @@
    "last_check": "2026-12-07T09:00:23.651181+05:30",
    "msg_ids": {
     "-1004291303805": 146
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "EXIDEIND",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "EXIDEIND.NS",
+   "scale": 1.0,
+   "entry": 370.85,
+   "cmp": 370.85,
+   "sl": 377.2,
+   "t1": 361.35,
+   "t2": 351.9,
+   "risk": 6.321036116354776,
+   "kind": "intraday",
+   "id": "2026-12-07|intraday|STOCK|EXIDEIND",
+   "date": "2026-12-07",
+   "created": "2026-12-07T09:32:02.862619+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 377.2,
+   "last_check": "2026-12-07T09:32:02.862619+05:30",
+   "msg_ids": {
+    "-1004291303805": 153
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ASTRAL",
+   "side": "SELL",
+   "score": 96.8,
+   "tick": 0.05,
+   "ticker": "ASTRAL.NS",
+   "scale": 1.0,
+   "entry": 1220.2,
+   "cmp": 1220.2,
+   "sl": 1232.45,
+   "t1": 1201.9,
+   "t2": 1183.6,
+   "risk": 12.20199951171875,
+   "expiry": "2026-12-29",
+   "kind": "intraday",
+   "id": "2026-12-07|intraday|STOCK_FUT|ASTRAL",
+   "date": "2026-12-07",
+   "created": "2026-12-07T09:32:02.862619+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1232.45,
+   "last_check": "2026-12-07T09:32:02.862619+05:30",
+   "msg_ids": {
+    "-1004291303805": 154
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "POLYCAB",
+   "side": "SELL",
+   "score": 89.3,
+   "tick": 0.05,
+   "ticker": "POLYCAB.NS",
+   "scale": 1.0,
+   "entry": 7292.5,
+   "cmp": 7292.5,
+   "sl": 7365.45,
+   "t1": 7183.1,
+   "t2": 7073.7,
+   "risk": 72.925,
+   "expiry": "2026-12-29",
+   "kind": "intraday",
+   "id": "2026-12-07|intraday|STOCK_FUT|POLYCAB",
+   "date": "2026-12-07",
+   "created": "2026-12-07T09:32:02.862619+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 7365.45,
+   "last_check": "2026-12-07T09:32:02.862619+05:30",
+   "msg_ids": {
+    "-1004291303805": 155
    }
   }
  ],
