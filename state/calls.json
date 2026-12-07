@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-07T12:16:59.656641+05:30",
+   "last_check": "2026-12-07T15:14:01.798834+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1137,7 +1137,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 377.2,
-   "last_check": "2026-12-07T12:16:59.656641+05:30",
+   "last_check": "2026-12-07T15:14:01.798834+05:30",
    "msg_ids": {
     "-1004291303805": 153
    }
@@ -1164,7 +1164,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1232.45,
-   "last_check": "2026-12-07T12:16:59.656641+05:30",
+   "last_check": "2026-12-07T15:14:01.798834+05:30",
    "msg_ids": {
     "-1004291303805": 154
    }
@@ -1218,7 +1218,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4287.8,
-   "last_check": "2026-12-07T12:16:59.656641+05:30",
+   "last_check": "2026-12-07T15:14:01.798834+05:30",
    "msg_ids": {
     "-1004291303805": 156
    }
@@ -1271,13 +1271,103 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 904.25,
-   "last_check": "2026-12-07T12:17:29.833198+05:30",
+   "last_check": "2026-12-07T15:14:01.798834+05:30",
    "msg_ids": {
     "-1004291303805": 160
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "DRREDDY",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "DRREDDY.NS",
+   "scale": 1.0,
+   "atr": 29.929964217825724,
+   "entry": 1441.8,
+   "cmp": 1435.0,
+   "sl": 1396.9,
+   "t1": 1509.15,
+   "t2": 1576.5,
+   "risk": 44.894946326738584,
+   "kind": "swing",
+   "id": "2026-12-07|swing|STOCK|DRREDDY",
+   "date": "2026-12-07",
+   "created": "2026-12-07T15:15:01.984222+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1396.9,
+   "last_check": "2026-12-07T15:15:01.984222+05:30",
+   "msg_ids": {
+    "-1004291303805": 163
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "CIPLA",
+   "side": "BUY",
+   "score": 88.9,
+   "tick": 0.05,
+   "ticker": "CIPLA.NS",
+   "scale": 1.0,
+   "atr": 29.95290065258099,
+   "entry": 1508.2,
+   "cmp": 1498.4,
+   "sl": 1463.25,
+   "t1": 1575.6,
+   "t2": 1643.0,
+   "risk": 44.92935097887148,
+   "kind": "swing",
+   "id": "2026-12-07|swing|STOCK|CIPLA",
+   "date": "2026-12-07",
+   "created": "2026-12-07T15:15:01.984222+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1463.25,
+   "last_check": "2026-12-07T15:15:01.984222+05:30",
+   "msg_ids": {
+    "-1004291303805": 164
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "CHOLAFIN",
+   "side": "BUY",
+   "score": 99.563383704538,
+   "tick": 0.05,
+   "ticker": "CHOLAFIN.NS",
+   "scale": 1.0,
+   "atr": 49.11838007402434,
+   "entry": 1709.5,
+   "cmp": 1709.5,
+   "sl": 1562.1,
+   "t1": 1758.6,
+   "t2": 1758.6,
+   "risk": 147.4000000000001,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-07|swing|STOCK|CHOLAFIN",
+   "date": "2026-12-07",
+   "created": "2026-12-07T15:15:01.984222+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1562.1,
+   "last_check": "2026-12-07T15:15:01.984222+05:30",
+   "msg_ids": {
+    "-1004291303805": 165
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-04"
+  "swing_date": "2026-12-07"
  }
 }
