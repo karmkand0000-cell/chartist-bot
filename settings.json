@@ -1,7 +1,13 @@
 {
   "engine_v2": true,
   "engine_v2_opts": {},
-  "lab_swing": false,
-  "lab_override": {},
+  "lab_swing": true,
+  "lab_override": {
+    "strat": "BBLOW",
+    "side": "LONG",
+    "exit": "tgt1.0ATR/SL3.0ATR/time10",
+    "regime": true,
+    "_why": "Strategy Lab TEST 2021-2026 (cash 0.25% cost): 2108 trades, target 67.8%, SL 7.4%, avg +0.822%/trade, PF 1.6"
+  },
   "lab_max_calls": 3
 }
