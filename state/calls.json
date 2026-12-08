@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1393,7 +1393,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 64038.0,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 173
    }
@@ -1466,7 +1466,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1772.05,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 177
    }
@@ -1509,7 +1509,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 100.61,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 178
    }
@@ -1541,7 +1541,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25979.7,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 179
    }
@@ -1573,9 +1573,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 84549.5,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
+   "last_check": "2026-12-08T12:31:41.957516+05:30",
    "msg_ids": {
     "-1004291303805": 180
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "BHARTIARTL",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "BHARTIARTL.NS",
+   "scale": 1.0,
+   "atr": 7.62,
+   "entry": 2062.9,
+   "cmp": 2056.9,
+   "sl": 2049.55,
+   "t1": 2079.3,
+   "t2": 2080.0,
+   "risk": 13.349999999999909,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": false,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: EMA 9 > 21 > 50 stacked bullish",
+    "trend: ADX 43 with +DI leading"
+   ],
+   "news_support": 0,
+   "news": [
+    "info: NSE ann 07-Dec: EVENT [financial results:'results', AGM/EGM:'Postal Ballot'] Shareholders meeting",
+    "48h mein koi material khabar nahi (20 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-08|intraday|STOCK|BHARTIARTL",
+   "date": "2026-12-08",
+   "created": "2026-12-08T12:32:12.151271+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2049.55,
+   "last_check": "2026-12-08T12:32:12.151271+05:30",
+   "msg_ids": {
+    "-1004291303805": 183
    }
   }
  ],
