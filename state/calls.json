@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-08T11:00:52.155278+05:30",
+   "last_check": "2026-12-08T11:15:34.422395+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-08T11:00:52.155278+05:30",
+   "last_check": "2026-12-08T11:15:34.422395+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-08T11:00:52.155278+05:30",
+   "last_check": "2026-12-08T11:15:34.422395+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1393,7 +1393,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 64038.0,
-   "last_check": "2026-12-08T11:00:52.155278+05:30",
+   "last_check": "2026-12-08T11:15:34.422395+05:30",
    "msg_ids": {
     "-1004291303805": 173
    }
@@ -1425,7 +1425,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 28858.5,
-   "last_check": "2026-12-08T11:00:52.155278+05:30",
+   "last_check": "2026-12-08T11:15:34.422395+05:30",
    "msg_ids": {
     "-1004291303805": 175
    }
@@ -1466,9 +1466,52 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1772.05,
-   "last_check": "2026-12-08T11:02:22.584169+05:30",
+   "last_check": "2026-12-08T11:15:34.422395+05:30",
    "msg_ids": {
     "-1004291303805": 177
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "MAHABANK",
+   "side": "BUY",
+   "score": 83,
+   "tick": 0.01,
+   "ticker": "MAHABANK.NS",
+   "scale": 1.0,
+   "atr": 0.68,
+   "entry": 101.96,
+   "cmp": 101.96,
+   "sl": 100.61,
+   "t1": 104.38,
+   "t2": 105.55,
+   "risk": 1.3499999999999943,
+   "grade": "A",
+   "setup": "Breakout: Bull flag",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "patterns: Bull flag breakout up (level 101.49, target 105.55)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 2,
+   "news": [
+    "events: source unknown (na block, na support)",
+    "[+1] Business Upt 2h pehle: Banking sector stocks today, December 8: Bank of India jumps 4",
+    "[+1] NewsBytes 39h pehle: Bank of Maharashtra launches FurEver accounts for Indian pet own"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-08|intraday|STOCK_FUT|MAHABANK",
+   "date": "2026-12-08",
+   "created": "2026-12-08T11:17:04.867010+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 100.61,
+   "last_check": "2026-12-08T11:17:04.867010+05:30",
+   "msg_ids": {
+    "-1004291303805": 178
    }
   }
  ],
