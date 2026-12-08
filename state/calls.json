@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-08T10:38:28.968519+05:30",
+   "last_check": "2026-12-08T11:00:52.155278+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-08T10:38:28.968519+05:30",
+   "last_check": "2026-12-08T11:00:52.155278+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-08T10:38:28.968519+05:30",
+   "last_check": "2026-12-08T11:00:52.155278+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1393,7 +1393,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 64038.0,
-   "last_check": "2026-12-08T10:38:28.968519+05:30",
+   "last_check": "2026-12-08T11:00:52.155278+05:30",
    "msg_ids": {
     "-1004291303805": 173
    }
@@ -1425,9 +1425,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 28858.5,
-   "last_check": "2026-12-08T10:38:28.968519+05:30",
+   "last_check": "2026-12-08T11:00:52.155278+05:30",
    "msg_ids": {
     "-1004291303805": 175
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "PRESTIGE",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "PRESTIGE.NS",
+   "scale": 1.0,
+   "atr": 10.21,
+   "entry": 1792.5,
+   "cmp": 1792.5,
+   "sl": 1772.05,
+   "t1": 1818.25,
+   "t2": 1818.35,
+   "risk": 20.450000000000045,
+   "grade": "A",
+   "setup": "Breakout: Symmetrical triangle",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Symmetrical triangle breakout up (level 1778.95, target 1924.08)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-08|intraday|STOCK_FUT|PRESTIGE",
+   "date": "2026-12-08",
+   "created": "2026-12-08T11:02:22.584169+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1772.05,
+   "last_check": "2026-12-08T11:02:22.584169+05:30",
+   "msg_ids": {
+    "-1004291303805": 177
    }
   }
  ],
