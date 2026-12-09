@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-09T10:19:36.002756+05:30",
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-09T10:19:36.002756+05:30",
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-09T10:19:36.002756+05:30",
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-09T10:19:36.002756+05:30",
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1683,7 +1683,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2441.75,
-   "last_check": "2026-12-09T10:19:36.002756+05:30",
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
    "msg_ids": {
     "-1004291303805": 193
    }
@@ -1724,9 +1724,51 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1252.45,
-   "last_check": "2026-12-09T10:19:36.002756+05:30",
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
    "msg_ids": {
     "-1004291303805": 194
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "GROWW",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.01,
+   "ticker": "GROWW.NS",
+   "scale": 1.0,
+   "atr": 1.22,
+   "entry": 238.61,
+   "cmp": 238.61,
+   "sl": 236.16,
+   "t1": 242.44,
+   "t2": 244.89,
+   "risk": 2.450000000000017,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "rs_sentiment: RRG quadrant vs benchmark: leading"
+   ],
+   "news_support": 3,
+   "news": [
+    "[+1] MarketsMojo 47h pehle: Billionbrains Garage Ventures Ltd Hits All-Time High of Rs 244",
+    "[+1] MarketsMojo+1 44h pehle: Billionbrains Garage Ventures Ltd Hits New 52-Week High of R",
+    "[+1] MarketsMojo 42h pehle: Billionbrains Garage Ventures Ltd Sees Bullish Momentum Shift "
+   ],
+   "kind": "intraday",
+   "id": "2026-12-09|intraday|STOCK|GROWW",
+   "date": "2026-12-09",
+   "created": "2026-12-09T11:17:11.244164+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 236.16,
+   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "msg_ids": {
+    "-1004291303805": 196
    }
   }
  ],
