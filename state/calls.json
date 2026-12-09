@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-09T09:16:23.367292+05:30",
+   "last_check": "2026-12-09T10:01:02.778799+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-09T09:16:23.367292+05:30",
+   "last_check": "2026-12-09T10:01:02.778799+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-09T09:16:23.367292+05:30",
+   "last_check": "2026-12-09T10:01:02.778799+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,9 +1642,91 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-09T09:16:23.367292+05:30",
+   "last_check": "2026-12-09T10:01:02.778799+05:30",
    "msg_ids": {
     "-1004291303805": 185
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ANANDRATHI",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "ANANDRATHI.NS",
+   "scale": 1.0,
+   "atr": 7.41,
+   "entry": 2456.55,
+   "cmp": 2451.1,
+   "sl": 2441.75,
+   "t1": 2478.4,
+   "t2": 2493.65,
+   "risk": 14.800000000000182,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": false,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "momentum: Bullish hidden divergence: price higher low, OBV lower low (uptrend continuation)"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (1 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-09|intraday|STOCK_FUT|ANANDRATHI",
+   "date": "2026-12-09",
+   "created": "2026-12-09T10:02:03.700066+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2441.75,
+   "last_check": "2026-12-09T10:02:03.700066+05:30",
+   "msg_ids": {
+    "-1004291303805": 193
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "MOTILALOFS",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "MOTILALOFS.NS",
+   "scale": 1.0,
+   "atr": 9.04,
+   "entry": 1262.0,
+   "cmp": 1262.0,
+   "sl": 1252.45,
+   "t1": 1279.6,
+   "t2": 1296.9,
+   "risk": 9.549999999999955,
+   "grade": "A",
+   "setup": "Breakout: Triple bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Triple bottom confirmed (neckline broken) (level 1248.90, target 1296.90)",
+    "patterns: Inverse head and shoulders confirmed (neckline broken) (level 1248.51, target 1296.90)"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (8 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-09|intraday|STOCK_FUT|MOTILALOFS",
+   "date": "2026-12-09",
+   "created": "2026-12-09T10:02:03.700066+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1252.45,
+   "last_check": "2026-12-09T10:02:03.700066+05:30",
+   "msg_ids": {
+    "-1004291303805": 194
    }
   }
  ],
