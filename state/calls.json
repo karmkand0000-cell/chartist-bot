@@ -807,7 +807,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2409.65,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1683,7 +1683,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2441.75,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 193
    }
@@ -1724,7 +1724,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1252.45,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 194
    }
@@ -1766,9 +1766,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 236.16,
-   "last_check": "2026-12-09T11:17:11.244164+05:30",
+   "last_check": "2026-12-09T13:00:30.627062+05:30",
    "msg_ids": {
     "-1004291303805": 196
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "INDIANB",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "INDIANB.NS",
+   "scale": 1.0,
+   "atr": 4.39,
+   "entry": 929.75,
+   "cmp": 929.75,
+   "sl": 920.95,
+   "t1": 939.7,
+   "t2": 940.05,
+   "risk": 8.799999999999955,
+   "grade": "A",
+   "setup": "Breakout: Triple bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: CHoCH up (downtrend structure broken)",
+    "patterns: Triple bottom confirmed (neckline broken) (level 928.80, target 946.15)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (6 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-09|intraday|STOCK_FUT|INDIANB",
+   "date": "2026-12-09",
+   "created": "2026-12-09T13:02:01.553863+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 920.95,
+   "last_check": "2026-12-09T13:02:01.553863+05:30",
+   "msg_ids": {
+    "-1004291303805": 197
    }
   }
  ],
