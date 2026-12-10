@@ -807,7 +807,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-10T10:34:13.852331+05:30",
+   "last_check": "2026-12-10T11:45:30.198205+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-10T10:34:13.852331+05:30",
+   "last_check": "2026-12-10T11:45:30.198205+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-10T10:34:13.852331+05:30",
+   "last_check": "2026-12-10T11:45:30.198205+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-10T10:34:13.852331+05:30",
+   "last_check": "2026-12-10T11:45:30.198205+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1835,7 +1835,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 368.0,
-   "last_check": "2026-12-10T10:34:13.852331+05:30",
+   "last_check": "2026-12-10T11:45:30.198205+05:30",
    "msg_ids": {
     "-1004291303805": 201
    }
@@ -1876,9 +1876,52 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1668.2,
-   "last_check": "2026-12-10T10:34:13.852331+05:30",
+   "last_check": "2026-12-10T11:45:30.198205+05:30",
    "msg_ids": {
     "-1004291303805": 208
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ZYDUSLIFE",
+   "side": "BUY",
+   "score": 82,
+   "tick": 0.05,
+   "ticker": "ZYDUSLIFE.NS",
+   "scale": 1.0,
+   "atr": 6.28,
+   "entry": 1238.8,
+   "cmp": 1236.6,
+   "sl": 1230.95,
+   "t1": 1246.95,
+   "t2": 1249.8,
+   "risk": 7.849999999999909,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": false,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "rs_sentiment: RRG quadrant vs benchmark: leading"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 1,
+   "news": [
+    "info: NSE ann 09-Dec: EVENT [financial results:'Financial Results'] Clarification - Financial Results",
+    "SUPPORT: NSE ann 07-Dec: POS [acquisition:'acquire'] Press Release",
+    "48h mein koi material khabar nahi (7 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-10|intraday|STOCK_FUT|ZYDUSLIFE",
+   "date": "2026-12-10",
+   "created": "2026-12-10T11:47:00.832228+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1230.95,
+   "last_check": "2026-12-10T11:47:00.832228+05:30",
+   "msg_ids": {
+    "-1004291303805": 210
    }
   }
  ],
