@@ -807,7 +807,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-10T09:24:30.273349+05:30",
+   "last_check": "2026-12-10T10:32:11.396378+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-10T09:24:30.273349+05:30",
+   "last_check": "2026-12-10T10:32:11.396378+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-10T09:24:30.273349+05:30",
+   "last_check": "2026-12-10T10:32:11.396378+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-10T09:24:30.273349+05:30",
+   "last_check": "2026-12-10T10:32:11.396378+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1835,9 +1835,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 368.0,
-   "last_check": "2026-12-10T09:24:30.273349+05:30",
+   "last_check": "2026-12-10T10:32:11.396378+05:30",
    "msg_ids": {
     "-1004291303805": 201
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SYRMA",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "SYRMA.NS",
+   "scale": 1.0,
+   "atr": 13.58,
+   "entry": 1695.4,
+   "cmp": 1687.8,
+   "sl": 1668.2,
+   "t1": 1740.0,
+   "t2": 1767.15,
+   "risk": 27.200000000000045,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": false,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "momentum: Bullish hidden divergence: price higher low, OBV lower low (uptrend continuation)"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "[-1] Business Upt 14h pehle: Bharat Anand resigns as Independent Director of Syrma SGS Tec"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-10|intraday|STOCK_FUT|SYRMA",
+   "date": "2026-12-10",
+   "created": "2026-12-10T10:32:11.396378+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1668.2,
+   "last_check": "2026-12-10T10:32:11.396378+05:30",
+   "msg_ids": {
+    "-1004291303805": 208
    }
   }
  ],
