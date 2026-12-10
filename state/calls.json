@@ -807,7 +807,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-10T15:02:53.589485+05:30",
+   "last_check": "2026-12-10T15:14:57.061220+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-10T15:02:53.589485+05:30",
+   "last_check": "2026-12-10T15:14:57.061220+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-10T15:02:53.589485+05:30",
+   "last_check": "2026-12-10T15:14:57.061220+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-10T15:02:53.589485+05:30",
+   "last_check": "2026-12-10T15:14:57.061220+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1835,7 +1835,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 368.0,
-   "last_check": "2026-12-10T15:02:53.589485+05:30",
+   "last_check": "2026-12-10T15:14:57.061220+05:30",
    "msg_ids": {
     "-1004291303805": 201
    }
@@ -1998,9 +1998,114 @@
    "msg_ids": {
     "-1004291303805": 216
    }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "SENSEX",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^BSESN",
+   "scale": 1.0,
+   "atr": 1101.9782372301997,
+   "entry": 84804.75,
+   "cmp": 83949.7,
+   "sl": 83151.75,
+   "t1": 87284.2,
+   "t2": 89763.65,
+   "risk": 1652.9673558452996,
+   "step": 100,
+   "expiry": "2026-12-17",
+   "strike": 83900,
+   "opt_type": "CE",
+   "t3": 90314.65,
+   "kind": "swing",
+   "id": "2026-12-10|swing|INDEX_OPT|SENSEX",
+   "date": "2026-12-10",
+   "created": "2026-12-10T15:15:27.235456+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 83151.75,
+   "last_check": "2026-12-10T15:15:27.235456+05:30",
+   "msg_ids": {
+    "-1004291303805": 220
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "BHARTIARTL",
+   "side": "BUY",
+   "score": 97.58176568617958,
+   "tick": 0.05,
+   "ticker": "BHARTIARTL.NS",
+   "scale": 1.0,
+   "atr": 45.68076832186074,
+   "entry": 1991.5,
+   "cmp": 1991.5,
+   "sl": 1854.45,
+   "t1": 2037.2,
+   "t2": 2037.2,
+   "risk": 137.04999999999995,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "info: NSE ann 07-Dec: EVENT [financial results:'results', AGM/EGM:'Postal Ballot'] Shareholders meeting",
+    "[-1] PSU Connect 21h pehle: Bharti Airtel to Pay ₹1.44 Lakh DoT Penalty Over Subscriber Ve"
+   ],
+   "kind": "swing",
+   "id": "2026-12-10|swing|STOCK|BHARTIARTL",
+   "date": "2026-12-10",
+   "created": "2026-12-10T15:15:27.235456+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1854.45,
+   "last_check": "2026-12-10T15:15:27.235456+05:30",
+   "msg_ids": {
+    "-1004291303805": 221
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "LICHSGFIN",
+   "side": "BUY",
+   "score": 93.00593056658074,
+   "tick": 0.05,
+   "ticker": "LICHSGFIN.NS",
+   "scale": 1.0,
+   "atr": 19.022572511326448,
+   "entry": 575.45,
+   "cmp": 575.45,
+   "sl": 518.35,
+   "t1": 594.45,
+   "t2": 594.45,
+   "risk": 57.10001220703123,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (2 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-10|swing|STOCK|LICHSGFIN",
+   "date": "2026-12-10",
+   "created": "2026-12-10T15:15:27.235456+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 518.35,
+   "last_check": "2026-12-10T15:15:27.235456+05:30",
+   "msg_ids": {
+    "-1004291303805": 222
+   }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-09"
+  "swing_date": "2026-12-10"
  }
 }
