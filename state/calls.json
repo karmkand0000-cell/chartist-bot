@@ -1955,6 +1955,49 @@
    "msg_ids": {
     "-1004291303805": 212
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "GAIL",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.01,
+   "ticker": "GAIL.NS",
+   "scale": 1.0,
+   "atr": 0.64,
+   "entry": 201.58,
+   "cmp": 201.58,
+   "sl": 200.29,
+   "t1": 202.96,
+   "t2": 203.64,
+   "risk": 1.2900000000000205,
+   "grade": "A",
+   "setup": "Breakout: Inverse head and shoulders",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Inverse head and shoulders confirmed (neckline broken) (level 201.36, target 203.89)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 5,
+   "news": [
+    "[+2] TopNews 44h pehle: GAIL India Share Price Target at Rs 250: ICICI Securities Raise Ta",
+    "[+1] PSU Connect 46h pehle: GAIL India: Performance Update and Ongoing Capacity Expansion ",
+    "[+1] Construction 46h pehle: GAIL Launches AI System to Compare Security Documents"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-10|intraday|STOCK_FUT|GAIL",
+   "date": "2026-12-10",
+   "created": "2026-12-10T13:17:01.807245+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 200.29,
+   "last_check": "2026-12-10T13:17:01.807245+05:30",
+   "msg_ids": {
+    "-1004291303805": 216
+   }
   }
  ],
  "meta": {
