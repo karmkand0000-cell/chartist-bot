@@ -807,7 +807,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-11T13:13:56.154623+05:30",
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-11T13:13:56.154623+05:30",
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-11T13:13:56.154623+05:30",
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -2026,7 +2026,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 83151.75,
-   "last_check": "2026-12-11T13:13:56.154623+05:30",
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
    "msg_ids": {
     "-1004291303805": 220
    }
@@ -2063,7 +2063,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1854.45,
-   "last_check": "2026-12-11T13:13:56.154623+05:30",
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
    "msg_ids": {
     "-1004291303805": 221
    }
@@ -2099,7 +2099,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-11T13:13:56.154623+05:30",
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -2145,6 +2145,48 @@
    "last_check": "2026-12-11T12:39:13.941020+05:30",
    "msg_ids": {
     "-1004291303805": 226
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "BSE",
+   "side": "BUY",
+   "score": 81,
+   "tick": 0.05,
+   "ticker": "BSE.NS",
+   "scale": 1.0,
+   "atr": 20.56,
+   "entry": 4094.1,
+   "cmp": 4094.1,
+   "sl": 4067.4,
+   "t1": 4123.2,
+   "t2": 4138.3,
+   "risk": 26.699999999999818,
+   "grade": "A",
+   "setup": "Breakout: Falling wedge",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: CHoCH up (downtrend structure broken)",
+    "patterns: Falling wedge breakout up (level 3960.68, target 4062.91)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "events: source unknown (na block, na support)",
+    "48h mein koi material khabar nahi (1 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-11|intraday|STOCK_FUT|BSE",
+   "date": "2026-12-11",
+   "created": "2026-12-11T13:32:18.948354+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 4067.4,
+   "last_check": "2026-12-11T13:32:18.948354+05:30",
+   "msg_ids": {
+    "-1004291303805": 231
    }
   }
  ],
