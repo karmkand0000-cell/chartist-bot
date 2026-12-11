@@ -807,7 +807,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -1298,7 +1298,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1396.9,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 163
    }
@@ -1325,7 +1325,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -1642,7 +1642,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -2026,7 +2026,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 83151.75,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 220
    }
@@ -2063,7 +2063,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1854.45,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 221
    }
@@ -2099,9 +2099,52 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
    "msg_ids": {
     "-1004291303805": 222
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "AXISBANK",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "AXISBANK.NS",
+   "scale": 1.0,
+   "atr": 4.77,
+   "entry": 1430.1,
+   "cmp": 1430.1,
+   "sl": 1420.65,
+   "t1": 1440.05,
+   "t2": 1442.6,
+   "risk": 9.449999999999818,
+   "grade": "A",
+   "setup": "Breakout: Triple bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Triple bottom confirmed (neckline broken) (level 1429.60, target 1442.80)",
+    "trend: Price above 200 EMA"
+   ],
+   "news_support": 2,
+   "news": [
+    "events: source unknown (na block, na support)",
+    "[-2] scanx.trade 48h pehle: Sical Logistics sees release of 14.92% pledge on shares by Axi",
+    "[+2] scanx.trade 41h pehle: Axis Bank Q2FY27 Results: Net profit up 37.7% YoY to ₹7,665.90",
+    "[+1] Mint 43h pehle: 8th Pay Commission pay hike: How a 3.833 fitment factor compares with"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-11|intraday|STOCK|AXISBANK",
+   "date": "2026-12-11",
+   "created": "2026-12-11T10:32:03.812039+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1420.65,
+   "last_check": "2026-12-11T10:32:03.812039+05:30",
+   "msg_ids": {
+    "-1004291303805": 226
    }
   }
  ],
