@@ -1593,6 +1593,38 @@
    "msg_ids": {
     "-1004291303805": 243
    }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "BANKNIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEBANK",
+   "scale": 1.0,
+   "atr": 154.51975023530323,
+   "entry": 64429.85,
+   "cmp": 64429.85,
+   "sl": 64107.7,
+   "t1": 64752.0,
+   "t2": 65074.15,
+   "risk": 322.1492578125,
+   "step": 100,
+   "expiry": "2026-12-29",
+   "strike": 64400,
+   "opt_type": "CE",
+   "t3": 65396.3,
+   "kind": "intraday",
+   "id": "2026-12-14|intraday|INDEX_OPT|BANKNIFTY",
+   "date": "2026-12-14",
+   "created": "2026-12-14T09:32:06.241510+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 64107.7,
+   "last_check": "2026-12-14T09:32:06.241510+05:30",
+   "msg_ids": {
+    "-1004291303805": 244
+   }
   }
  ],
  "meta": {
