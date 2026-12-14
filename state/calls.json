@@ -25,7 +25,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -543,7 +543,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -860,7 +860,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1244,7 +1244,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 83151.75,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 220
    }
@@ -1281,7 +1281,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1854.45,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 221
    }
@@ -1317,7 +1317,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1525,7 +1525,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 5619.3,
-   "last_check": "2026-12-14T09:30:27.356353+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 235
    }
@@ -1557,7 +1557,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25800.85,
-   "last_check": "2026-12-14T09:31:27.701372+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 242
    }
@@ -1589,7 +1589,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 28788.25,
-   "last_check": "2026-12-14T09:31:27.701372+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 243
    }
@@ -1621,9 +1621,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 64107.7,
-   "last_check": "2026-12-14T09:32:06.241510+05:30",
+   "last_check": "2026-12-14T10:16:10.555840+05:30",
    "msg_ids": {
     "-1004291303805": 244
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "LICI",
+   "side": "BUY",
+   "score": 84,
+   "tick": 0.05,
+   "ticker": "LICI.NS",
+   "scale": 1.0,
+   "atr": 1.36,
+   "entry": 408.6,
+   "cmp": 408.6,
+   "sl": 405.85,
+   "t1": 412.35,
+   "t2": 412.6,
+   "risk": 2.75,
+   "grade": "A",
+   "setup": "Breakout: Triple bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Triple bottom confirmed (neckline broken) (level 407.95, target 414.70)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-14|intraday|STOCK_FUT|LICI",
+   "date": "2026-12-14",
+   "created": "2026-12-14T10:17:11.387092+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 405.85,
+   "last_check": "2026-12-14T10:17:11.387092+05:30",
+   "msg_ids": {
+    "-1004291303805": 245
    }
   }
  ],
