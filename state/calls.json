@@ -25,7 +25,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -543,7 +543,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -860,7 +860,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1244,7 +1244,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 83151.75,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 220
    }
@@ -1281,7 +1281,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1854.45,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 221
    }
@@ -1317,7 +1317,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1525,7 +1525,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 5619.3,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 235
    }
@@ -1702,7 +1702,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 393.1,
-   "last_check": "2026-12-14T14:36:07.086669+05:30",
+   "last_check": "2026-12-14T15:14:50.718940+05:30",
    "msg_ids": {
     "-1004291303805": 249
    }
@@ -1747,9 +1747,127 @@
    "msg_ids": {
     "-1004291303805": 253
    }
+  },
+  {
+   "segment": "STOCK",
+   "name": "SUNPHARMA",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "SUNPHARMA.NS",
+   "scale": 1.0,
+   "atr": 42.45562057782,
+   "entry": 1995.8,
+   "cmp": 1981.0,
+   "sl": 1932.1,
+   "t1": 2091.35,
+   "t2": 2186.85,
+   "risk": 63.68343086673,
+   "kind": "swing",
+   "id": "2026-12-14|swing|STOCK|SUNPHARMA",
+   "date": "2026-12-14",
+   "created": "2026-12-14T15:15:20.944690+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1932.1,
+   "last_check": "2026-12-14T15:15:20.944690+05:30",
+   "msg_ids": {
+    "-1004291303805": 255
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "KFINTECH",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "KFINTECH.NS",
+   "scale": 1.0,
+   "atr": 30.918611668976396,
+   "entry": 1028.0,
+   "cmp": 1019.1,
+   "sl": 981.6,
+   "t1": 1097.55,
+   "t2": 1167.15,
+   "risk": 46.377917503464595,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-14|swing|STOCK_FUT|KFINTECH",
+   "date": "2026-12-14",
+   "created": "2026-12-14T15:15:20.944690+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 981.6,
+   "last_check": "2026-12-14T15:15:20.944690+05:30",
+   "msg_ids": {
+    "-1004291303805": 256
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "TATACOMM",
+   "side": "BUY",
+   "score": 95,
+   "tick": 0.05,
+   "ticker": "TATACOMM.NS",
+   "scale": 1.0,
+   "atr": 53.89219851359542,
+   "entry": 1903.0,
+   "cmp": 1893.0,
+   "sl": 1822.15,
+   "t1": 2024.25,
+   "t2": 2145.5,
+   "risk": 80.83829777039313,
+   "kind": "swing",
+   "id": "2026-12-14|swing|STOCK|TATACOMM",
+   "date": "2026-12-14",
+   "created": "2026-12-14T15:15:20.944690+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 1822.15,
+   "last_check": "2026-12-14T15:15:20.944690+05:30",
+   "msg_ids": {
+    "-1004291303805": 257
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "UNIONBANK",
+   "side": "BUY",
+   "score": 93.1724290927618,
+   "tick": 0.01,
+   "ticker": "UNIONBANK.NS",
+   "scale": 1.0,
+   "atr": 6.492588676990579,
+   "entry": 202.06,
+   "cmp": 202.06,
+   "sl": 182.58,
+   "t1": 208.55,
+   "t2": 208.55,
+   "risk": 19.479997558593737,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (2 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-14|swing|STOCK|UNIONBANK",
+   "date": "2026-12-14",
+   "created": "2026-12-14T15:15:20.944690+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 182.58,
+   "last_check": "2026-12-14T15:15:20.944690+05:30",
+   "msg_ids": {
+    "-1004291303805": 258
+   }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-11"
+  "swing_date": "2026-12-14"
  }
 }
