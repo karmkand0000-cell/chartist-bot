@@ -25,7 +25,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -543,7 +543,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -860,7 +860,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1244,7 +1244,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 83151.75,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 220
    }
@@ -1281,7 +1281,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1854.45,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 221
    }
@@ -1317,7 +1317,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1525,7 +1525,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 5619.3,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 235
    }
@@ -1702,9 +1702,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 393.1,
-   "last_check": "2026-12-14T12:18:05.137002+05:30",
+   "last_check": "2026-12-14T13:15:31.838790+05:30",
    "msg_ids": {
     "-1004291303805": 249
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "PHOENIXLTD",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "PHOENIXLTD.NS",
+   "scale": 1.0,
+   "atr": 9.69,
+   "entry": 2333.7,
+   "cmp": 2333.7,
+   "sl": 2314.3,
+   "t1": 2356.95,
+   "t2": 2371.4,
+   "risk": 19.399999999999636,
+   "grade": "A",
+   "setup": "Breakout: Bull flag",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: BOS up",
+    "patterns: Bull flag breakout up (level 2331.00, target 2371.40)"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (2 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-14|intraday|STOCK_FUT|PHOENIXLTD",
+   "date": "2026-12-14",
+   "created": "2026-12-14T13:17:02.577897+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 2314.3,
+   "last_check": "2026-12-14T13:17:02.577897+05:30",
+   "msg_ids": {
+    "-1004291303805": 253
    }
   }
  ],
