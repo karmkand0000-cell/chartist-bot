@@ -25,7 +25,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -239,7 +239,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1463.25,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 164
    }
@@ -556,7 +556,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1013,7 +1013,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1221,7 +1221,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 5619.3,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 235
    }
@@ -1466,7 +1466,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1932.1,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -1494,7 +1494,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 981.6,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 256
    }
@@ -1557,7 +1557,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -1653,7 +1653,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25865.75,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 269
    }
@@ -1685,13 +1685,198 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 84290.3,
-   "last_check": "2026-12-15T14:35:43.541842+05:30",
+   "last_check": "2026-12-15T15:14:50.690389+05:30",
    "msg_ids": {
     "-1004291303805": 270
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "LT",
+   "side": "BUY",
+   "score": 96.4,
+   "tick": 0.05,
+   "ticker": "LT.NS",
+   "scale": 1.0,
+   "atr": 71.26942603597283,
+   "entry": 4257.0,
+   "cmp": 4248.0,
+   "sl": 4150.05,
+   "t1": 4417.35,
+   "t2": 4577.7,
+   "risk": 106.90413905395924,
+   "kind": "swing",
+   "id": "2026-12-15|swing|STOCK|LT",
+   "date": "2026-12-15",
+   "created": "2026-12-15T15:15:21.029582+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 4150.05,
+   "last_check": "2026-12-15T15:15:21.029582+05:30",
+   "msg_ids": {
+    "-1004291303805": 272
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "COROMANDEL",
+   "side": "BUY",
+   "score": 95,
+   "tick": 0.05,
+   "ticker": "COROMANDEL.NS",
+   "scale": 1.0,
+   "atr": 59.86486148059855,
+   "entry": 2124.0,
+   "cmp": 2103.9,
+   "sl": 2034.2,
+   "t1": 2258.7,
+   "t2": 2393.4,
+   "risk": 89.79729222089782,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-15|swing|STOCK_FUT|COROMANDEL",
+   "date": "2026-12-15",
+   "created": "2026-12-15T15:15:21.029582+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2034.2,
+   "last_check": "2026-12-15T15:15:21.029582+05:30",
+   "msg_ids": {
+    "-1004291303805": 273
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "GLENMARK",
+   "side": "BUY",
+   "score": 92.4,
+   "tick": 0.05,
+   "ticker": "GLENMARK.NS",
+   "scale": 1.0,
+   "atr": 95.07897323820937,
+   "entry": 3103.0,
+   "cmp": 3090.0,
+   "sl": 2960.35,
+   "t1": 3316.95,
+   "t2": 3530.85,
+   "risk": 142.61845985731406,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-15|swing|STOCK_FUT|GLENMARK",
+   "date": "2026-12-15",
+   "created": "2026-12-15T15:15:21.029582+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2960.35,
+   "last_check": "2026-12-15T15:15:21.029582+05:30",
+   "msg_ids": {
+    "-1004291303805": 274
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "ASIANPAINT",
+   "side": "BUY",
+   "score": 83,
+   "grade": "A",
+   "source": "TCM",
+   "hold_days": 15,
+   "hold_hit": 31,
+   "tick": 0.05,
+   "ticker": "ASIANPAINT.NS",
+   "scale": 1.0,
+   "entry": 2623.8,
+   "cmp": 2623.8,
+   "sl": 2510.5,
+   "t1": 2745.65,
+   "t2": 2858.95,
+   "risk": 113.28999999999996,
+   "kind": "swing",
+   "id": "2026-12-15|swing|STOCK|ASIANPAINT|tcm",
+   "date": "2026-12-15",
+   "created": "2026-12-15T15:15:21.029582+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 2510.5,
+   "last_check": "2026-12-15T15:15:21.029582+05:30",
+   "msg_ids": {
+    "-1004291303805": 275
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "ADANIPORTS",
+   "side": "BUY",
+   "score": 99.02469685615576,
+   "tick": 0.05,
+   "ticker": "ADANIPORTS.NS",
+   "scale": 1.0,
+   "atr": 41.949192434412346,
+   "entry": 1837.4,
+   "cmp": 1837.4,
+   "sl": 1711.55,
+   "t1": 1879.35,
+   "t2": 1879.35,
+   "risk": 125.85002441406255,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "[-2] SCC Online 26h pehle: SAM advises the committee of creditors of Karanja Terminal & Lo"
+   ],
+   "kind": "swing",
+   "id": "2026-12-15|swing|STOCK|ADANIPORTS",
+   "date": "2026-12-15",
+   "created": "2026-12-15T15:15:21.029582+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1711.55,
+   "last_check": "2026-12-15T15:15:21.029582+05:30",
+   "msg_ids": {
+    "-1004291303805": 276
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "RADICO",
+   "side": "BUY",
+   "score": 96.02408398054682,
+   "tick": 0.05,
+   "ticker": "RADICO.NS",
+   "scale": 1.0,
+   "atr": 134.23753888977703,
+   "entry": 4399.0,
+   "cmp": 4399.0,
+   "sl": 3996.25,
+   "t1": 4533.25,
+   "t2": 4533.25,
+   "risk": 402.75,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-15|swing|STOCK|RADICO",
+   "date": "2026-12-15",
+   "created": "2026-12-15T15:15:21.029582+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 3996.25,
+   "last_check": "2026-12-15T15:15:21.029582+05:30",
+   "msg_ids": {
+    "-1004291303805": 277
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-14"
+  "swing_date": "2026-12-15"
  }
 }
