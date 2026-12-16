@@ -25,7 +25,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 2557.55,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 121
    }
@@ -556,7 +556,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1937.85,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 185
    }
@@ -1013,7 +1013,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1466,7 +1466,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1932.1,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -1494,7 +1494,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 981.6,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 256
    }
@@ -1557,7 +1557,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -1712,7 +1712,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -1768,7 +1768,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2960.35,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -1798,7 +1798,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2510.5,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 275
    }
@@ -1834,7 +1834,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -1870,13 +1870,109 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-16T15:00:45.489112+05:30",
+   "last_check": "2026-12-16T15:14:50.398079+05:30",
    "msg_ids": {
     "-1004291303805": 277
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "DATAPATTNS",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "DATAPATTNS.NS",
+   "scale": 1.0,
+   "atr": 209.05651203850996,
+   "entry": 5014.5,
+   "cmp": 5002.0,
+   "sl": 4700.9,
+   "t1": 5484.9,
+   "t2": 5955.25,
+   "risk": 313.58476805776496,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-16|swing|STOCK_FUT|DATAPATTNS",
+   "date": "2026-12-16",
+   "created": "2026-12-16T15:15:20.643741+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 4700.9,
+   "last_check": "2026-12-16T15:15:20.643741+05:30",
+   "msg_ids": {
+    "-1004291303805": 288
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "BANKNIFTY",
+   "side": "BUY",
+   "score": 75,
+   "tick": 0.05,
+   "ticker": "^NSEBANK",
+   "scale": 1.0,
+   "atr": 1029.2171394960421,
+   "entry": 64008.95,
+   "cmp": 63272.95,
+   "sl": 62465.1,
+   "t1": 66324.7,
+   "t2": 68640.45,
+   "risk": 1543.825709244063,
+   "step": 100,
+   "expiry": "2026-12-29",
+   "strike": 63300,
+   "opt_type": "CE",
+   "t3": 70956.15,
+   "kind": "swing",
+   "id": "2026-12-16|swing|INDEX_OPT|BANKNIFTY",
+   "date": "2026-12-16",
+   "created": "2026-12-16T15:15:20.643741+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 62465.1,
+   "last_check": "2026-12-16T15:15:20.643741+05:30",
+   "msg_ids": {
+    "-1004291303805": 289
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "SBIN",
+   "side": "BUY",
+   "score": 96.76560507766537,
+   "tick": 0.05,
+   "ticker": "SBIN.NS",
+   "scale": 1.0,
+   "atr": 24.427108113963808,
+   "entry": 1076.6,
+   "cmp": 1076.6,
+   "sl": 1003.3,
+   "t1": 1101.05,
+   "t2": 1101.05,
+   "risk": 73.29997558593755,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 1,
+   "news": [
+    "[+1] TradingView 29h pehle: Vodafone Idea shares jump 3%, snap 5-day losing streak on SBI "
+   ],
+   "kind": "swing",
+   "id": "2026-12-16|swing|STOCK|SBIN",
+   "date": "2026-12-16",
+   "created": "2026-12-16T15:15:20.643741+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1003.3,
+   "last_check": "2026-12-16T15:15:20.643741+05:30",
+   "msg_ids": {
+    "-1004291303805": 290
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-15"
+  "swing_date": "2026-12-16"
  }
 }
