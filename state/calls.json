@@ -733,7 +733,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1186,7 +1186,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 1995.8,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -1277,7 +1277,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -1432,7 +1432,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -1488,7 +1488,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2960.35,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -1518,7 +1518,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2510.5,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 275
    }
@@ -1554,7 +1554,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -1590,7 +1590,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -1618,7 +1618,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1650,7 +1650,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 62465.1,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 289
    }
@@ -1940,7 +1940,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2137.75,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 304
    }
@@ -1972,7 +1972,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 82079.8,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 305
    }
@@ -2004,7 +2004,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 28584.5,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 314
    }
@@ -2036,7 +2036,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25600.9,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 315
    }
@@ -2076,9 +2076,52 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1847.9,
-   "last_check": "2026-12-18T11:42:19.567376+05:30",
+   "last_check": "2026-12-18T11:46:23.162194+05:30",
    "msg_ids": {
     "-1004291303805": 316
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "GRASIM",
+   "side": "BUY",
+   "score": 83,
+   "tick": 0.05,
+   "ticker": "GRASIM.NS",
+   "scale": 1.0,
+   "atr": 12.19,
+   "entry": 3136.5,
+   "cmp": 3136.5,
+   "sl": 3118.3,
+   "t1": 3162.5,
+   "t2": 3172.15,
+   "risk": 18.199999999999818,
+   "grade": "A",
+   "setup": "Breakout: Double bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Double bottom confirmed (neckline broken) (level 3132.20, target 3186.40)",
+    "trend: Price above 200 EMA"
+   ],
+   "news_support": 5,
+   "news": [
+    "SUPPORT: NSE ann 16-Dec: POS [acquisition:'Acquisition'] Acquisition",
+    "[+2] Business Upt 40h pehle: Grasim Industries acquires stake worth ₹599,99,99,991 in Adit",
+    "[+2] Rediff Money+1 37h pehle: Grasim Industries Acquires Land in Odisha for Chemicals Pro",
+    "[+1] CNBC18+1 39h pehle: Grasim Industries signs MoU with Tata Steel SEZ for 50-acre land "
+   ],
+   "kind": "intraday",
+   "id": "2026-12-18|intraday|STOCK|GRASIM",
+   "date": "2026-12-18",
+   "created": "2026-12-18T11:47:24.159545+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 3118.3,
+   "last_check": "2026-12-18T11:47:24.159545+05:30",
+   "msg_ids": {
+    "-1004291303805": 319
    }
   }
  ],
