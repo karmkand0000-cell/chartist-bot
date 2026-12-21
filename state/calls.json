@@ -1,708 +1,6 @@
 {
  "calls": [
   {
-   "segment": "INDEX_OPT",
-   "name": "BANKNIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^NSEBANK",
-   "scale": 1.0,
-   "atr": 96.34638041355284,
-   "entry": 64512.25,
-   "cmp": 64512.25,
-   "sl": 64038.0,
-   "t1": 64986.5,
-   "t2": 65460.7,
-   "risk": 474.23620054135245,
-   "step": 100,
-   "expiry": "2026-12-29",
-   "strike": 64500,
-   "opt_type": "CE",
-   "t3": 65934.95,
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|INDEX_OPT|BANKNIFTY",
-   "date": "2026-12-08",
-   "created": "2026-12-08T09:56:17.799049+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 64038.0,
-   "last_check": "2026-12-08T15:17:07.767363+05:30",
-   "msg_ids": {
-    "-1004291303805": 173
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "FINNIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "NIFTY_FIN_SERVICE.NS",
-   "scale": 1.0,
-   "atr": 43.33108651236582,
-   "entry": 29003.55,
-   "cmp": 29003.55,
-   "sl": 28858.5,
-   "t1": 29148.55,
-   "t2": 29293.6,
-   "risk": 145.01775390625,
-   "step": 50,
-   "expiry": "2026-12-29",
-   "strike": 29000,
-   "opt_type": "CE",
-   "t3": 29438.6,
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|INDEX_OPT|FINNIFTY",
-   "date": "2026-12-08",
-   "created": "2026-12-08T10:36:24.418271+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 28858.5,
-   "last_check": "2026-12-08T12:21:38.914562+05:30",
-   "msg_ids": {
-    "-1004291303805": 175
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "PRESTIGE",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "PRESTIGE.NS",
-   "scale": 1.0,
-   "atr": 10.21,
-   "entry": 1792.5,
-   "cmp": 1792.5,
-   "sl": 1772.05,
-   "t1": 1818.25,
-   "t2": 1818.35,
-   "risk": 20.450000000000045,
-   "grade": "A",
-   "setup": "Breakout: Symmetrical triangle",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: BOS up",
-    "patterns: Symmetrical triangle breakout up (level 1778.95, target 1924.08)",
-    "trend: Price above 200 EMA"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (0 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|STOCK_FUT|PRESTIGE",
-   "date": "2026-12-08",
-   "created": "2026-12-08T11:02:22.584169+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 1772.05,
-   "last_check": "2026-12-08T15:17:07.767363+05:30",
-   "msg_ids": {
-    "-1004291303805": 177
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "MAHABANK",
-   "side": "BUY",
-   "score": 83,
-   "tick": 0.01,
-   "ticker": "MAHABANK.NS",
-   "scale": 1.0,
-   "atr": 0.68,
-   "entry": 101.96,
-   "cmp": 101.96,
-   "sl": 100.61,
-   "t1": 104.38,
-   "t2": 105.55,
-   "risk": 1.3499999999999943,
-   "grade": "A",
-   "setup": "Breakout: Bull flag",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "patterns: Bull flag breakout up (level 101.49, target 105.55)",
-    "trend: Price above 200 EMA"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 2,
-   "news": [
-    "events: source unknown (na block, na support)",
-    "[+1] Business Upt 2h pehle: Banking sector stocks today, December 8: Bank of India jumps 4",
-    "[+1] NewsBytes 39h pehle: Bank of Maharashtra launches FurEver accounts for Indian pet own"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|STOCK_FUT|MAHABANK",
-   "date": "2026-12-08",
-   "created": "2026-12-08T11:17:04.867010+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 100.61,
-   "last_check": "2026-12-08T15:17:07.767363+05:30",
-   "msg_ids": {
-    "-1004291303805": 178
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "NIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^NSEI",
-   "scale": 1.0,
-   "atr": 26.051318622125144,
-   "entry": 26110.3,
-   "cmp": 26110.3,
-   "sl": 25979.7,
-   "t1": 26240.85,
-   "t2": 26371.4,
-   "risk": 130.55150390625,
-   "step": 50,
-   "expiry": "2026-12-15",
-   "strike": 26100,
-   "opt_type": "CE",
-   "t3": 26501.95,
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|INDEX_OPT|NIFTY",
-   "date": "2026-12-08",
-   "created": "2026-12-08T11:41:03.871241+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 25979.7,
-   "last_check": "2026-12-08T13:37:09.917517+05:30",
-   "msg_ids": {
-    "-1004291303805": 179
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "SENSEX",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^BSESN",
-   "scale": 1.0,
-   "atr": 158.32309962773084,
-   "entry": 84974.4,
-   "cmp": 84974.4,
-   "sl": 84549.5,
-   "t1": 85399.25,
-   "t2": 85824.15,
-   "risk": 424.8719921875,
-   "step": 100,
-   "expiry": "2026-12-10",
-   "strike": 85000,
-   "opt_type": "CE",
-   "t3": 86249.0,
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|INDEX_OPT|SENSEX",
-   "date": "2026-12-08",
-   "created": "2026-12-08T12:17:19.119076+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 84549.5,
-   "last_check": "2026-12-08T15:17:07.767363+05:30",
-   "msg_ids": {
-    "-1004291303805": 180
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "BHARTIARTL",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "BHARTIARTL.NS",
-   "scale": 1.0,
-   "atr": 7.62,
-   "entry": 2062.9,
-   "cmp": 2056.9,
-   "sl": 2049.55,
-   "t1": 2079.3,
-   "t2": 2080.0,
-   "risk": 13.349999999999909,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": false,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: EMA 9 > 21 > 50 stacked bullish",
-    "trend: ADX 43 with +DI leading"
-   ],
-   "news_support": 0,
-   "news": [
-    "info: NSE ann 07-Dec: EVENT [financial results:'results', AGM/EGM:'Postal Ballot'] Shareholders meeting",
-    "48h mein koi material khabar nahi (20 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-08|intraday|STOCK|BHARTIARTL",
-   "date": "2026-12-08",
-   "created": "2026-12-08T12:32:12.151271+05:30",
-   "status": "expired",
-   "triggered": false,
-   "cur_sl": 2049.55,
-   "last_check": "2026-12-08T15:17:07.767363+05:30",
-   "msg_ids": {
-    "-1004291303805": 183
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "ATHERENERG",
-   "side": "BUY",
-   "score": 92.0,
-   "tick": 0.05,
-   "ticker": "ATHERENERG.NS",
-   "scale": 1.0,
-   "atr": 68.07461477665015,
-   "entry": 2040.0,
-   "cmp": 2026.1,
-   "sl": 1937.85,
-   "t1": 2193.15,
-   "t2": 2346.35,
-   "risk": 102.11192216497523,
-   "expiry": "2026-12-29",
-   "kind": "swing",
-   "id": "2026-12-08|swing|STOCK_FUT|ATHERENERG",
-   "date": "2026-12-08",
-   "created": "2026-12-08T15:15:16.564262+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 1937.85,
-   "last_check": "2026-12-17T15:00:49.400556+05:30",
-   "msg_ids": {
-    "-1004291303805": 185
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "ANANDRATHI",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "ANANDRATHI.NS",
-   "scale": 1.0,
-   "atr": 7.41,
-   "entry": 2456.55,
-   "cmp": 2451.1,
-   "sl": 2441.75,
-   "t1": 2478.4,
-   "t2": 2493.65,
-   "risk": 14.800000000000182,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": false,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: Price above 200 EMA",
-    "momentum: Bullish hidden divergence: price higher low, OBV lower low (uptrend continuation)"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (1 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-09|intraday|STOCK_FUT|ANANDRATHI",
-   "date": "2026-12-09",
-   "created": "2026-12-09T10:02:03.700066+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 2441.75,
-   "last_check": "2026-12-09T14:46:47.010860+05:30",
-   "msg_ids": {
-    "-1004291303805": 193
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "MOTILALOFS",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "MOTILALOFS.NS",
-   "scale": 1.0,
-   "atr": 9.04,
-   "entry": 1262.0,
-   "cmp": 1262.0,
-   "sl": 1252.45,
-   "t1": 1279.6,
-   "t2": 1296.9,
-   "risk": 9.549999999999955,
-   "grade": "A",
-   "setup": "Breakout: Triple bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: BOS up",
-    "patterns: Triple bottom confirmed (neckline broken) (level 1248.90, target 1296.90)",
-    "patterns: Inverse head and shoulders confirmed (neckline broken) (level 1248.51, target 1296.90)"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (8 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-09|intraday|STOCK_FUT|MOTILALOFS",
-   "date": "2026-12-09",
-   "created": "2026-12-09T10:02:03.700066+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 1262.0,
-   "last_check": "2026-12-09T15:17:15.386360+05:30",
-   "msg_ids": {
-    "-1004291303805": 194
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "GROWW",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.01,
-   "ticker": "GROWW.NS",
-   "scale": 1.0,
-   "atr": 1.22,
-   "entry": 238.61,
-   "cmp": 238.61,
-   "sl": 236.16,
-   "t1": 242.44,
-   "t2": 244.89,
-   "risk": 2.450000000000017,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: Price above 200 EMA",
-    "rs_sentiment: RRG quadrant vs benchmark: leading"
-   ],
-   "news_support": 3,
-   "news": [
-    "[+1] MarketsMojo 47h pehle: Billionbrains Garage Ventures Ltd Hits All-Time High of Rs 244",
-    "[+1] MarketsMojo+1 44h pehle: Billionbrains Garage Ventures Ltd Hits New 52-Week High of R",
-    "[+1] MarketsMojo 42h pehle: Billionbrains Garage Ventures Ltd Sees Bullish Momentum Shift "
-   ],
-   "kind": "intraday",
-   "id": "2026-12-09|intraday|STOCK|GROWW",
-   "date": "2026-12-09",
-   "created": "2026-12-09T11:17:11.244164+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 236.16,
-   "last_check": "2026-12-09T15:17:15.386360+05:30",
-   "msg_ids": {
-    "-1004291303805": 196
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "INDIANB",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "INDIANB.NS",
-   "scale": 1.0,
-   "atr": 4.39,
-   "entry": 929.75,
-   "cmp": 929.75,
-   "sl": 920.95,
-   "t1": 939.7,
-   "t2": 940.05,
-   "risk": 8.799999999999955,
-   "grade": "A",
-   "setup": "Breakout: Triple bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: CHoCH up (downtrend structure broken)",
-    "patterns: Triple bottom confirmed (neckline broken) (level 928.80, target 946.15)",
-    "trend: Price above 200 EMA"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (6 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-09|intraday|STOCK_FUT|INDIANB",
-   "date": "2026-12-09",
-   "created": "2026-12-09T13:02:01.553863+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 920.95,
-   "last_check": "2026-12-09T15:17:15.386360+05:30",
-   "msg_ids": {
-    "-1004291303805": 197
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "NYKAA",
-   "side": "BUY",
-   "score": 100,
-   "tick": 0.05,
-   "ticker": "NYKAA.NS",
-   "scale": 1.0,
-   "atr": 9.901842986343876,
-   "entry": 382.9,
-   "cmp": 381.2,
-   "sl": 368.0,
-   "t1": 405.2,
-   "t2": 427.45,
-   "risk": 14.852764479515814,
-   "expiry": "2026-12-29",
-   "kind": "swing",
-   "id": "2026-12-09|swing|STOCK_FUT|NYKAA",
-   "date": "2026-12-09",
-   "created": "2026-12-09T15:15:23.422926+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 368.0,
-   "last_check": "2026-12-11T09:16:34.183703+05:30",
-   "msg_ids": {
-    "-1004291303805": 201
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "SYRMA",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "SYRMA.NS",
-   "scale": 1.0,
-   "atr": 13.58,
-   "entry": 1695.4,
-   "cmp": 1687.8,
-   "sl": 1668.2,
-   "t1": 1740.0,
-   "t2": 1767.15,
-   "risk": 27.200000000000045,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": false,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: Price above 200 EMA",
-    "momentum: Bullish hidden divergence: price higher low, OBV lower low (uptrend continuation)"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "[-1] Business Upt 14h pehle: Bharat Anand resigns as Independent Director of Syrma SGS Tec"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-10|intraday|STOCK_FUT|SYRMA",
-   "date": "2026-12-10",
-   "created": "2026-12-10T10:32:11.396378+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 1668.2,
-   "last_check": "2026-12-10T12:14:20.484184+05:30",
-   "msg_ids": {
-    "-1004291303805": 208
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "ZYDUSLIFE",
-   "side": "BUY",
-   "score": 82,
-   "tick": 0.05,
-   "ticker": "ZYDUSLIFE.NS",
-   "scale": 1.0,
-   "atr": 6.28,
-   "entry": 1238.8,
-   "cmp": 1236.6,
-   "sl": 1230.95,
-   "t1": 1246.95,
-   "t2": 1249.8,
-   "risk": 7.849999999999909,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": false,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: Price above 200 EMA",
-    "rs_sentiment: RRG quadrant vs benchmark: leading"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 1,
-   "news": [
-    "info: NSE ann 09-Dec: EVENT [financial results:'Financial Results'] Clarification - Financial Results",
-    "SUPPORT: NSE ann 07-Dec: POS [acquisition:'acquire'] Press Release",
-    "48h mein koi material khabar nahi (7 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-10|intraday|STOCK_FUT|ZYDUSLIFE",
-   "date": "2026-12-10",
-   "created": "2026-12-10T11:47:00.832228+05:30",
-   "status": "t2",
-   "triggered": true,
-   "cur_sl": 1238.8,
-   "last_check": "2026-12-10T14:46:48.533135+05:30",
-   "msg_ids": {
-    "-1004291303805": 210
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "BANKNIFTY",
-   "side": "BUY",
-   "score": 93,
-   "tick": 0.05,
-   "ticker": "^NSEBANK",
-   "scale": 1.0,
-   "atr": 75.64299955119648,
-   "entry": 64420.8,
-   "cmp": 64420.8,
-   "sl": 64098.65,
-   "t1": 64742.9,
-   "t2": 65065.0,
-   "risk": 322.10400390625,
-   "step": 100,
-   "expiry": "2026-12-29",
-   "strike": 64400,
-   "opt_type": "CE",
-   "t3": 65387.1,
-   "kind": "intraday",
-   "id": "2026-12-10|intraday|INDEX_OPT|BANKNIFTY",
-   "date": "2026-12-10",
-   "created": "2026-12-10T12:11:15.454635+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 64098.65,
-   "last_check": "2026-12-10T13:16:28.186525+05:30",
-   "msg_ids": {
-    "-1004291303805": 212
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "GAIL",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.01,
-   "ticker": "GAIL.NS",
-   "scale": 1.0,
-   "atr": 0.64,
-   "entry": 201.58,
-   "cmp": 201.58,
-   "sl": 200.29,
-   "t1": 202.96,
-   "t2": 203.64,
-   "risk": 1.2900000000000205,
-   "grade": "A",
-   "setup": "Breakout: Inverse head and shoulders",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: BOS up",
-    "patterns: Inverse head and shoulders confirmed (neckline broken) (level 201.36, target 203.89)",
-    "trend: Price above 200 EMA"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 5,
-   "news": [
-    "[+2] TopNews 44h pehle: GAIL India Share Price Target at Rs 250: ICICI Securities Raise Ta",
-    "[+1] PSU Connect 46h pehle: GAIL India: Performance Update and Ongoing Capacity Expansion ",
-    "[+1] Construction 46h pehle: GAIL Launches AI System to Compare Security Documents"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-10|intraday|STOCK_FUT|GAIL",
-   "date": "2026-12-10",
-   "created": "2026-12-10T13:17:01.807245+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 200.29,
-   "last_check": "2026-12-10T15:02:53.589485+05:30",
-   "msg_ids": {
-    "-1004291303805": 216
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "SENSEX",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^BSESN",
-   "scale": 1.0,
-   "atr": 1101.9782372301997,
-   "entry": 84804.75,
-   "cmp": 83949.7,
-   "sl": 83151.75,
-   "t1": 87284.2,
-   "t2": 89763.65,
-   "risk": 1652.9673558452996,
-   "step": 100,
-   "expiry": "2026-12-17",
-   "strike": 83900,
-   "opt_type": "CE",
-   "t3": 90314.65,
-   "kind": "swing",
-   "id": "2026-12-10|swing|INDEX_OPT|SENSEX",
-   "date": "2026-12-10",
-   "created": "2026-12-10T15:15:27.235456+05:30",
-   "status": "expired",
-   "triggered": false,
-   "cur_sl": 83151.75,
-   "last_check": "2026-12-14T15:16:59.909838+05:30",
-   "msg_ids": {
-    "-1004291303805": 220
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "BHARTIARTL",
-   "side": "BUY",
-   "score": 97.58176568617958,
-   "tick": 0.05,
-   "ticker": "BHARTIARTL.NS",
-   "scale": 1.0,
-   "atr": 45.68076832186074,
-   "entry": 1991.5,
-   "cmp": 1991.5,
-   "sl": 1854.45,
-   "t1": 2037.2,
-   "t2": 2037.2,
-   "risk": 137.04999999999995,
-   "single_target": true,
-   "entry_now": true,
-   "hold_days": 10,
-   "source": "LAB",
-   "setup": "BBLOW",
-   "news_support": 0,
-   "news": [
-    "info: NSE ann 07-Dec: EVENT [financial results:'results', AGM/EGM:'Postal Ballot'] Shareholders meeting",
-    "[-1] PSU Connect 21h pehle: Bharti Airtel to Pay ₹1.44 Lakh DoT Penalty Over Subscriber Ve"
-   ],
-   "kind": "swing",
-   "id": "2026-12-10|swing|STOCK|BHARTIARTL",
-   "date": "2026-12-10",
-   "created": "2026-12-10T15:15:27.235456+05:30",
-   "status": "t2",
-   "triggered": true,
-   "cur_sl": 1854.45,
-   "last_check": "2026-12-15T09:18:30.198036+05:30",
-   "msg_ids": {
-    "-1004291303805": 221
-   }
-  },
-  {
    "segment": "STOCK",
    "name": "LICHSGFIN",
    "side": "BUY",
@@ -733,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -1186,7 +484,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 1995.8,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -1277,7 +575,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -1432,7 +730,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -1488,7 +786,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2960.35,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -1518,7 +816,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2510.5,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 275
    }
@@ -1554,7 +852,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -1590,7 +888,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -1618,7 +916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1650,7 +948,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 62465.1,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 289
    }
@@ -1940,7 +1238,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2137.75,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 304
    }
@@ -1972,7 +1270,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 82079.8,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 305
    }
@@ -2144,10 +1442,10 @@
    "id": "2026-12-18|intraday|COMMODITY|GOLD",
    "date": "2026-12-18",
    "created": "2026-12-18T14:40:23.973911+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 117198.0,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 322
    }
@@ -2175,7 +1473,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -2202,7 +1500,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 235.7,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 325
    }
@@ -2230,7 +1528,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 353.4,
-   "last_check": "2026-12-18T20:14:42.337390+05:30",
+   "last_check": "2026-12-21T09:00:22.283392+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
