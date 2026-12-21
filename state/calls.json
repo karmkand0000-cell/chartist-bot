@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -484,7 +484,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 1995.8,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -575,7 +575,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -730,7 +730,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -786,7 +786,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 3103.0,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -816,7 +816,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2510.5,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 275
    }
@@ -852,7 +852,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -888,7 +888,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -916,7 +916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -948,7 +948,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 62465.1,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 289
    }
@@ -1238,7 +1238,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2137.75,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 304
    }
@@ -1270,7 +1270,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 82079.8,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 305
    }
@@ -1473,7 +1473,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -1500,7 +1500,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 235.7,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 325
    }
@@ -1528,7 +1528,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 353.4,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1560,7 +1560,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25721.85,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 337
    }
@@ -1601,7 +1601,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1231.75,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 338
    }
@@ -1684,7 +1684,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 6272.5,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 340
    }
@@ -1716,13 +1716,113 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 28587.9,
-   "last_check": "2026-12-21T14:34:28.298581+05:30",
+   "last_check": "2026-12-21T15:14:53.425684+05:30",
    "msg_ids": {
     "-1004291303805": 345
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ASHOKLEY",
+   "side": "SELL",
+   "score": 88.6,
+   "tick": 0.01,
+   "ticker": "ASHOKLEY.NS",
+   "scale": 1.0,
+   "atr": 4.037095558066933,
+   "entry": 143.9,
+   "cmp": 144.1,
+   "sl": 149.96,
+   "t1": 134.82,
+   "t2": 125.73,
+   "risk": 6.055643337100399,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-21|swing|STOCK_FUT|ASHOKLEY",
+   "date": "2026-12-21",
+   "created": "2026-12-21T15:15:23.861049+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 149.96,
+   "last_check": "2026-12-21T15:15:23.861049+05:30",
+   "msg_ids": {
+    "-1004291303805": 346
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "INDIANB",
+   "side": "BUY",
+   "score": 76.37853540647417,
+   "tick": 0.05,
+   "ticker": "INDIANB.NS",
+   "scale": 1.0,
+   "atr": 25.47936253720929,
+   "entry": 879.15,
+   "cmp": 879.15,
+   "sl": 802.7,
+   "t1": 904.65,
+   "t2": 904.65,
+   "risk": 76.45002441406245,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 1,
+   "news": [
+    "[+1] PSU Connect 44h pehle: Indian Bank Launches IND UDAY 333-Day Special FD: Check Intere"
+   ],
+   "kind": "swing",
+   "id": "2026-12-21|swing|STOCK|INDIANB",
+   "date": "2026-12-21",
+   "created": "2026-12-21T15:15:23.861049+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 802.7,
+   "last_check": "2026-12-21T15:15:23.861049+05:30",
+   "msg_ids": {
+    "-1004291303805": 347
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "BLUESTARCO",
+   "side": "BUY",
+   "score": 82.3870655692515,
+   "tick": 0.05,
+   "ticker": "BLUESTARCO.NS",
+   "scale": 1.0,
+   "atr": 57.292034916446994,
+   "entry": 1682.3,
+   "cmp": 1682.3,
+   "sl": 1510.4,
+   "t1": 1739.6,
+   "t2": 1739.6,
+   "risk": 171.9000488281249,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-21|swing|STOCK|BLUESTARCO",
+   "date": "2026-12-21",
+   "created": "2026-12-21T15:15:23.861049+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1510.4,
+   "last_check": "2026-12-21T15:15:23.861049+05:30",
+   "msg_ids": {
+    "-1004291303805": 348
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-18"
+  "swing_date": "2026-12-21"
  }
 }
