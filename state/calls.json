@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -276,7 +276,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 1995.8,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -367,7 +367,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -522,7 +522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -578,7 +578,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 3103.0,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -644,7 +644,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -680,7 +680,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -708,7 +708,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1265,7 +1265,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -1320,7 +1320,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1536,7 +1536,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -1572,7 +1572,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -1608,7 +1608,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -1640,7 +1640,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 28283.7,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 358
    }
@@ -1704,7 +1704,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 25450.0,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 361
    }
@@ -1732,7 +1732,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 133069.0,
-   "last_check": "2026-12-22T13:39:37.200215+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 369
    }
@@ -1764,9 +1764,94 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 82723.55,
-   "last_check": "2026-12-22T13:41:07.598423+05:30",
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
    "msg_ids": {
     "-1004291303805": 371
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ZYDUSLIFE",
+   "side": "BUY",
+   "score": 82,
+   "tick": 0.05,
+   "ticker": "ZYDUSLIFE.NS",
+   "scale": 1.0,
+   "atr": 5.54,
+   "entry": 1328.9,
+   "cmp": 1328.9,
+   "sl": 1317.8,
+   "t1": 1341.9,
+   "t2": 1346.65,
+   "risk": 11.100000000000136,
+   "grade": "A",
+   "setup": "Breakout: Double bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: BOS up",
+    "patterns: Double bottom confirmed (neckline broken) (level 1327.10, target 1341.90)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 10,
+   "news": [
+    "info: NSE ann 21-Dec: EVENT [board meeting:'Outcome of Board'] Outcome of Board Meeting",
+    "[+2] Kalkine Indi 28h pehle: Zydus Lifesciences ZYDUSLIFE Acquires Oncology JV Stake",
+    "[+2] Kalkine Medi 28h pehle: Zydus Lifesciences to Acquire Full Ownership of Oncology JV F",
+    "[+2] Business Upt 27h pehle: Zydus Lifesciences acquires Zydus Hospira Oncology for USD 1,"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-22|intraday|STOCK_FUT|ZYDUSLIFE",
+   "date": "2026-12-22",
+   "created": "2026-12-22T14:02:02.118145+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1317.8,
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
+   "msg_ids": {
+    "-1004291303805": 372
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ACUTAAS",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "ACUTAAS.NS",
+   "scale": 1.0,
+   "atr": 26.66,
+   "entry": 4448.5,
+   "cmp": 4448.5,
+   "sl": 4395.15,
+   "t1": 4511.05,
+   "t2": 4590.05,
+   "risk": 53.350000000000364,
+   "grade": "A",
+   "setup": "Breakout: Bull flag",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: BOS up",
+    "patterns: Bull flag breakout up (level 4447.90, target 4622.60)"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-22|intraday|STOCK_FUT|ACUTAAS",
+   "date": "2026-12-22",
+   "created": "2026-12-22T14:02:02.118145+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 4395.15,
+   "last_check": "2026-12-22T14:02:02.118145+05:30",
+   "msg_ids": {
+    "-1004291303805": 373
    }
   }
  ],
