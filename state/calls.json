@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -276,7 +276,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 1995.8,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -367,7 +367,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -522,7 +522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -578,7 +578,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 3103.0,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -644,7 +644,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -680,7 +680,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -708,7 +708,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1265,7 +1265,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -1320,7 +1320,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1536,7 +1536,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -1572,7 +1572,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -1608,7 +1608,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -1877,7 +1877,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -1916,7 +1916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -1953,7 +1953,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1989,7 +1989,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 977.65,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 382
    }
@@ -2031,9 +2031,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1395.75,
-   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "last_check": "2026-12-23T10:01:37.971432+05:30",
    "msg_ids": {
     "-1004291303805": 387
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "ALKEM",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "ALKEM.NS",
+   "scale": 1.0,
+   "atr": 18.88,
+   "entry": 5295.0,
+   "cmp": 5295.0,
+   "sl": 5257.2,
+   "t1": 5343.3,
+   "t2": 5379.0,
+   "risk": 37.80000000000018,
+   "grade": "A",
+   "setup": "Breakout: Triple bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: CHoCH up (downtrend structure broken)",
+    "patterns: Triple bottom confirmed (neckline broken) (level 5288.00, target 5379.00)",
+    "trend: Price above 200 EMA"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (0 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-23|intraday|STOCK_FUT|ALKEM",
+   "date": "2026-12-23",
+   "created": "2026-12-23T10:02:08.428885+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 5257.2,
+   "last_check": "2026-12-23T10:02:08.428885+05:30",
+   "msg_ids": {
+    "-1004291303805": 388
    }
   }
  ],
