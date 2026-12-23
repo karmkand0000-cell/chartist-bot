@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -276,7 +276,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 1995.8,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 255
    }
@@ -367,7 +367,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -522,7 +522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -578,7 +578,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 3103.0,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -644,7 +644,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -680,7 +680,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -708,7 +708,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1265,7 +1265,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -1320,7 +1320,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1536,7 +1536,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -1572,7 +1572,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -1608,7 +1608,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -1877,7 +1877,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -1916,7 +1916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -1953,7 +1953,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1989,9 +1989,51 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 977.65,
-   "last_check": "2026-12-23T09:00:35.852827+05:30",
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
    "msg_ids": {
     "-1004291303805": 382
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "AXISBANK",
+   "side": "BUY",
+   "score": 83,
+   "tick": 0.05,
+   "ticker": "AXISBANK.NS",
+   "scale": 1.0,
+   "atr": 4.91,
+   "entry": 1405.6,
+   "cmp": 1405.6,
+   "sl": 1395.75,
+   "t1": 1415.55,
+   "t2": 1417.8,
+   "risk": 9.849999999999909,
+   "grade": "A",
+   "setup": "Breakout: Double bottom",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: CHoCH up (downtrend structure broken)",
+    "patterns: Double bottom confirmed (neckline broken) (level 1396.70, target 1417.80)",
+    "trend: Resistance line broken"
+   ],
+   "news_support": 8,
+   "news": [
+    "[+1] Dailyhunt 2h pehle: 8th Pay Commission: Salary hikes may begin from October 2027; Axi",
+    "[+1] NDTVP 40h pehle: 8th Pay Commission: Axis Bank Sees Fitment Factor Of 1.83, Payout No",
+    "[+1] NDTVP 26h pehle: 8th Pay Commission: Will Employees Get Arrears On Allowances? Axis B"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-23|intraday|STOCK|AXISBANK",
+   "date": "2026-12-23",
+   "created": "2026-12-23T09:47:06.389139+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1395.75,
+   "last_check": "2026-12-23T09:47:06.389139+05:30",
+   "msg_ids": {
+    "-1004291303805": 387
    }
   }
  ],
