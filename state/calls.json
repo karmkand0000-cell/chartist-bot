@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 518.35,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 222
    }
@@ -367,7 +367,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -522,7 +522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4150.05,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 272
    }
@@ -578,7 +578,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 3103.0,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 274
    }
@@ -644,7 +644,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -680,7 +680,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -708,7 +708,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1265,7 +1265,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -1320,7 +1320,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1536,7 +1536,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -1572,7 +1572,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -1608,7 +1608,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -1877,7 +1877,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -1916,7 +1916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -1953,7 +1953,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1989,7 +1989,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 977.65,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 382
    }
@@ -2241,7 +2241,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 504.75,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -2277,9 +2277,49 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-23T20:15:10.790152+05:30",
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
    "msg_ids": {
     "-1004291303805": 402
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "POWERGRID",
+   "side": "BUY",
+   "score": 83,
+   "tick": 0.05,
+   "ticker": "POWERGRID.NS",
+   "scale": 1.0,
+   "atr": 1.03,
+   "entry": 271.0,
+   "cmp": 269.15,
+   "sl": 268.9,
+   "t1": 274.0,
+   "t2": 278.9,
+   "risk": 2.1000000000000227,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": false,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "momentum: Bullish hidden divergence: price higher low, RSI lower low (uptrend continuation)"
+   ],
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (3 headlines)"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-24|intraday|STOCK|POWERGRID",
+   "date": "2026-12-24",
+   "created": "2026-12-24T09:47:11.565558+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 268.9,
+   "last_check": "2026-12-24T09:47:11.565558+05:30",
+   "msg_ids": {
+    "-1004291303805": 405
    }
   }
  ],
