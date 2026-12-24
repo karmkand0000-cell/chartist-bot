@@ -331,7 +331,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -608,7 +608,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -644,7 +644,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -672,7 +672,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -1229,7 +1229,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -1284,7 +1284,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1500,7 +1500,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -1536,7 +1536,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -1572,7 +1572,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -1841,7 +1841,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -1880,7 +1880,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -1917,7 +1917,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1953,7 +1953,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 977.65,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 382
    }
@@ -2205,7 +2205,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 504.75,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -2241,7 +2241,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -2278,10 +2278,10 @@
    "id": "2026-12-24|intraday|STOCK|POWERGRID",
    "date": "2026-12-24",
    "created": "2026-12-24T09:47:11.565558+05:30",
-   "status": "open",
+   "status": "expired",
    "triggered": false,
    "cur_sl": 268.9,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 405
    }
@@ -2310,16 +2310,128 @@
    "id": "2026-12-24|intraday|INDEX_OPT|BANKNIFTY",
    "date": "2026-12-24",
    "created": "2026-12-24T13:26:05.409053+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 62878.6,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
    "msg_ids": {
     "-1004291303805": 407
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "BHARTIARTL",
+   "side": "BUY",
+   "score": 96.33972979708692,
+   "tick": 0.05,
+   "ticker": "BHARTIARTL.NS",
+   "scale": 1.0,
+   "atr": 43.19933310247088,
+   "entry": 1934.9,
+   "cmp": 1934.9,
+   "sl": 1805.3,
+   "t1": 1978.1,
+   "t2": 1978.1,
+   "risk": 129.60002441406255,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 9,
+   "news": [
+    "[-1] Business Out 3h pehle: Bharti Airtel Share Price Falls 2.46%: Stock Analysis",
+    "[+1] Zee Business 48h pehle: Airtel launches virtual IPTV service in India: Watch live TV ",
+    "[+1] PaidFreeDroi 47h pehle: Airtel Launches Virtual IPTV Service in India Without Set-Top"
+   ],
+   "kind": "swing",
+   "id": "2026-12-24|swing|STOCK|BHARTIARTL",
+   "date": "2026-12-24",
+   "created": "2026-12-24T15:15:01.408092+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1805.3,
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
+   "msg_ids": {
+    "-1004291303805": 412
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "ITC",
+   "side": "BUY",
+   "score": 85.76583128452818,
+   "tick": 0.05,
+   "ticker": "ITC.NS",
+   "scale": 1.0,
+   "atr": 6.215855817352194,
+   "entry": 295.7,
+   "cmp": 295.7,
+   "sl": 277.05,
+   "t1": 301.9,
+   "t2": 301.9,
+   "risk": 18.65001220703124,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 2,
+   "news": [
+    "[+2] Business Tod 3h pehle: ITC shares down 25% YTD: Will market share gains lift stock in",
+    "[-2] TaxCorp AI 42h pehle: Bail Granted to Sourabh Agrawal in GST Fraud Case Involving All",
+    "[-2] TaxGuru 31h pehle: BCAS Seeks 11 GST Reforms on ITC, Appeals, ISD, SCN and Registrati"
+   ],
+   "kind": "swing",
+   "id": "2026-12-24|swing|STOCK|ITC",
+   "date": "2026-12-24",
+   "created": "2026-12-24T15:15:01.408092+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 277.05,
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
+   "msg_ids": {
+    "-1004291303805": 413
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "SOLARINDS",
+   "side": "BUY",
+   "score": 97.78273450880293,
+   "tick": 0.05,
+   "ticker": "SOLARINDS.NS",
+   "scale": 1.0,
+   "atr": 545.475825614777,
+   "entry": 19395.0,
+   "cmp": 19395.0,
+   "sl": 17758.55,
+   "t1": 19940.5,
+   "t2": 19940.5,
+   "risk": 1636.4500000000007,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "[-1] Univest 35h pehle: Solar Industries India Share Price Today: Price Fall Review"
+   ],
+   "kind": "swing",
+   "id": "2026-12-24|swing|STOCK|SOLARINDS",
+   "date": "2026-12-24",
+   "created": "2026-12-24T15:15:01.408092+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 17758.55,
+   "last_check": "2026-12-24T15:15:01.408092+05:30",
+   "msg_ids": {
+    "-1004291303805": 414
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-23"
+  "swing_date": "2026-12-24"
  }
 }
