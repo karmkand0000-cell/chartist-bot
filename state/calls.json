@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -67,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -103,7 +103,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -306,7 +306,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -361,7 +361,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -577,7 +577,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -613,7 +613,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -649,7 +649,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -918,7 +918,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -957,7 +957,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -994,7 +994,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1282,7 +1282,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1318,7 +1318,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1428,7 +1428,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1466,7 +1466,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1502,7 +1502,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1576,7 +1576,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 994.75,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 421
    }
@@ -1617,7 +1617,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 909.2,
-   "last_check": "2026-12-28T15:00:52.757523+05:30",
+   "last_check": "2026-12-28T15:14:57.987612+05:30",
    "msg_ids": {
     "-1004291303805": 422
    }
@@ -1662,9 +1662,147 @@
    "msg_ids": {
     "-1004291303805": 423
    }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SAIL",
+   "side": "SELL",
+   "score": 88.3,
+   "tick": 0.01,
+   "ticker": "SAIL.NS",
+   "scale": 1.0,
+   "atr": 4.128598981655363,
+   "entry": 148.0,
+   "cmp": 149.36,
+   "sl": 154.2,
+   "t1": 138.71,
+   "t2": 129.42,
+   "risk": 6.192898472483045,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-28|swing|STOCK_FUT|SAIL",
+   "date": "2026-12-28",
+   "created": "2026-12-28T15:15:28.329336+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 154.2,
+   "last_check": "2026-12-28T15:15:28.329336+05:30",
+   "msg_ids": {
+    "-1004291303805": 428
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "NAUKRI",
+   "side": "BUY",
+   "score": 99.75207638321558,
+   "tick": 0.05,
+   "ticker": "NAUKRI.NS",
+   "scale": 1.0,
+   "atr": 36.95275266721399,
+   "entry": 1144.6,
+   "cmp": 1144.6,
+   "sl": 1033.7,
+   "t1": 1181.55,
+   "t2": 1181.55,
+   "risk": 110.89997558593745,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 1,
+   "news": [
+    "[-1] ET 5h pehle: Info Edge shares fall 3% as Trump's offshoring review risks India's $100",
+    "[-1] Kotak Neo 3h pehle: Info Edge Shares Fall over 3% After Trump Orders Review of US Job",
+    "[+1] scanx.trade 41h pehle: Info Edge Q4 Net Profit Rises to ₹5.7B; Dividend Recommended"
+   ],
+   "kind": "swing",
+   "id": "2026-12-28|swing|STOCK|NAUKRI",
+   "date": "2026-12-28",
+   "created": "2026-12-28T15:15:28.329336+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1033.7,
+   "last_check": "2026-12-28T15:15:28.329336+05:30",
+   "msg_ids": {
+    "-1004291303805": 429
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "CDSL",
+   "side": "BUY",
+   "score": 99.28702373499718,
+   "tick": 0.05,
+   "ticker": "CDSL.NS",
+   "scale": 1.0,
+   "atr": 37.82171974284612,
+   "entry": 1334.1,
+   "cmp": 1334.1,
+   "sl": 1220.6,
+   "t1": 1371.9,
+   "t2": 1371.9,
+   "risk": 113.49997558593759,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 1,
+   "news": [
+    "[+1] Business Upt 4h pehle: CDSL Launches Extended eCAS to Give Investors a Consolidated V"
+   ],
+   "kind": "swing",
+   "id": "2026-12-28|swing|STOCK|CDSL",
+   "date": "2026-12-28",
+   "created": "2026-12-28T15:15:28.329336+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1220.6,
+   "last_check": "2026-12-28T15:15:28.329336+05:30",
+   "msg_ids": {
+    "-1004291303805": 430
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "MCX",
+   "side": "BUY",
+   "score": 97.29572031256055,
+   "tick": 0.05,
+   "ticker": "MCX.NS",
+   "scale": 1.0,
+   "atr": 129.74639729270353,
+   "entry": 3825.9,
+   "cmp": 3825.9,
+   "sl": 3436.65,
+   "t1": 3955.65,
+   "t2": 3955.65,
+   "risk": 389.2499023437499,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (2 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-28|swing|STOCK|MCX",
+   "date": "2026-12-28",
+   "created": "2026-12-28T15:15:28.329336+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 3436.65,
+   "last_check": "2026-12-28T15:15:28.329336+05:30",
+   "msg_ids": {
+    "-1004291303805": 431
+   }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-24"
+  "swing_date": "2026-12-28"
  }
 }
