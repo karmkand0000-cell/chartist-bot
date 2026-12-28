@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -67,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -103,7 +103,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -131,7 +131,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 288
    }
@@ -334,7 +334,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -389,7 +389,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -605,7 +605,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -641,7 +641,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -677,7 +677,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -946,7 +946,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -985,7 +985,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -1022,7 +1022,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1310,7 +1310,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 504.75,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1346,7 +1346,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1456,7 +1456,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1494,7 +1494,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1530,7 +1530,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-28T13:00:31.049875+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1604,7 +1604,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 988.85,
-   "last_check": "2026-12-28T13:02:01.878140+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 421
    }
@@ -1645,9 +1645,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 909.2,
-   "last_check": "2026-12-28T13:02:01.878140+05:30",
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
    "msg_ids": {
     "-1004291303805": 422
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "BHEL",
+   "side": "BUY",
+   "score": 80,
+   "tick": 0.05,
+   "ticker": "BHEL.NS",
+   "scale": 1.0,
+   "atr": 2.07,
+   "entry": 453.15,
+   "cmp": 453.15,
+   "sl": 450.75,
+   "t1": 457.6,
+   "t2": 459.9,
+   "risk": 2.3999999999999773,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "rs_sentiment: RRG quadrant vs benchmark: leading"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 1,
+   "news": [
+    "[+2] scanx.trade 22h pehle: BHEL wins Rs 21,000 Cr order from MUNPL for Meja STPP"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-28|intraday|STOCK_FUT|BHEL",
+   "date": "2026-12-28",
+   "created": "2026-12-28T13:17:18.328579+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 450.75,
+   "last_check": "2026-12-28T13:17:18.328579+05:30",
+   "msg_ids": {
+    "-1004291303805": 423
    }
   }
  ],
