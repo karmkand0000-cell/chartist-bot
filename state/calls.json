@@ -31,250 +31,9 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 258
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "BANKNIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^NSEBANK",
-   "scale": 1.0,
-   "atr": 96.44608553048705,
-   "entry": 64610.6,
-   "cmp": 64610.6,
-   "sl": 64174.05,
-   "t1": 65047.15,
-   "t2": 65483.7,
-   "risk": 436.5469523030479,
-   "step": 100,
-   "expiry": "2026-12-29",
-   "strike": 64600,
-   "opt_type": "CE",
-   "t3": 65920.25,
-   "kind": "intraday",
-   "id": "2026-12-15|intraday|INDEX_OPT|BANKNIFTY",
-   "date": "2026-12-15",
-   "created": "2026-12-15T09:46:07.620592+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 64174.05,
-   "last_check": "2026-12-15T10:30:38.377867+05:30",
-   "msg_ids": {
-    "-1004291303805": 265
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "FINNIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "NIFTY_FIN_SERVICE.NS",
-   "scale": 1.0,
-   "atr": 60.365029274624774,
-   "entry": 28989.15,
-   "cmp": 28989.15,
-   "sl": 28834.0,
-   "t1": 29144.3,
-   "t2": 29299.4,
-   "risk": 155.1361123024617,
-   "step": 50,
-   "expiry": "2026-12-29",
-   "strike": 29000,
-   "opt_type": "CE",
-   "t3": 29454.55,
-   "kind": "intraday",
-   "id": "2026-12-15|intraday|INDEX_OPT|FINNIFTY",
-   "date": "2026-12-15",
-   "created": "2026-12-15T09:47:12.376652+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 28834.0,
-   "last_check": "2026-12-15T10:33:02.283891+05:30",
-   "msg_ids": {
-    "-1004291303805": 266
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "NIFTY",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "^NSEI",
-   "scale": 1.0,
-   "atr": 25.308039292997083,
-   "entry": 25995.75,
-   "cmp": 25995.75,
-   "sl": 25865.75,
-   "t1": 26125.75,
-   "t2": 26255.7,
-   "risk": 129.97875,
-   "step": 50,
-   "expiry": "2026-12-22",
-   "strike": 26000,
-   "opt_type": "CE",
-   "t3": 26385.7,
-   "kind": "intraday",
-   "id": "2026-12-15|intraday|INDEX_OPT|NIFTY",
-   "date": "2026-12-15",
-   "created": "2026-12-15T13:21:14.621134+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 25865.75,
-   "last_check": "2026-12-15T15:17:19.775978+05:30",
-   "msg_ids": {
-    "-1004291303805": 269
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "SENSEX",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "^BSESN",
-   "scale": 1.0,
-   "atr": 75.45117848497799,
-   "entry": 84713.9,
-   "cmp": 84713.9,
-   "sl": 84290.3,
-   "t1": 85137.45,
-   "t2": 85561.05,
-   "risk": 423.5694921875,
-   "step": 100,
-   "expiry": "2026-12-17",
-   "strike": 84700,
-   "opt_type": "CE",
-   "t3": 85984.6,
-   "kind": "intraday",
-   "id": "2026-12-15|intraday|INDEX_OPT|SENSEX",
-   "date": "2026-12-15",
-   "created": "2026-12-15T13:31:21.116625+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 84290.3,
-   "last_check": "2026-12-15T15:17:19.775978+05:30",
-   "msg_ids": {
-    "-1004291303805": 270
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "LT",
-   "side": "BUY",
-   "score": 96.4,
-   "tick": 0.05,
-   "ticker": "LT.NS",
-   "scale": 1.0,
-   "atr": 71.26942603597283,
-   "entry": 4257.0,
-   "cmp": 4248.0,
-   "sl": 4150.05,
-   "t1": 4417.35,
-   "t2": 4577.7,
-   "risk": 106.90413905395924,
-   "kind": "swing",
-   "id": "2026-12-15|swing|STOCK|LT",
-   "date": "2026-12-15",
-   "created": "2026-12-15T15:15:21.029582+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 4150.05,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
-   "msg_ids": {
-    "-1004291303805": 272
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "COROMANDEL",
-   "side": "BUY",
-   "score": 95,
-   "tick": 0.05,
-   "ticker": "COROMANDEL.NS",
-   "scale": 1.0,
-   "atr": 59.86486148059855,
-   "entry": 2124.0,
-   "cmp": 2103.9,
-   "sl": 2034.2,
-   "t1": 2258.7,
-   "t2": 2393.4,
-   "risk": 89.79729222089782,
-   "expiry": "2026-12-29",
-   "kind": "swing",
-   "id": "2026-12-15|swing|STOCK_FUT|COROMANDEL",
-   "date": "2026-12-15",
-   "created": "2026-12-15T15:15:21.029582+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 2034.2,
-   "last_check": "2026-12-16T11:36:29.489098+05:30",
-   "msg_ids": {
-    "-1004291303805": 273
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "GLENMARK",
-   "side": "BUY",
-   "score": 92.4,
-   "tick": 0.05,
-   "ticker": "GLENMARK.NS",
-   "scale": 1.0,
-   "atr": 95.07897323820937,
-   "entry": 3103.0,
-   "cmp": 3090.0,
-   "sl": 2960.35,
-   "t1": 3316.95,
-   "t2": 3530.85,
-   "risk": 142.61845985731406,
-   "expiry": "2026-12-29",
-   "kind": "swing",
-   "id": "2026-12-15|swing|STOCK_FUT|GLENMARK",
-   "date": "2026-12-15",
-   "created": "2026-12-15T15:15:21.029582+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 3103.0,
-   "last_check": "2026-12-24T15:00:53.922496+05:30",
-   "msg_ids": {
-    "-1004291303805": 274
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "ASIANPAINT",
-   "side": "BUY",
-   "score": 83,
-   "grade": "A",
-   "source": "TCM",
-   "hold_days": 15,
-   "hold_hit": 31,
-   "tick": 0.05,
-   "ticker": "ASIANPAINT.NS",
-   "scale": 1.0,
-   "entry": 2623.8,
-   "cmp": 2623.8,
-   "sl": 2510.5,
-   "t1": 2745.65,
-   "t2": 2858.95,
-   "risk": 113.28999999999996,
-   "kind": "swing",
-   "id": "2026-12-15|swing|STOCK|ASIANPAINT|tcm",
-   "date": "2026-12-15",
-   "created": "2026-12-15T15:15:21.029582+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 2510.5,
-   "last_check": "2026-12-22T10:24:18.776373+05:30",
-   "msg_ids": {
-    "-1004291303805": 275
    }
   },
   {
@@ -308,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -344,7 +103,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -372,363 +131,9 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4700.9,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 288
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "BANKNIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^NSEBANK",
-   "scale": 1.0,
-   "atr": 1029.2171394960421,
-   "entry": 64008.95,
-   "cmp": 63272.95,
-   "sl": 62465.1,
-   "t1": 66324.7,
-   "t2": 68640.45,
-   "risk": 1543.825709244063,
-   "step": 100,
-   "expiry": "2026-12-29",
-   "strike": 63300,
-   "opt_type": "CE",
-   "t3": 70956.15,
-   "kind": "swing",
-   "id": "2026-12-16|swing|INDEX_OPT|BANKNIFTY",
-   "date": "2026-12-16",
-   "created": "2026-12-16T15:15:20.643741+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 62465.1,
-   "last_check": "2026-12-22T09:42:58.411735+05:30",
-   "msg_ids": {
-    "-1004291303805": 289
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "SBIN",
-   "side": "BUY",
-   "score": 96.76560507766537,
-   "tick": 0.05,
-   "ticker": "SBIN.NS",
-   "scale": 1.0,
-   "atr": 24.427108113963808,
-   "entry": 1076.6,
-   "cmp": 1076.6,
-   "sl": 1003.3,
-   "t1": 1101.05,
-   "t2": 1101.05,
-   "risk": 73.29997558593755,
-   "single_target": true,
-   "entry_now": true,
-   "hold_days": 10,
-   "source": "LAB",
-   "setup": "BBLOW",
-   "news_support": 1,
-   "news": [
-    "[+1] TradingView 29h pehle: Vodafone Idea shares jump 3%, snap 5-day losing streak on SBI "
-   ],
-   "kind": "swing",
-   "id": "2026-12-16|swing|STOCK|SBIN",
-   "date": "2026-12-16",
-   "created": "2026-12-16T15:15:20.643741+05:30",
-   "status": "t2",
-   "triggered": true,
-   "cur_sl": 1003.3,
-   "last_check": "2026-12-18T11:25:41.626719+05:30",
-   "msg_ids": {
-    "-1004291303805": 290
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "NIFTY",
-   "side": "SELL",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^NSEI",
-   "scale": 1.0,
-   "atr": 37.78705068960329,
-   "entry": 25542.1,
-   "cmp": 25542.1,
-   "sl": 25681.4,
-   "t1": 25402.8,
-   "t2": 25263.55,
-   "risk": 139.27870506895852,
-   "step": 50,
-   "expiry": "2026-12-22",
-   "strike": 25550,
-   "opt_type": "PE",
-   "t3": 25124.25,
-   "kind": "intraday",
-   "id": "2026-12-17|intraday|INDEX_OPT|NIFTY",
-   "date": "2026-12-17",
-   "created": "2026-12-17T09:41:27.627176+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 25681.4,
-   "last_check": "2026-12-17T15:17:19.918928+05:30",
-   "msg_ids": {
-    "-1004291303805": 295
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "FINNIFTY",
-   "side": "SELL",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "NIFTY_FIN_SERVICE.NS",
-   "scale": 1.0,
-   "atr": 52.85557517087774,
-   "entry": 28413.75,
-   "cmp": 28413.75,
-   "sl": 28586.7,
-   "t1": 28240.8,
-   "t2": 28067.9,
-   "risk": 172.935948142087,
-   "step": 50,
-   "expiry": "2026-12-29",
-   "strike": 28400,
-   "opt_type": "PE",
-   "t3": 27894.95,
-   "kind": "intraday",
-   "id": "2026-12-17|intraday|INDEX_OPT|FINNIFTY",
-   "date": "2026-12-17",
-   "created": "2026-12-17T09:56:20.814732+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 28586.7,
-   "last_check": "2026-12-17T12:10:39.847940+05:30",
-   "msg_ids": {
-    "-1004291303805": 296
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "BHARTIARTL",
-   "side": "BUY",
-   "score": 84,
-   "tick": 0.05,
-   "ticker": "BHARTIARTL.NS",
-   "scale": 1.0,
-   "atr": 6.71,
-   "entry": 2026.1,
-   "cmp": 2026.1,
-   "sl": 2012.65,
-   "t1": 2040.15,
-   "t2": 2045.5,
-   "risk": 13.449999999999818,
-   "grade": "A",
-   "setup": "Breakout: Triple bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: BOS up",
-    "patterns: Triple bottom confirmed (neckline broken) (level 2022.00, target 2045.50)",
-    "trend: Price above 200 EMA"
-   ],
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (15 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-17|intraday|STOCK|BHARTIARTL",
-   "date": "2026-12-17",
-   "created": "2026-12-17T11:47:12.184756+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 2012.65,
-   "last_check": "2026-12-17T15:17:19.918928+05:30",
-   "msg_ids": {
-    "-1004291303805": 297
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "DRREDDY",
-   "side": "BUY",
-   "score": 84,
-   "tick": 0.05,
-   "ticker": "DRREDDY.NS",
-   "scale": 1.0,
-   "atr": 6.38,
-   "entry": 1390.0,
-   "cmp": 1390.0,
-   "sl": 1378.85,
-   "t1": 1402.2,
-   "t2": 1406.2,
-   "risk": 11.150000000000091,
-   "grade": "A",
-   "setup": "Breakout: Inverse head and shoulders",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: BOS up",
-    "patterns: Inverse head and shoulders confirmed (neckline broken) (level 1380.54, target 1402.18)"
-   ],
-   "news_support": 0,
-   "news": [
-    "[-1] Medical Dial 47h pehle: Dr Reddy's Labs Faces Rs 12.11 Lakh GST Penalty Over RCM, ITC"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-17|intraday|STOCK|DRREDDY",
-   "date": "2026-12-17",
-   "created": "2026-12-17T12:47:20.556368+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 1378.85,
-   "last_check": "2026-12-17T15:17:19.918928+05:30",
-   "msg_ids": {
-    "-1004291303805": 300
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "FORTIS",
-   "side": "BUY",
-   "score": 83,
-   "tick": 0.05,
-   "ticker": "FORTIS.NS",
-   "scale": 1.0,
-   "atr": 3.69,
-   "entry": 899.5,
-   "cmp": 899.5,
-   "sl": 892.1,
-   "t1": 908.2,
-   "t2": 914.2,
-   "risk": 7.399999999999977,
-   "grade": "A",
-   "setup": "Breakout: Triple bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: BOS up",
-    "patterns: Triple bottom confirmed (neckline broken) (level 895.70, target 914.20)"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (2 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-17|intraday|STOCK_FUT|FORTIS",
-   "date": "2026-12-17",
-   "created": "2026-12-17T13:02:29.790159+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 892.1,
-   "last_check": "2026-12-17T15:17:19.918928+05:30",
-   "msg_ids": {
-    "-1004291303805": 301
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "DIVISLAB",
-   "side": "BUY",
-   "score": 84,
-   "tick": 0.05,
-   "ticker": "DIVISLAB.NS",
-   "scale": 1.0,
-   "atr": 51.07,
-   "entry": 12705.0,
-   "cmp": 12705.0,
-   "sl": 12620.8,
-   "t1": 12803.0,
-   "t2": 12812.45,
-   "risk": 84.20000000000073,
-   "grade": "A",
-   "setup": "Breakout: Triple bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: BOS up",
-    "patterns: Triple bottom confirmed (neckline broken) (level 12654.00, target 12803.00)",
-    "trend: Price above 200 EMA"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (1 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-17|intraday|STOCK_FUT|DIVISLAB",
-   "date": "2026-12-17",
-   "created": "2026-12-17T14:02:03.232003+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 12620.8,
-   "last_check": "2026-12-17T15:17:19.918928+05:30",
-   "msg_ids": {
-    "-1004291303805": 302
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "LUPIN",
-   "side": "BUY",
-   "score": 97.1,
-   "tick": 0.05,
-   "ticker": "LUPIN.NS",
-   "scale": 1.0,
-   "atr": 46.803829193210014,
-   "entry": 2208.0,
-   "cmp": 2205.5,
-   "sl": 2137.75,
-   "t1": 2313.3,
-   "t2": 2418.6,
-   "risk": 70.20574378981502,
-   "expiry": "2026-12-29",
-   "kind": "swing",
-   "id": "2026-12-17|swing|STOCK_FUT|LUPIN",
-   "date": "2026-12-17",
-   "created": "2026-12-17T15:15:25.387325+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 2137.75,
-   "last_check": "2026-12-22T12:44:02.711997+05:30",
-   "msg_ids": {
-    "-1004291303805": 304
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "SENSEX",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^BSESN",
-   "scale": 1.0,
-   "atr": 1055.2673120160475,
-   "entry": 83662.7,
-   "cmp": 83457.85,
-   "sl": 82079.8,
-   "t1": 86037.05,
-   "t2": 88411.4,
-   "risk": 1582.9009680240713,
-   "step": 100,
-   "expiry": "2026-12-24",
-   "strike": 83500,
-   "opt_type": "CE",
-   "t3": 88939.05,
-   "kind": "swing",
-   "id": "2026-12-17|swing|INDEX_OPT|SENSEX",
-   "date": "2026-12-17",
-   "created": "2026-12-17T15:15:25.387325+05:30",
-   "status": "expired",
-   "triggered": false,
-   "cur_sl": 82079.8,
-   "last_check": "2026-12-21T15:16:54.159434+05:30",
-   "msg_ids": {
-    "-1004291303805": 305
    }
   },
   {
@@ -929,7 +334,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -984,7 +389,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -1200,7 +605,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -1236,7 +641,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -1272,7 +677,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -1541,7 +946,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -1580,7 +985,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -1617,7 +1022,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1650,10 +1055,10 @@
    "id": "2026-12-22|swing|STOCK|PNBHOUSING",
    "date": "2026-12-22",
    "created": "2026-12-22T15:15:06.146475+05:30",
-   "status": "open",
+   "status": "t2",
    "triggered": true,
    "cur_sl": 977.65,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 382
    }
@@ -1905,7 +1310,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 504.75,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1941,7 +1346,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -2051,7 +1456,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -2089,7 +1494,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -2125,7 +1530,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-25T20:15:53.900510+05:30",
+   "last_check": "2026-12-28T10:36:44.346053+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
