@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -67,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -103,184 +103,9 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 277
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "FINNIFTY",
-   "side": "BUY",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "NIFTY_FIN_SERVICE.NS",
-   "scale": 1.0,
-   "atr": 45.03284781619925,
-   "entry": 28584.5,
-   "cmp": 28584.5,
-   "sl": 28441.55,
-   "t1": 28727.4,
-   "t2": 28870.35,
-   "risk": 142.9225,
-   "step": 50,
-   "expiry": "2026-12-29",
-   "strike": 28600,
-   "opt_type": "CE",
-   "t3": 29013.25,
-   "kind": "intraday",
-   "id": "2026-12-18|intraday|INDEX_OPT|FINNIFTY",
-   "date": "2026-12-18",
-   "created": "2026-12-18T10:16:04.248505+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 28584.5,
-   "last_check": "2026-12-18T15:17:21.394778+05:30",
-   "msg_ids": {
-    "-1004291303805": 314
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "NIFTY",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "^NSEI",
-   "scale": 1.0,
-   "atr": 31.3312104283121,
-   "entry": 25729.55,
-   "cmp": 25729.55,
-   "sl": 25600.9,
-   "t1": 25858.2,
-   "t2": 25986.85,
-   "risk": 128.64775390625,
-   "step": 50,
-   "expiry": "2026-12-22",
-   "strike": 25750,
-   "opt_type": "CE",
-   "t3": 26115.5,
-   "kind": "intraday",
-   "id": "2026-12-18|intraday|INDEX_OPT|NIFTY",
-   "date": "2026-12-18",
-   "created": "2026-12-18T10:51:22.281880+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 25600.9,
-   "last_check": "2026-12-18T15:17:21.394778+05:30",
-   "msg_ids": {
-    "-1004291303805": 315
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "BAJAJFINSV",
-   "side": "BUY",
-   "score": 80,
-   "tick": 0.05,
-   "ticker": "BAJAJFINSV.NS",
-   "scale": 1.0,
-   "atr": 6.28,
-   "entry": 1860.5,
-   "cmp": 1860.5,
-   "sl": 1847.9,
-   "t1": 1875.4,
-   "t2": 1875.45,
-   "risk": 12.599999999999909,
-   "grade": "A",
-   "setup": "Breakout: Double bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: CHoCH up (downtrend structure broken)",
-    "patterns: Double bottom confirmed (neckline broken) (level 1859.20, target 1875.40)",
-    "trend: Price above 200 EMA"
-   ],
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (8 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-18|intraday|STOCK|BAJAJFINSV",
-   "date": "2026-12-18",
-   "created": "2026-12-18T11:02:00.934061+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 1847.9,
-   "last_check": "2026-12-18T15:17:21.394778+05:30",
-   "msg_ids": {
-    "-1004291303805": 316
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "GRASIM",
-   "side": "BUY",
-   "score": 83,
-   "tick": 0.05,
-   "ticker": "GRASIM.NS",
-   "scale": 1.0,
-   "atr": 12.19,
-   "entry": 3136.5,
-   "cmp": 3136.5,
-   "sl": 3118.3,
-   "t1": 3162.5,
-   "t2": 3172.15,
-   "risk": 18.199999999999818,
-   "grade": "A",
-   "setup": "Breakout: Double bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: BOS up",
-    "patterns: Double bottom confirmed (neckline broken) (level 3132.20, target 3186.40)",
-    "trend: Price above 200 EMA"
-   ],
-   "news_support": 5,
-   "news": [
-    "SUPPORT: NSE ann 16-Dec: POS [acquisition:'Acquisition'] Acquisition",
-    "[+2] Business Upt 40h pehle: Grasim Industries acquires stake worth ₹599,99,99,991 in Adit",
-    "[+2] Rediff Money+1 37h pehle: Grasim Industries Acquires Land in Odisha for Chemicals Pro",
-    "[+1] CNBC18+1 39h pehle: Grasim Industries signs MoU with Tata Steel SEZ for 50-acre land "
-   ],
-   "kind": "intraday",
-   "id": "2026-12-18|intraday|STOCK|GRASIM",
-   "date": "2026-12-18",
-   "created": "2026-12-18T11:47:24.159545+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 3136.5,
-   "last_check": "2026-12-18T15:17:21.394778+05:30",
-   "msg_ids": {
-    "-1004291303805": 319
-   }
-  },
-  {
-   "segment": "COMMODITY",
-   "name": "GOLD",
-   "side": "SELL",
-   "score": 88.3,
-   "tick": 1.0,
-   "ticker": "GC=F",
-   "scale": 31.502655248586628,
-   "atr": 188.8323045129167,
-   "entry": 116037.0,
-   "cmp": 116037.0,
-   "sl": 117198.0,
-   "t1": 114296.0,
-   "t2": 112556.0,
-   "risk": 1160.368772662128,
-   "unit": "₹/10g",
-   "kind": "intraday",
-   "id": "2026-12-18|intraday|COMMODITY|GOLD",
-   "date": "2026-12-18",
-   "created": "2026-12-18T14:40:23.973911+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 117198.0,
-   "last_check": "2026-12-21T09:00:22.283392+05:30",
-   "msg_ids": {
-    "-1004291303805": 322
    }
   },
   {
@@ -306,36 +131,9 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 324
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "GROWW",
-   "side": "BUY",
-   "score": 95.4,
-   "tick": 0.01,
-   "ticker": "GROWW.NS",
-   "scale": 1.0,
-   "atr": 7.461313331512163,
-   "entry": 246.9,
-   "cmp": 246.37,
-   "sl": 235.7,
-   "t1": 263.69,
-   "t2": 280.48,
-   "risk": 11.191969997268245,
-   "kind": "swing",
-   "id": "2026-12-18|swing|STOCK|GROWW",
-   "date": "2026-12-18",
-   "created": "2026-12-18T15:15:26.546332+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 235.7,
-   "last_check": "2026-12-22T09:34:54.061808+05:30",
-   "msg_ids": {
-    "-1004291303805": 325
    }
   },
   {
@@ -361,7 +159,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -577,7 +375,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -613,7 +411,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -649,7 +447,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -918,7 +716,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -957,7 +755,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -994,7 +792,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1282,7 +1080,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1318,7 +1116,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1428,7 +1226,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1466,7 +1264,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1502,7 +1300,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1686,7 +1484,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 154.2,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 428
    }
@@ -1724,7 +1522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1033.7,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 429
    }
@@ -1760,7 +1558,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1220.6,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 430
    }
@@ -1796,9 +1594,41 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3436.65,
-   "last_check": "2026-12-28T20:16:04.384375+05:30",
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
    "msg_ids": {
     "-1004291303805": 431
+   }
+  },
+  {
+   "segment": "INDEX_OPT",
+   "name": "FINNIFTY",
+   "side": "BUY",
+   "score": 93,
+   "tick": 0.05,
+   "ticker": "NIFTY_FIN_SERVICE.NS",
+   "scale": 1.0,
+   "atr": 35.09669136696175,
+   "entry": 28452.15,
+   "cmp": 28452.15,
+   "sl": 28309.85,
+   "t1": 28594.4,
+   "t2": 28736.65,
+   "risk": 142.260751953125,
+   "step": 50,
+   "expiry": "2027-01-26",
+   "strike": 28450,
+   "opt_type": "CE",
+   "t3": 28878.95,
+   "kind": "intraday",
+   "id": "2026-12-29|intraday|INDEX_OPT|FINNIFTY",
+   "date": "2026-12-29",
+   "created": "2026-12-29T09:41:08.080994+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 28309.85,
+   "last_check": "2026-12-29T09:41:08.080994+05:30",
+   "msg_ids": {
+    "-1004291303805": 436
    }
   }
  ],
