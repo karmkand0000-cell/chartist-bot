@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 182.58,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 258
    }
@@ -67,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -103,7 +103,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -131,7 +131,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -159,7 +159,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -375,7 +375,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 149.96,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -411,7 +411,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -447,7 +447,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -716,7 +716,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -755,7 +755,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -792,7 +792,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1080,7 +1080,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1116,7 +1116,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1226,7 +1226,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1264,7 +1264,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1300,7 +1300,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1484,7 +1484,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 154.2,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 428
    }
@@ -1522,7 +1522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1033.7,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 429
    }
@@ -1558,7 +1558,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1220.6,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 430
    }
@@ -1594,7 +1594,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3436.65,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 431
    }
@@ -1690,7 +1690,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 25398.85,
-   "last_check": "2026-12-29T11:49:58.993583+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 439
    }
@@ -1722,9 +1722,50 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 82620.0,
-   "last_check": "2026-12-29T11:51:29.673941+05:30",
+   "last_check": "2026-12-29T12:45:29.503362+05:30",
    "msg_ids": {
     "-1004291303805": 441
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "TVSMOTOR",
+   "side": "BUY",
+   "score": 82,
+   "tick": 0.05,
+   "ticker": "TVSMOTOR.NS",
+   "scale": 1.0,
+   "atr": 15.35,
+   "entry": 4295.4,
+   "cmp": 4295.4,
+   "sl": 4264.7,
+   "t1": 4347.95,
+   "t2": 4446.8,
+   "risk": 30.699999999999818,
+   "grade": "A",
+   "setup": "Trend pullback",
+   "entry_now": true,
+   "engine": "v2",
+   "why": [
+    "trend: Dow structure: higher highs and higher lows",
+    "trend: Price above 200 EMA",
+    "rs_sentiment: RRG quadrant vs benchmark: leading"
+   ],
+   "expiry": "2026-12-29",
+   "news_support": 1,
+   "news": [
+    "[+2] Business Upt 21h pehle: TVS Motor Company to acquire 4.90% stake in Jana Small Financ"
+   ],
+   "kind": "intraday",
+   "id": "2026-12-29|intraday|STOCK_FUT|TVSMOTOR",
+   "date": "2026-12-29",
+   "created": "2026-12-29T12:47:00.175440+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 4264.7,
+   "last_check": "2026-12-29T12:47:00.175440+05:30",
+   "msg_ids": {
+    "-1004291303805": 443
    }
   }
  ],
