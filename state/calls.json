@@ -31,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1711.55,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 276
    }
@@ -67,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3996.25,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 277
    }
@@ -95,7 +95,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4117.5,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 324
    }
@@ -123,7 +123,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 339.1,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 326
    }
@@ -339,7 +339,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 143.9,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -375,7 +375,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -411,7 +411,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -680,7 +680,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 2720.65,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 379
    }
@@ -719,7 +719,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -756,7 +756,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 369.0,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 381
    }
@@ -1044,7 +1044,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1080,7 +1080,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1190,7 +1190,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1228,7 +1228,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1264,7 +1264,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1448,7 +1448,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 154.2,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 428
    }
@@ -1486,7 +1486,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1033.7,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 429
    }
@@ -1522,7 +1522,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1220.6,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 430
    }
@@ -1558,7 +1558,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3436.65,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 431
    }
@@ -1651,10 +1651,10 @@
    "id": "2026-12-29|intraday|INDEX_OPT|NIFTY",
    "date": "2026-12-29",
    "created": "2026-12-29T11:36:19.325189+05:30",
-   "status": "t1",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 25272.45,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 439
    }
@@ -1683,10 +1683,10 @@
    "id": "2026-12-29|intraday|INDEX_OPT|SENSEX",
    "date": "2026-12-29",
    "created": "2026-12-29T11:51:29.673941+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 82620.0,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 441
    }
@@ -1724,16 +1724,82 @@
    "id": "2026-12-29|intraday|STOCK_FUT|TVSMOTOR",
    "date": "2026-12-29",
    "created": "2026-12-29T12:47:00.175440+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 4264.7,
-   "last_check": "2026-12-29T15:01:10.208824+05:30",
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
    "msg_ids": {
     "-1004291303805": 443
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "BANDHANBNK",
+   "side": "SELL",
+   "score": 100,
+   "tick": 0.01,
+   "ticker": "BANDHANBNK.NS",
+   "scale": 1.0,
+   "atr": 4.9216388086991945,
+   "entry": 143.16,
+   "cmp": 144.88,
+   "sl": 150.55,
+   "t1": 132.09,
+   "t2": 121.01,
+   "risk": 7.382458213048792,
+   "expiry": "2026-12-29",
+   "kind": "swing",
+   "id": "2026-12-29|swing|STOCK_FUT|BANDHANBNK",
+   "date": "2026-12-29",
+   "created": "2026-12-29T15:15:15.753024+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 150.55,
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
+   "msg_ids": {
+    "-1004291303805": 451
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "HDFCBANK",
+   "side": "BUY",
+   "score": 99.44784144013244,
+   "tick": 0.05,
+   "ticker": "HDFCBANK.NS",
+   "scale": 1.0,
+   "atr": 16.033008799154196,
+   "entry": 847.8,
+   "cmp": 847.8,
+   "sl": 799.7,
+   "t1": 863.85,
+   "t2": 863.85,
+   "risk": 48.099987792968705,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 1,
+   "news": [
+    "[-1] BusinessLine 3h pehle: HDFC Bank shares falls, annual streak at risk",
+    "[-1] NewsBytes 3h pehle: HDFC Bank shares fall over 14% so far in 2026",
+    "[+1] ET 0h pehle: Markets may scale new highs in 2027: Axis Direct bets on HDFC Bank, 8 ot"
+   ],
+   "kind": "swing",
+   "id": "2026-12-29|swing|STOCK|HDFCBANK",
+   "date": "2026-12-29",
+   "created": "2026-12-29T15:15:15.753024+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 799.7,
+   "last_check": "2026-12-29T15:15:15.753024+05:30",
+   "msg_ids": {
+    "-1004291303805": 452
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-28"
+  "swing_date": "2026-12-29"
  }
 }
