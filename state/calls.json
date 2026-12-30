@@ -211,7 +211,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 143.9,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -247,7 +247,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -283,7 +283,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -591,7 +591,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -916,7 +916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -952,7 +952,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1062,7 +1062,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1100,7 +1100,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1136,7 +1136,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1320,7 +1320,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 154.2,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 428
    }
@@ -1358,7 +1358,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1033.7,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 429
    }
@@ -1394,7 +1394,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1220.6,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 430
    }
@@ -1430,7 +1430,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3436.65,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 431
    }
@@ -1627,7 +1627,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 150.55,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 451
    }
@@ -1665,7 +1665,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 799.7,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 452
    }
@@ -1758,10 +1758,10 @@
    "id": "2026-12-30|intraday|INDEX_OPT|NIFTY",
    "date": "2026-12-30",
    "created": "2026-12-30T11:56:28.061418+05:30",
-   "status": "t1",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 25269.6,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 462
    }
@@ -1790,16 +1790,108 @@
    "id": "2026-12-30|intraday|INDEX_OPT|SENSEX",
    "date": "2026-12-30",
    "created": "2026-12-30T12:16:28.620606+05:30",
-   "status": "open",
+   "status": "exit",
    "triggered": true,
    "cur_sl": 82632.15,
-   "last_check": "2026-12-30T15:00:54.020547+05:30",
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
    "msg_ids": {
     "-1004291303805": 463
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "SONACOMS",
+   "side": "BUY",
+   "score": 100,
+   "tick": 0.05,
+   "ticker": "SONACOMS.NS",
+   "scale": 1.0,
+   "atr": 25.552042973292473,
+   "entry": 1028.2,
+   "cmp": 1027.15,
+   "sl": 989.85,
+   "t1": 1085.7,
+   "t2": 1143.2,
+   "risk": 38.32806445993871,
+   "expiry": "2027-01-26",
+   "kind": "swing",
+   "id": "2026-12-30|swing|STOCK_FUT|SONACOMS",
+   "date": "2026-12-30",
+   "created": "2026-12-30T15:15:00.614013+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 989.85,
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
+   "msg_ids": {
+    "-1004291303805": 471
+   }
+  },
+  {
+   "segment": "STOCK_FUT",
+   "name": "INOXWIND",
+   "side": "SELL",
+   "score": 96.7,
+   "tick": 0.01,
+   "ticker": "INOXWIND.NS",
+   "scale": 1.0,
+   "atr": 2.684982257658288,
+   "entry": 45.61,
+   "cmp": 45.84,
+   "sl": 49.64,
+   "t1": 39.57,
+   "t2": 33.53,
+   "risk": 4.027473386487432,
+   "expiry": "2027-01-26",
+   "kind": "swing",
+   "id": "2026-12-30|swing|STOCK_FUT|INOXWIND",
+   "date": "2026-12-30",
+   "created": "2026-12-30T15:15:00.614013+05:30",
+   "status": "open",
+   "triggered": false,
+   "cur_sl": 49.64,
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
+   "msg_ids": {
+    "-1004291303805": 472
+   }
+  },
+  {
+   "segment": "STOCK",
+   "name": "CHOLAFIN",
+   "side": "BUY",
+   "score": 92.92389364471414,
+   "tick": 0.05,
+   "ticker": "CHOLAFIN.NS",
+   "scale": 1.0,
+   "atr": 43.32155189858264,
+   "entry": 1695.7,
+   "cmp": 1695.7,
+   "sl": 1565.7,
+   "t1": 1739.0,
+   "t2": 1739.0,
+   "risk": 129.99995117187495,
+   "single_target": true,
+   "entry_now": true,
+   "hold_days": 10,
+   "source": "LAB",
+   "setup": "BBLOW",
+   "news_support": 0,
+   "news": [
+    "48h mein koi material khabar nahi (1 headlines)"
+   ],
+   "kind": "swing",
+   "id": "2026-12-30|swing|STOCK|CHOLAFIN",
+   "date": "2026-12-30",
+   "created": "2026-12-30T15:15:00.614013+05:30",
+   "status": "open",
+   "triggered": true,
+   "cur_sl": 1565.7,
+   "last_check": "2026-12-30T15:15:00.614013+05:30",
+   "msg_ids": {
+    "-1004291303805": 473
    }
   }
  ],
  "meta": {
-  "swing_date": "2026-12-29"
+  "swing_date": "2026-12-30"
  }
 }
