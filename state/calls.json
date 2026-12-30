@@ -1,78 +1,6 @@
 {
  "calls": [
   {
-   "segment": "STOCK",
-   "name": "ADANIPORTS",
-   "side": "BUY",
-   "score": 99.02469685615576,
-   "tick": 0.05,
-   "ticker": "ADANIPORTS.NS",
-   "scale": 1.0,
-   "atr": 41.949192434412346,
-   "entry": 1837.4,
-   "cmp": 1837.4,
-   "sl": 1711.55,
-   "t1": 1879.35,
-   "t2": 1879.35,
-   "risk": 125.85002441406255,
-   "single_target": true,
-   "entry_now": true,
-   "hold_days": 10,
-   "source": "LAB",
-   "setup": "BBLOW",
-   "news_support": 0,
-   "news": [
-    "[-2] SCC Online 26h pehle: SAM advises the committee of creditors of Karanja Terminal & Lo"
-   ],
-   "kind": "swing",
-   "id": "2026-12-15|swing|STOCK|ADANIPORTS",
-   "date": "2026-12-15",
-   "created": "2026-12-15T15:15:21.029582+05:30",
-   "status": "open",
-   "triggered": true,
-   "cur_sl": 1711.55,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
-   "msg_ids": {
-    "-1004291303805": 276
-   }
-  },
-  {
-   "segment": "STOCK",
-   "name": "RADICO",
-   "side": "BUY",
-   "score": 96.02408398054682,
-   "tick": 0.05,
-   "ticker": "RADICO.NS",
-   "scale": 1.0,
-   "atr": 134.23753888977703,
-   "entry": 4399.0,
-   "cmp": 4399.0,
-   "sl": 3996.25,
-   "t1": 4533.25,
-   "t2": 4533.25,
-   "risk": 402.75,
-   "single_target": true,
-   "entry_now": true,
-   "hold_days": 10,
-   "source": "LAB",
-   "setup": "BBLOW",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (0 headlines)"
-   ],
-   "kind": "swing",
-   "id": "2026-12-15|swing|STOCK|RADICO",
-   "date": "2026-12-15",
-   "created": "2026-12-15T15:15:21.029582+05:30",
-   "status": "open",
-   "triggered": true,
-   "cur_sl": 3996.25,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
-   "msg_ids": {
-    "-1004291303805": 277
-   }
-  },
-  {
    "segment": "INDEX_OPT",
    "name": "NIFTY",
    "side": "SELL",
@@ -283,7 +211,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 143.9,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 346
    }
@@ -319,7 +247,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -355,7 +283,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -663,7 +591,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -988,7 +916,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -1024,7 +952,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1134,7 +1062,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1172,7 +1100,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1208,7 +1136,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 17758.55,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 414
    }
@@ -1392,7 +1320,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 154.2,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 428
    }
@@ -1430,7 +1358,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1033.7,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 429
    }
@@ -1466,7 +1394,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1220.6,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 430
    }
@@ -1502,7 +1430,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 3436.65,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 431
    }
@@ -1699,7 +1627,7 @@
    "status": "open",
    "triggered": false,
    "cur_sl": 150.55,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 451
    }
@@ -1737,7 +1665,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 799.7,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 452
    }
@@ -1833,7 +1761,7 @@
    "status": "t1",
    "triggered": true,
    "cur_sl": 25269.6,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 462
    }
@@ -1865,7 +1793,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 82632.15,
-   "last_check": "2026-12-30T14:35:08.271754+05:30",
+   "last_check": "2026-12-30T15:00:54.020547+05:30",
    "msg_ids": {
     "-1004291303805": 463
    }
