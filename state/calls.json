@@ -1,222 +1,6 @@
 {
  "calls": [
   {
-   "segment": "INDEX_OPT",
-   "name": "NIFTY",
-   "side": "SELL",
-   "score": 75,
-   "tick": 0.05,
-   "ticker": "^NSEI",
-   "scale": 1.0,
-   "atr": 30.90327230952092,
-   "entry": 25593.85,
-   "cmp": 25593.85,
-   "sl": 25721.85,
-   "t1": 25465.9,
-   "t2": 25337.9,
-   "risk": 127.969248046875,
-   "step": 50,
-   "expiry": "2026-12-22",
-   "strike": 25600,
-   "opt_type": "PE",
-   "t3": 25209.95,
-   "kind": "intraday",
-   "id": "2026-12-21|intraday|INDEX_OPT|NIFTY",
-   "date": "2026-12-21",
-   "created": "2026-12-21T10:06:08.481229+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 25721.85,
-   "last_check": "2026-12-21T15:16:54.159434+05:30",
-   "msg_ids": {
-    "-1004291303805": 337
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "LODHA",
-   "side": "BUY",
-   "score": 84,
-   "tick": 0.05,
-   "ticker": "LODHA.NS",
-   "scale": 1.0,
-   "atr": 7.27,
-   "entry": 1246.3,
-   "cmp": 1246.3,
-   "sl": 1231.75,
-   "t1": 1261.05,
-   "t2": 1268.2,
-   "risk": 14.549999999999955,
-   "grade": "A",
-   "setup": "Breakout: Triple bottom",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: CHoCH up (downtrend structure broken)",
-    "patterns: Triple bottom confirmed (neckline broken) (level 1245.00, target 1268.20)",
-    "trend: Price above 200 EMA"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (0 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-21|intraday|STOCK_FUT|LODHA",
-   "date": "2026-12-21",
-   "created": "2026-12-21T11:17:09.879448+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 1231.75,
-   "last_check": "2026-12-21T15:16:54.159434+05:30",
-   "msg_ids": {
-    "-1004291303805": 338
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "ANGELONE",
-   "side": "BUY",
-   "score": 83,
-   "tick": 0.05,
-   "ticker": "ANGELONE.NS",
-   "scale": 1.0,
-   "atr": 2.35,
-   "entry": 404.25,
-   "cmp": 402.95,
-   "sl": 399.55,
-   "t1": 409.3,
-   "t2": 410.25,
-   "risk": 4.699999999999989,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": false,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: Price above 200 EMA",
-    "rs_sentiment: RRG quadrant vs benchmark: leading"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 2,
-   "news": [
-    "[+1] BS Markets 4h pehle: Here's why Angel One is bullish on Hindalco, Medanta, KFin Techn",
-    "[+1] BS 4h pehle: Nifty trend remains indecisive; Angel One bullish on these 3 stocks"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-21|intraday|STOCK_FUT|ANGELONE",
-   "date": "2026-12-21",
-   "created": "2026-12-21T11:32:04.900883+05:30",
-   "status": "sl",
-   "triggered": true,
-   "cur_sl": 399.55,
-   "last_check": "2026-12-21T13:30:35.397518+05:30",
-   "msg_ids": {
-    "-1004291303805": 339
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "PERSISTENT",
-   "side": "BUY",
-   "score": 82,
-   "tick": 0.05,
-   "ticker": "PERSISTENT.NS",
-   "scale": 1.0,
-   "atr": 27.0,
-   "entry": 6326.5,
-   "cmp": 6326.5,
-   "sl": 6272.5,
-   "t1": 6381.7,
-   "t2": 6418.5,
-   "risk": 54.0,
-   "grade": "A",
-   "setup": "Trend pullback",
-   "entry_now": true,
-   "engine": "v2",
-   "why": [
-    "trend: Dow structure: higher highs and higher lows",
-    "trend: Price above 200 EMA",
-    "rs_sentiment: RRG quadrant vs benchmark: leading"
-   ],
-   "expiry": "2026-12-29",
-   "news_support": 0,
-   "news": [
-    "48h mein koi material khabar nahi (4 headlines)"
-   ],
-   "kind": "intraday",
-   "id": "2026-12-21|intraday|STOCK_FUT|PERSISTENT",
-   "date": "2026-12-21",
-   "created": "2026-12-21T11:47:00.675806+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 6272.5,
-   "last_check": "2026-12-21T15:16:54.159434+05:30",
-   "msg_ids": {
-    "-1004291303805": 340
-   }
-  },
-  {
-   "segment": "INDEX_OPT",
-   "name": "FINNIFTY",
-   "side": "SELL",
-   "score": 100,
-   "tick": 0.05,
-   "ticker": "NIFTY_FIN_SERVICE.NS",
-   "scale": 1.0,
-   "atr": 47.76649787778821,
-   "entry": 28445.65,
-   "cmp": 28445.65,
-   "sl": 28587.9,
-   "t1": 28303.4,
-   "t2": 28161.2,
-   "risk": 142.228251953125,
-   "step": 50,
-   "expiry": "2026-12-29",
-   "strike": 28450,
-   "opt_type": "PE",
-   "t3": 28018.95,
-   "kind": "intraday",
-   "id": "2026-12-21|intraday|INDEX_OPT|FINNIFTY",
-   "date": "2026-12-21",
-   "created": "2026-12-21T14:32:02.163745+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 28587.9,
-   "last_check": "2026-12-21T15:16:54.159434+05:30",
-   "msg_ids": {
-    "-1004291303805": 345
-   }
-  },
-  {
-   "segment": "STOCK_FUT",
-   "name": "ASHOKLEY",
-   "side": "SELL",
-   "score": 88.6,
-   "tick": 0.01,
-   "ticker": "ASHOKLEY.NS",
-   "scale": 1.0,
-   "atr": 4.037095558066933,
-   "entry": 143.9,
-   "cmp": 144.1,
-   "sl": 149.96,
-   "t1": 134.82,
-   "t2": 125.73,
-   "risk": 6.055643337100399,
-   "expiry": "2026-12-29",
-   "kind": "swing",
-   "id": "2026-12-21|swing|STOCK_FUT|ASHOKLEY",
-   "date": "2026-12-21",
-   "created": "2026-12-21T15:15:23.861049+05:30",
-   "status": "exit",
-   "triggered": true,
-   "cur_sl": 143.9,
-   "last_check": "2026-12-31T15:01:01.467022+05:30",
-   "msg_ids": {
-    "-1004291303805": 346
-   }
-  },
-  {
    "segment": "STOCK",
    "name": "INDIANB",
    "side": "BUY",
@@ -247,7 +31,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 802.7,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 347
    }
@@ -283,7 +67,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1510.4,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 348
    }
@@ -591,7 +375,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1606.8,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 380
    }
@@ -916,7 +700,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 504.75,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 401
    }
@@ -952,7 +736,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 4981.55,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 402
    }
@@ -1062,7 +846,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1805.3,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 412
    }
@@ -1100,7 +884,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 277.05,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 413
    }
@@ -1320,7 +1104,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 154.2,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 428
    }
@@ -1358,7 +1142,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1033.7,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 429
    }
@@ -1394,7 +1178,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1220.6,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 430
    }
@@ -1427,10 +1211,10 @@
    "id": "2026-12-28|swing|STOCK|MCX",
    "date": "2026-12-28",
    "created": "2026-12-28T15:15:28.329336+05:30",
-   "status": "open",
+   "status": "t2",
    "triggered": true,
    "cur_sl": 3436.65,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 431
    }
@@ -1665,7 +1449,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 799.7,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 452
    }
@@ -1821,7 +1605,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 989.85,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 471
    }
@@ -1849,7 +1633,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 49.64,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 472
    }
@@ -1885,7 +1669,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 1565.7,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 473
    }
@@ -1944,7 +1728,7 @@
    "status": "open",
    "triggered": true,
    "cur_sl": 132062.55,
-   "last_check": "2026-12-31T20:16:22.373933+05:30",
+   "last_check": "2027-01-01T09:24:32.476420+05:30",
    "msg_ids": {
     "-1004291303805": 483
    }
